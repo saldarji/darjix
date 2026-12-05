@@ -1,14 +1,16 @@
 import React, { useId, useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowUpDown,
+  Check,
   ChevronDown,
   ChevronRight,
   Copy,
-  Check,
   Download,
   ExternalLink,
   FileSpreadsheet,
+  FileText,
   Filter,
   Info,
   Landmark,
@@ -22,9 +24,15 @@ import {
   QUINCY_EMMA_METADATA,
 } from './data/quincyEmmaData';
 
-type SortField = 'dated_date' | 'final_maturity_date' | 'tenor_years' | 'series' | 'bucket';
+type SortField =
+  | 'dated_date'
+  | 'outstanding_amount'
+  | 'final_maturity_date'
+  | 'series'
+  | 'bucket';
 type SortDirection = 'ascending' | 'descending';
 type EraFilter = 'all' | '2024-2026' | '2020-2023' | '2015-2019' | '2008-2014';
+type StatusFilter = 'all' | 'active';
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
@@ -34,32 +42,32 @@ const BUCKET_META: Record<
     shortLabel: string;
     badgeClass: string;
     cardAccentClass: string;
-    description: string;
+    note: string;
   }
 > = {
   'short-term-ban': {
     shortLabel: 'Short-Term BAN',
     badgeClass: 'bg-rose-100 text-rose-900 border-rose-300',
     cardAccentClass: 'border-rose-500 bg-rose-50/70',
-    description: 'Rolling <18-month Bond Anticipation Notes awaiting permanent takeout or rollover.',
+    note: 'Up from $230.9M in May 2025 (+143%); includes $326.5M DIF notes',
   },
   pob: {
     shortLabel: 'Pension Bond (POB)',
     badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
     cardAccentClass: 'border-amber-500 bg-amber-50/70',
-    description: '2021 Taxable General Obligation Pension Bonds ($475M par, fixed ~$37.2M/yr through 2039).',
+    note: '$475.0M original par; ~$37.17M/yr debt service through FY2040',
   },
   dif: {
-    shortLabel: 'Quincy Center DIF',
+    shortLabel: 'Standalone DIF Bonds',
     badgeClass: 'bg-teal-100 text-teal-900 border-teal-300',
     cardAccentClass: 'border-teal-500 bg-teal-50/70',
-    description: 'District Improvement Financing bonds tied to downtown Quincy Center redevelopment.',
+    note: 'Plus $13.8M DIF in multipurpose bonds & $326.5M in DIF BANs',
   },
   'long-term-go': {
     shortLabel: 'Long-Term GO Bond',
     badgeClass: 'bg-blue-100 text-blue-900 border-blue-300',
     cardAccentClass: 'border-blue-500 bg-blue-50/70',
-    description: 'General Obligation Municipal Purpose, School, Public Safety, and Infrastructure bonds.',
+    note: 'General, School, Public Safety, Water/Sewer & CPA bond series',
   },
 };
 
@@ -77,8 +85,8 @@ function formatDisplayDate(iso: string): string {
   });
 }
 
-function formatCurrency(amount: number | null): string {
-  if (amount == null) return 'Pending OS extraction';
+function formatExactDollars(amount: number | null | undefined): string {
+  if (amount == null) return '—';
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
@@ -86,29 +94,33 @@ function formatCurrency(amount: number | null): string {
   }).format(amount);
 }
 
+function formatCompactDollars(amount: number): string {
+  if (amount >= 1_000_000_000) {
+    return `$${(amount / 1_000_000_000).toFixed(2)}B`;
+  }
+  if (amount >= 1_000_000) {
+    return `$${(amount / 1_000_000).toFixed(1)}M`;
+  }
+  return formatExactDollars(amount);
+}
+
 export function EmmaApp() {
   const captionId = useId();
   const searchInputId = useId();
   const eraSelectId = useId();
-  const subCatSelectId = useId();
+  const statusSelectId = useId();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBucket, setSelectedBucket] = useState<'all' | EmmaDebtBucket>('all');
   const [selectedEra, setSelectedEra] = useState<EraFilter>('all');
-  const [selectedSubCategory, setSelectedSubCategory] = useState<string>('all');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [sortField, setSortField] = useState<SortField>('dated_date');
   const [sortDir, setSortDir] = useState<SortDirection>('descending');
-  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set(['P3408283']));
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState('');
 
-  const subCategories = useMemo(() => {
-    const set = new Set<string>();
-    for (const item of QUINCY_EMMA_ISSUES) {
-      set.add(item.sub_category);
-    }
-    return Array.from(set).sort((a, b) => collator.compare(a, b));
-  }, []);
+  const summary = QUINCY_EMMA_METADATA.official_debt_summary;
 
   const filteredAndSortedIssues = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -118,7 +130,7 @@ export function EmmaApp() {
         return false;
       }
 
-      if (selectedSubCategory !== 'all' && issue.sub_category !== selectedSubCategory) {
+      if (statusFilter === 'active' && issue.issue_status !== 'active') {
         return false;
       }
 
@@ -131,6 +143,7 @@ export function EmmaApp() {
       }
 
       if (q) {
+        const projectText = issue.projects.map((p) => `${p.purpose} ${p.category}`).join(' ');
         const haystack = [
           issue.issue_id,
           issue.series_description,
@@ -140,6 +153,7 @@ export function EmmaApp() {
           issue.maturity_range_display,
           issue.tax_status,
           issue.notes,
+          projectText,
         ]
           .join(' ')
           .toLowerCase();
@@ -157,11 +171,11 @@ export function EmmaApp() {
         case 'dated_date':
           cmp = (a.dated_date || '').localeCompare(b.dated_date || '');
           break;
+        case 'outstanding_amount':
+          cmp = (a.outstanding_amount ?? -1) - (b.outstanding_amount ?? -1);
+          break;
         case 'final_maturity_date':
           cmp = (a.final_maturity_date || '').localeCompare(b.final_maturity_date || '');
-          break;
-        case 'tenor_years':
-          cmp = (a.tenor_years ?? -1) - (b.tenor_years ?? -1);
           break;
         case 'series':
           cmp = collator.compare(a.series_description, b.series_description);
@@ -175,18 +189,38 @@ export function EmmaApp() {
       }
       return factor * cmp;
     });
-  }, [searchQuery, selectedBucket, selectedEra, selectedSubCategory, sortField, sortDir]);
+  }, [searchQuery, selectedBucket, selectedEra, statusFilter, sortField, sortDir]);
+
+  const filteredTotals = useMemo(() => {
+    let outstandingSum = 0;
+    let parSum = 0;
+    let activeCount = 0;
+    for (const row of filteredAndSortedIssues) {
+      if (row.issue_status === 'active') {
+        activeCount += 1;
+        outstandingSum += row.outstanding_amount || 0;
+        parSum += row.par_amount || 0;
+      }
+    }
+    return { outstandingSum, parSum, activeCount };
+  }, [filteredAndSortedIssues]);
 
   const handleSort = (field: SortField, label: string) => {
     let nextDir: SortDirection = 'ascending';
     if (sortField === field) {
       nextDir = sortDir === 'ascending' ? 'descending' : 'ascending';
-    } else if (field === 'dated_date' || field === 'final_maturity_date' || field === 'tenor_years') {
+    } else if (
+      field === 'dated_date' ||
+      field === 'outstanding_amount' ||
+      field === 'final_maturity_date'
+    ) {
       nextDir = 'descending';
     }
     setSortField(field);
     setSortDir(nextDir);
-    setStatusMessage(`Sorted by ${label}, ${nextDir}, ${filteredAndSortedIssues.length} issues shown`);
+    setStatusMessage(
+      `Sorted by ${label}, ${nextDir}, ${filteredAndSortedIssues.length} issues shown`
+    );
   };
 
   const toggleExpand = (issueId: string) => {
@@ -217,7 +251,7 @@ export function EmmaApp() {
     setSearchQuery('');
     setSelectedBucket('all');
     setSelectedEra('all');
-    setSelectedSubCategory('all');
+    setStatusFilter('all');
     setStatusMessage(`Filters cleared. Showing all ${QUINCY_EMMA_ISSUES.length} issues.`);
   };
 
@@ -225,24 +259,26 @@ export function EmmaApp() {
     searchQuery.trim() !== '' ||
     selectedBucket !== 'all' ||
     selectedEra !== 'all' ||
-    selectedSubCategory !== 'all';
+    statusFilter !== 'all';
 
   const downloadCsv = () => {
     const headers = [
       'issue_id',
       'series_description',
+      'issue_status',
       'debt_bucket',
       'bucket_label',
       'sub_category',
       'dated_date',
       'first_maturity_date',
       'final_maturity_date',
-      'maturity_range_display',
-      'tenor_years',
-      'tax_status',
-      'state_qualified',
       'par_amount',
+      'outstanding_amount',
+      'amount_basis',
+      'coupon_range',
+      'tax_status',
       'emma_issue_url',
+      'official_statement_pdf_url',
       'notes',
     ];
     const escapeCsv = (val: unknown) => {
@@ -270,6 +306,7 @@ export function EmmaApp() {
     const payload = {
       metadata: QUINCY_EMMA_METADATA,
       filtered_count: filteredAndSortedIssues.length,
+      filtered_active_outstanding_sum: filteredTotals.outstandingSum,
       issues: filteredAndSortedIssues,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2) + '\n'], {
@@ -282,7 +319,11 @@ export function EmmaApp() {
     URL.revokeObjectURL(link.href);
   };
 
-  const capturedDateDisplay = formatDisplayDate(QUINCY_EMMA_METADATA.captured_at.slice(0, 10));
+  const banGrowthDollars =
+    summary.short_term_bans_principal - summary.may_2025_reported_bans_principal;
+  const banGrowthPct = Math.round(
+    (banGrowthDollars / summary.may_2025_reported_bans_principal) * 100
+  );
 
   return (
     <div className="min-h-screen bg-paper-50 text-slate-900 flex flex-col">
@@ -324,7 +365,7 @@ export function EmmaApp() {
                 className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Quincy $1.8B Debt Analysis</span>
+                <span>Quincy Debt Analysis</span>
               </a>
               <a
                 href={QUINCY_EMMA_METADATA.emma_issuer_url}
@@ -332,7 +373,7 @@ export function EmmaApp() {
                 rel="noopener noreferrer"
                 className="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-stone-100 text-slate-900 border border-stone-300 hover:bg-stone-200 transition-colors"
               >
-                <span>Quincy Issuer Page on EMMA</span>
+                <span>Quincy on MSRB EMMA</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -342,43 +383,127 @@ export function EmmaApp() {
 
       {/* Main Content */}
       <main className="flex-grow">
-        {/* Hero Banner */}
+        {/* Hero & Official Debt Totals Banner */}
         <section className="py-10 md:py-14 border-b border-stone-300 bg-gradient-to-b from-paper-100 to-paper-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-rose-800 font-bold mb-3">
               <Landmark className="w-4 h-4" aria-hidden="true" />
-              <span>Primary Source Filing Index • MSRB EMMA</span>
-              <span className="text-slate-400">•</span>
-              <span className="text-slate-600">Captured {capturedDateDisplay}</span>
+              <span>MSRB EMMA Securities Disclosures • As of Sept 28, 2026</span>
             </div>
 
             <h1 className="fluid-section-title font-serif font-bold text-slate-900 max-w-4xl">
-              City of Quincy Bond &amp; Note Compendium (EMMA Filings)
+              What Quincy Actually Owes: Bond-by-Bond EMMA Debt Compendium
             </h1>
 
             <p className="mt-3 text-base sm:text-lg text-slate-700 max-w-4xl">
-              Browse all <strong>{QUINCY_EMMA_METADATA.total_issues} municipal bond and note series</strong>{' '}
-              ({QUINCY_EMMA_METADATA.earliest_dated_year}–{QUINCY_EMMA_METADATA.latest_dated_year},
-              maturing through {QUINCY_EMMA_METADATA.furthest_maturity_year}) listed under the City of
-              Quincy’s General Government issuer profile on the Municipal Securities Rulemaking
-              Board’s <strong>EMMA</strong> portal. Every item links directly to its original EMMA
-              security listing and is classified into the debt buckets used in our{' '}
+              While the City of Quincy has not updated its local online Debt Overview since May 2025,
+              federal securities rules require the City to disclose its complete debt ledger on{' '}
+              <strong>MSRB EMMA</strong> whenever it borrows. Per the City Treasurer’s{' '}
               <a
-                href="/quincy-finances"
+                href={summary.source_pdf_url}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-semibold text-rose-800 underline underline-offset-2 hover:text-rose-950"
               >
-                Quincy $1.8B Debt Investigation
+                September 2026 Official Statement
               </a>
-              .
+              , Quincy’s direct debt principal now stands at{' '}
+              <strong>{formatExactDollars(summary.total_direct_debt_principal)}</strong>—or{' '}
+              <strong>{formatExactDollars(summary.total_direct_debt_with_interest)}</strong>{' '}
+              including contracted bond and note interest.
             </p>
 
-            {/* Interactive Bucket Summary Cards */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            {/* Headline Official Debt Scorecard */}
+            <div className="mt-7 bg-white rounded-2xl border-2 border-slate-900 shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-5">
+                <div>
+                  <span className="text-xs font-mono uppercase tracking-wider font-bold text-slate-600 block">
+                    Official Treasurer’s Direct Debt Summary (Sept 28, 2026 Filing)
+                  </span>
+                  <h2 className="text-lg sm:text-xl font-serif font-bold text-slate-900 mt-0.5">
+                    City-Wide Debt Totals Verified from MSRB EMMA Official Statements
+                  </h2>
+                </div>
+                <a
+                  href={summary.source_pdf_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-rose-700 text-white hover:bg-rose-800 transition-colors"
+                >
+                  <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Sept 2026 Official Statement PDF (pp. 44–46)</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="p-4 rounded-xl bg-slate-900 text-white">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-amber-300 block">
+                    Total Direct Debt (Principal)
+                  </span>
+                  <span className="text-2xl sm:text-3xl font-serif font-bold mt-1 block">
+                    {formatExactDollars(summary.total_direct_debt_principal)}
+                  </span>
+                  <span className="text-xs text-slate-300 mt-1.5 block">
+                    <strong>{formatCompactDollars(summary.total_direct_debt_with_interest)}</strong>{' '}
+                    ({formatExactDollars(summary.total_direct_debt_with_interest)}) incl.{' '}
+                    {formatCompactDollars(
+                      summary.long_term_bonds_interest + summary.short_term_bans_est_interest
+                    )}{' '}
+                    interest
+                  </span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-blue-50/80 border border-blue-200">
+                  <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-blue-900 block">
+                    Long-Term Bonds Principal
+                  </span>
+                  <span className="text-2xl font-serif font-bold text-slate-900 mt-1 block">
+                    {formatExactDollars(summary.long_term_bonds_principal)}
+                  </span>
+                  <span className="text-xs text-slate-700 mt-1.5 block">
+                    Includes <strong>$432.9M</strong> Pension Bonds, <strong>$323.5M</strong> General,{' '}
+                    <strong>$82.1M</strong> School, <strong>$86.9M</strong> Water/Sewer &amp;{' '}
+                    <strong>$29.0M</strong> DIF
+                  </span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-rose-50 border border-rose-300">
+                  <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-rose-900 flex items-center gap-1">
+                    <AlertTriangle className="w-3.5 h-3.5 text-rose-700" aria-hidden="true" />
+                    <span>Short-Term BANs (Due 2027)</span>
+                  </span>
+                  <span className="text-2xl font-serif font-bold text-rose-900 mt-1 block">
+                    {formatExactDollars(summary.short_term_bans_principal)}
+                  </span>
+                  <span className="text-xs text-slate-800 mt-1.5 block">
+                    Up <strong>+{banGrowthPct}%</strong> (+{formatCompactDollars(banGrowthDollars)})
+                    from $230.9M in May 2025; <strong>$326.5M</strong> is Quincy Center DIF
+                  </span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-amber-50/80 border border-amber-300">
+                  <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-amber-900 block">
+                    Authorized Unissued Debt
+                  </span>
+                  <span className="text-2xl font-serif font-bold text-slate-900 mt-1 block">
+                    {formatExactDollars(summary.authorized_unissued_total)}
+                  </span>
+                  <span className="text-xs text-slate-700 mt-1.5 block">
+                    $532.0M already issued as BANs + <strong>$159.5M</strong> approved borrowing yet
+                    to be issued (plus $664.8M Net OPEB)
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Interactive Filterable Bucket Subtotals */}
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
               <button
                 type="button"
                 onClick={() => {
                   setSelectedBucket('all');
-                  setStatusMessage(`Showing all ${QUINCY_EMMA_METADATA.total_issues} issues`);
+                  setStatusMessage(`Showing all ${QUINCY_EMMA_METADATA.total_issues} EMMA series`);
                 }}
                 className={`text-left p-4 rounded-xl border-2 transition-all ${
                   selectedBucket === 'all'
@@ -391,55 +516,64 @@ export function EmmaApp() {
                     selectedBucket === 'all' ? 'text-amber-300' : 'text-slate-500'
                   }`}
                 >
-                  Total Listed Series
+                  All Tracked EMMA Series
                 </span>
-                <span className="text-2xl font-serif font-bold mt-1 block">
-                  {QUINCY_EMMA_METADATA.total_issues}
+                <span className="text-xl font-serif font-bold mt-1 block">
+                  {formatCompactDollars(QUINCY_EMMA_METADATA.tracked_emma_series_outstanding_sum)}
                 </span>
                 <span
                   className={`text-xs mt-1 block ${
                     selectedBucket === 'all' ? 'text-slate-200' : 'text-slate-600'
                   }`}
                 >
-                  {QUINCY_EMMA_METADATA.earliest_dated_year}–{QUINCY_EMMA_METADATA.latest_dated_year} issuances
+                  {QUINCY_EMMA_METADATA.active_issues} active • {QUINCY_EMMA_METADATA.refunded_issues}{' '}
+                  refunded • {QUINCY_EMMA_METADATA.sub_cusip_listings} sub-CUSIPs
                 </span>
               </button>
 
-              {(['short-term-ban', 'pob', 'dif', 'long-term-go'] as EmmaDebtBucket[]).map((bucket) => {
-                const count = QUINCY_EMMA_METADATA.bucket_counts[bucket] || 0;
-                const meta = BUCKET_META[bucket];
-                const active = selectedBucket === bucket;
-                return (
-                  <button
-                    key={bucket}
-                    type="button"
-                    onClick={() => {
-                      const next = active ? 'all' : bucket;
-                      setSelectedBucket(next);
-                      setStatusMessage(
-                        next === 'all'
-                          ? `Filter cleared. Showing all ${QUINCY_EMMA_METADATA.total_issues} issues`
-                          : `Filtered to ${meta.shortLabel}: ${count} series`
-                      );
-                    }}
-                    className={`text-left p-4 rounded-xl border-2 transition-all ${
-                      active
-                        ? `${meta.cardAccentClass} border-slate-900 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]`
-                        : 'bg-white border-stone-300 hover:border-slate-700'
-                    }`}
-                  >
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-slate-600 block">
-                      {meta.shortLabel}
-                    </span>
-                    <span className="text-2xl font-serif font-bold text-slate-900 mt-1 block">
-                      {count} {count === 1 ? 'series' : 'series'}
-                    </span>
-                    <span className="text-xs text-slate-600 mt-1 block line-clamp-2">
-                      {meta.description}
-                    </span>
-                  </button>
-                );
-              })}
+              {(['short-term-ban', 'pob', 'dif', 'long-term-go'] as EmmaDebtBucket[]).map(
+                (bucket) => {
+                  const count = QUINCY_EMMA_METADATA.bucket_counts[bucket] || 0;
+                  const bucketTotal = QUINCY_EMMA_METADATA.bucket_outstanding_totals[bucket] || 0;
+                  const meta = BUCKET_META[bucket];
+                  const active = selectedBucket === bucket;
+                  return (
+                    <button
+                      key={bucket}
+                      type="button"
+                      onClick={() => {
+                        const next = active ? 'all' : bucket;
+                        setSelectedBucket(next);
+                        setStatusMessage(
+                          next === 'all'
+                            ? `Filter cleared. Showing all ${QUINCY_EMMA_METADATA.total_issues} issues`
+                            : `Filtered to ${meta.shortLabel}: ${count} series (${formatCompactDollars(bucketTotal)})`
+                        );
+                      }}
+                      className={`text-left p-4 rounded-xl border-2 transition-all ${
+                        active
+                          ? `${meta.cardAccentClass} border-slate-900 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)]`
+                          : 'bg-white border-stone-300 hover:border-slate-700'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-700">
+                          {meta.shortLabel}
+                        </span>
+                        <span className="text-[11px] font-mono text-slate-500">
+                          {count} {count === 1 ? 'issue' : 'issues'}
+                        </span>
+                      </div>
+                      <span className="text-xl font-serif font-bold text-slate-900 mt-1 block">
+                        {formatExactDollars(bucketTotal)}
+                      </span>
+                      <span className="text-xs text-slate-600 mt-1 block line-clamp-2">
+                        {meta.note}
+                      </span>
+                    </button>
+                  );
+                }
+              )}
             </div>
           </div>
         </section>
@@ -451,12 +585,12 @@ export function EmmaApp() {
             <div className="bg-white rounded-2xl border-2 border-slate-900 shadow-[6px_6px_0px_0px_rgba(15,23,42,1)] p-4 sm:p-6">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
                 {/* Search Box */}
-                <div className="md:col-span-5">
+                <div className="md:col-span-6">
                   <label
                     htmlFor={searchInputId}
                     className="block text-xs font-mono uppercase tracking-wider font-bold text-slate-700 mb-1.5"
                   >
-                    Search Series, Issue ID, or Keyword
+                    Search Series, Project Purpose, or Issue ID
                   </label>
                   <div className="relative">
                     <Search
@@ -468,7 +602,7 @@ export function EmmaApp() {
                       type="search"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="e.g., Anticipation, Pension, School, District, P2412896..."
+                      placeholder="Try: Squantum, Public Safety, Cemetery, Fire Engines, DIF, P3408283..."
                       className="w-full pl-9 pr-3 py-2 text-sm bg-paper-50 border border-stone-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white"
                     />
                   </div>
@@ -489,44 +623,44 @@ export function EmmaApp() {
                     className="w-full px-3 py-2 text-sm bg-paper-50 border border-stone-300 rounded-lg text-slate-900 focus:border-slate-900 focus:bg-white"
                   >
                     <option value="all">All Years (2008–2026)</option>
-                    <option value="2024-2026">2024–2026 (Recent &amp; BANs)</option>
+                    <option value="2024-2026">2024–2026 (Recent &amp; Active BANs)</option>
                     <option value="2020-2023">2020–2023 (POB &amp; Low-Rate Era)</option>
                     <option value="2015-2019">2015–2019 (DIF &amp; Capital Expansion)</option>
-                    <option value="2008-2014">2008–2014 (Legacy &amp; State Qualified)</option>
+                    <option value="2008-2014">2008–2014 (Legacy &amp; Refunded)</option>
                   </select>
                 </div>
 
-                {/* Purpose / Sub-Category */}
-                <div className="md:col-span-4">
+                {/* Status Filter */}
+                <div className="md:col-span-3">
                   <label
-                    htmlFor={subCatSelectId}
+                    htmlFor={statusSelectId}
                     className="block text-xs font-mono uppercase tracking-wider font-bold text-slate-700 mb-1.5"
                   >
-                    Instrument Sub-Category
+                    Series Status
                   </label>
                   <select
-                    id={subCatSelectId}
-                    value={selectedSubCategory}
-                    onChange={(e) => setSelectedSubCategory(e.target.value)}
+                    id={statusSelectId}
+                    value={statusFilter}
+                    onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
                     className="w-full px-3 py-2 text-sm bg-paper-50 border border-stone-300 rounded-lg text-slate-900 focus:border-slate-900 focus:bg-white"
                   >
-                    <option value="all">All Sub-Categories ({subCategories.length})</option>
-                    {subCategories.map((sub) => (
-                      <option key={sub} value={sub}>
-                        {sub}
-                      </option>
-                    ))}
+                    <option value="all">All 36 EMMA Listings</option>
+                    <option value="active">Active Debt Only (28 Series)</option>
                   </select>
                 </div>
               </div>
 
               {/* Status & Export Bar */}
               <div className="mt-4 pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-700">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-slate-700">
                   <Filter className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
                   <span>
                     Showing <strong>{filteredAndSortedIssues.length}</strong> of{' '}
-                    <strong>{QUINCY_EMMA_METADATA.total_issues}</strong> series
+                    <strong>{QUINCY_EMMA_METADATA.total_issues}</strong> listings • Filtered Active
+                    Subtotal:{' '}
+                    <strong className="text-slate-900">
+                      {formatExactDollars(filteredTotals.outstandingSum)}
+                    </strong>
                   </span>
                   {hasActiveFilters && (
                     <button
@@ -561,18 +695,14 @@ export function EmmaApp() {
               </div>
             </div>
 
-            {/* EMMA Terms Tip */}
+            {/* Expand Tip */}
             <div className="flex items-start gap-2.5 px-4 py-3 rounded-xl bg-stone-100 border border-stone-300 text-xs text-slate-700">
               <Info className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" aria-hidden="true" />
               <p>
-                <strong>Tip when opening original EMMA links:</strong> Each{' '}
-                <span className="font-mono text-[11px] bg-white px-1.5 py-0.5 rounded border border-stone-300">
-                  View on EMMA ↗
-                </span>{' '}
-                button links directly to that bond series’ official MSRB page (including its Official
-                Statement PDF, CUSIP-9 maturity schedule, and trade history). First-time visitors
-                without an EMMA session cookie may be prompted once to click &ldquo;Accept&rdquo; on
-                MSRB’s Terms of Use before landing on the series page.
+                <strong>Click any row’s chevron (▸) to inspect itemized projects:</strong> Expanding
+                a bond or BAN reveals every capital project authorization inside that borrowing
+                (schools, downtown DIF, fire engines, roads, seawalls, land purchases). Searching
+                above also searches inside all project line-items!
               </p>
             </div>
 
@@ -586,7 +716,7 @@ export function EmmaApp() {
               >
                 <table className="emma-table w-full text-left text-sm">
                   <caption id={captionId} className="sr-only">
-                    City of Quincy MSRB EMMA Bond and Note Series Compendium
+                    City of Quincy MSRB EMMA Bond and Note Series Compendium with Dollar Amounts
                   </caption>
                   <thead className="bg-slate-900 text-white text-xs font-mono uppercase tracking-wider">
                     <tr>
@@ -601,13 +731,16 @@ export function EmmaApp() {
                           onClick={() => handleSort('series', 'Issue Description')}
                         >
                           <span>Issue / Series Description</span>
-                          <ArrowUpDown className="w-3.5 h-3.5 shrink-0 sort-glyph" aria-hidden="true" />
+                          <ArrowUpDown
+                            className="w-3.5 h-3.5 shrink-0 sort-glyph"
+                            aria-hidden="true"
+                          />
                         </button>
                       </th>
                       <th
                         scope="col"
                         aria-sort={sortField === 'bucket' ? sortDir : undefined}
-                        className="border-b border-slate-800 w-48"
+                        className="border-b border-slate-800 w-44"
                       >
                         <button
                           type="button"
@@ -615,53 +748,65 @@ export function EmmaApp() {
                           onClick={() => handleSort('bucket', 'Debt Bucket')}
                         >
                           <span>Debt Bucket</span>
-                          <ArrowUpDown className="w-3.5 h-3.5 shrink-0 sort-glyph" aria-hidden="true" />
+                          <ArrowUpDown
+                            className="w-3.5 h-3.5 shrink-0 sort-glyph"
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </th>
+                      <th
+                        scope="col"
+                        aria-sort={sortField === 'outstanding_amount' ? sortDir : undefined}
+                        className="border-b border-slate-800 w-48"
+                      >
+                        <button
+                          type="button"
+                          aria-description="Sortable"
+                          onClick={() => handleSort('outstanding_amount', 'Principal Amount')}
+                        >
+                          <span>Principal Amount</span>
+                          <ArrowUpDown
+                            className="w-3.5 h-3.5 shrink-0 sort-glyph"
+                            aria-hidden="true"
+                          />
                         </button>
                       </th>
                       <th
                         scope="col"
                         aria-sort={sortField === 'dated_date' ? sortDir : undefined}
-                        className="border-b border-slate-800 w-36"
+                        className="border-b border-slate-800 w-32"
                       >
                         <button
                           type="button"
                           aria-description="Sortable"
                           onClick={() => handleSort('dated_date', 'Dated Date')}
                         >
-                          <span>Dated Date</span>
-                          <ArrowUpDown className="w-3.5 h-3.5 shrink-0 sort-glyph" aria-hidden="true" />
+                          <span>Dated</span>
+                          <ArrowUpDown
+                            className="w-3.5 h-3.5 shrink-0 sort-glyph"
+                            aria-hidden="true"
+                          />
                         </button>
                       </th>
                       <th
                         scope="col"
                         aria-sort={sortField === 'final_maturity_date' ? sortDir : undefined}
-                        className="border-b border-slate-800 w-44"
+                        className="border-b border-slate-800 w-40"
                       >
                         <button
                           type="button"
                           aria-description="Sortable"
                           onClick={() => handleSort('final_maturity_date', 'Final Maturity')}
                         >
-                          <span>Maturity Window</span>
-                          <ArrowUpDown className="w-3.5 h-3.5 shrink-0 sort-glyph" aria-hidden="true" />
-                        </button>
-                      </th>
-                      <th
-                        scope="col"
-                        aria-sort={sortField === 'tenor_years' ? sortDir : undefined}
-                        className="border-b border-slate-800 w-28"
-                      >
-                        <button
-                          type="button"
-                          aria-description="Sortable"
-                          onClick={() => handleSort('tenor_years', 'Tenor')}
-                        >
-                          <span>Tenor</span>
-                          <ArrowUpDown className="w-3.5 h-3.5 shrink-0 sort-glyph" aria-hidden="true" />
+                          <span>Maturity</span>
+                          <ArrowUpDown
+                            className="w-3.5 h-3.5 shrink-0 sort-glyph"
+                            aria-hidden="true"
+                          />
                         </button>
                       </th>
                       <th scope="col" className="px-4 py-3 border-b border-slate-800 text-right w-44">
-                        EMMA Listing
+                        EMMA Source
                       </th>
                     </tr>
                   </thead>
@@ -684,16 +829,24 @@ export function EmmaApp() {
                       filteredAndSortedIssues.map((issue) => {
                         const isExpanded = expandedIds.has(issue.issue_id);
                         const meta = BUCKET_META[issue.debt_bucket];
+                        const isInactive = issue.issue_status !== 'active';
+
                         return (
                           <React.Fragment key={issue.issue_id}>
-                            <tr className="hover:bg-paper-100/70 transition-colors align-top">
+                            <tr
+                              className={`transition-colors align-top ${
+                                isInactive
+                                  ? 'bg-stone-50/70 text-slate-600 hover:bg-stone-100/80'
+                                  : 'hover:bg-paper-100/70'
+                              }`}
+                            >
                               <td className="px-4 py-3.5">
                                 <div className="flex items-start gap-2.5">
                                   <button
                                     type="button"
                                     onClick={() => toggleExpand(issue.issue_id)}
                                     aria-expanded={isExpanded}
-                                    aria-label={`Toggle details for ${issue.series_description}`}
+                                    aria-label={`Toggle project details for ${issue.series_description}`}
                                     className="mt-0.5 p-1 rounded hover:bg-stone-200 text-slate-600 shrink-0"
                                   >
                                     {isExpanded ? (
@@ -703,24 +856,48 @@ export function EmmaApp() {
                                     )}
                                   </button>
                                   <div>
-                                    <div className="font-semibold text-slate-900 leading-snug">
+                                    <div
+                                      className={`font-semibold leading-snug ${
+                                        isInactive ? 'text-slate-700' : 'text-slate-900'
+                                      }`}
+                                    >
                                       {issue.series_description}
                                     </div>
                                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
                                       <span className="px-1.5 py-0.5 rounded bg-stone-100 text-slate-700 border border-stone-300">
-                                        ID: {issue.issue_id.length > 12 ? `${issue.issue_id.slice(0, 10)}…` : issue.issue_id}
+                                        ID:{' '}
+                                        {issue.issue_id.length > 12
+                                          ? `${issue.issue_id.slice(0, 10)}…`
+                                          : issue.issue_id}
                                       </span>
-                                      <span className="px-1.5 py-0.5 rounded bg-paper-100 text-slate-700 border border-stone-200">
-                                        {issue.sub_category}
-                                      </span>
+                                      {issue.projects.length > 0 && (
+                                        <button
+                                          type="button"
+                                          onClick={() => toggleExpand(issue.issue_id)}
+                                          className="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 font-semibold hover:bg-slate-800"
+                                        >
+                                          {issue.projects.length}{' '}
+                                          {issue.projects.length === 1 ? 'project' : 'projects'} ▾
+                                        </button>
+                                      )}
+                                      {issue.coupon_range && (
+                                        <span className="px-1.5 py-0.5 rounded bg-paper-100 text-slate-700 border border-stone-200">
+                                          {issue.coupon_range}
+                                        </span>
+                                      )}
                                       {issue.tax_status !== 'Tax-Exempt' && (
                                         <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 font-semibold">
                                           {issue.tax_status}
                                         </span>
                                       )}
-                                      {issue.state_qualified && (
-                                        <span className="px-1.5 py-0.5 rounded bg-teal-50 text-teal-900 border border-teal-200">
-                                          State Qualified
+                                      {issue.issue_status === 'refunded' && (
+                                        <span className="px-1.5 py-0.5 rounded bg-stone-200 text-slate-700 border border-stone-300">
+                                          Refunded / Retired
+                                        </span>
+                                      )}
+                                      {issue.issue_status === 'sub-cusip' && (
+                                        <span className="px-1.5 py-0.5 rounded bg-stone-200 text-slate-700 border border-stone-300">
+                                          Insured Sub-CUSIP
                                         </span>
                                       )}
                                     </div>
@@ -736,6 +913,39 @@ export function EmmaApp() {
                                 </span>
                               </td>
 
+                              <td className="px-4 py-3.5 font-mono whitespace-nowrap">
+                                {issue.issue_status === 'sub-cusip' ? (
+                                  <div>
+                                    <span className="text-xs text-slate-500">Included in</span>
+                                    <div className="text-xs font-semibold text-slate-700">
+                                      {issue.parent_issue_id}
+                                    </div>
+                                  </div>
+                                ) : issue.issue_status === 'refunded' ? (
+                                  <div>
+                                    <span className="text-sm font-bold text-slate-500">$0</span>
+                                    <div className="text-[11px] text-slate-500">
+                                      {issue.amount_basis}
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <div>
+                                    <div className="text-sm font-bold text-slate-900">
+                                      {formatExactDollars(issue.outstanding_amount)}
+                                    </div>
+                                    {issue.par_amount != null &&
+                                      issue.par_amount !== issue.outstanding_amount && (
+                                        <div className="text-[11px] text-slate-500">
+                                          Orig: {formatExactDollars(issue.par_amount)}
+                                        </div>
+                                      )}
+                                    <div className="text-[10px] text-slate-500 mt-0.5">
+                                      {issue.amount_basis}
+                                    </div>
+                                  </div>
+                                )}
+                              </td>
+
                               <td className="px-4 py-3.5 font-mono text-xs text-slate-800 whitespace-nowrap">
                                 <time dateTime={issue.dated_date}>
                                   {formatDisplayDate(issue.dated_date)}
@@ -744,115 +954,130 @@ export function EmmaApp() {
 
                               <td className="px-4 py-3.5 font-mono text-xs text-slate-800">
                                 <div className="font-semibold">{issue.maturity_range_display}</div>
-                                <div className="text-[11px] text-slate-500 mt-0.5">
-                                  Final:{' '}
-                                  <time dateTime={issue.final_maturity_date}>
-                                    {formatDisplayDate(issue.final_maturity_date)}
-                                  </time>
-                                </div>
-                              </td>
-
-                              <td className="px-4 py-3.5 font-mono text-xs text-slate-700 whitespace-nowrap">
-                                {issue.tenor_years != null ? `${issue.tenor_years.toFixed(1)} yrs` : '—'}
+                                {issue.tenor_years != null && (
+                                  <div className="text-[11px] text-slate-500 mt-0.5">
+                                    {issue.tenor_years.toFixed(1)} yr span
+                                  </div>
+                                )}
                               </td>
 
                               <td className="px-4 py-3.5 text-right whitespace-nowrap">
-                                <a
-                                  href={issue.emma_issue_url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-900 text-white hover:bg-rose-700 transition-colors"
-                                >
-                                  <span>View on EMMA</span>
-                                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                                </a>
+                                <div className="inline-flex flex-col items-end gap-1.5">
+                                  <a
+                                    href={issue.emma_issue_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-900 text-white hover:bg-rose-700 transition-colors"
+                                  >
+                                    <span>View on EMMA</span>
+                                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                                  </a>
+                                  {issue.official_statement_pdf_url && (
+                                    <a
+                                      href={issue.official_statement_pdf_url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-rose-800 hover:underline"
+                                    >
+                                      <FileText className="w-3 h-3" aria-hidden="true" />
+                                      <span>Official Statement PDF</span>
+                                    </a>
+                                  )}
+                                </div>
                               </td>
                             </tr>
 
                             {isExpanded && (
-                              <tr className="bg-paper-100/80">
-                                <td colSpan={6} className="px-6 py-4 border-t border-stone-200">
-                                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                                    <div className="space-y-1.5">
-                                      <span className="font-mono uppercase tracking-wider font-bold text-slate-500 block">
-                                        Filing Identifiers
-                                      </span>
+                              <tr className="bg-paper-100/90">
+                                <td colSpan={6} className="px-6 py-5 border-t border-stone-200">
+                                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+                                    {/* Left Column: Metadata & Direct Links */}
+                                    <div className="lg:col-span-5 space-y-3">
                                       <div>
-                                        <span className="text-slate-600">EMMA Issue ID: </span>
-                                        <code className="font-mono font-semibold text-slate-900">
-                                          {issue.issue_id}
-                                        </code>
-                                      </div>
-                                      <div>
-                                        <span className="text-slate-600">Tax Treatment: </span>
-                                        <span className="font-medium text-slate-900">
-                                          {issue.tax_status}
+                                        <span className="font-mono uppercase tracking-wider font-bold text-slate-500 block mb-1">
+                                          Series Summary &amp; Disclosure Notes
                                         </span>
+                                        <p className="text-slate-800 leading-relaxed">
+                                          {issue.notes ||
+                                            'Open the EMMA listing to inspect CUSIP-9 serial tranches, Official Statement PDF, and secondary market trades.'}
+                                        </p>
                                       </div>
-                                      <div>
-                                        <span className="text-slate-600">Initial Par Amount: </span>
-                                        <span className="font-mono font-medium text-slate-900">
-                                          {formatCurrency(issue.par_amount)}
-                                        </span>
-                                      </div>
-                                    </div>
 
-                                    <div className="space-y-1.5">
-                                      <span className="font-mono uppercase tracking-wider font-bold text-slate-500 block">
-                                        Key Schedule Dates
-                                      </span>
-                                      <div>
-                                        <span className="text-slate-600">Dated Date: </span>
-                                        <time dateTime={issue.dated_date} className="font-mono text-slate-900">
-                                          {formatDisplayDate(issue.dated_date)}
-                                        </time>
+                                      <div className="grid grid-cols-2 gap-2 p-3 rounded-lg bg-white border border-stone-200 font-mono">
+                                        <div>
+                                          <span className="text-[10px] uppercase text-slate-500 block">
+                                            EMMA Issue ID
+                                          </span>
+                                          <span className="font-semibold text-slate-900 break-all">
+                                            {issue.issue_id}
+                                          </span>
+                                        </div>
+                                        <div>
+                                          <span className="text-[10px] uppercase text-slate-500 block">
+                                            Tax Status
+                                          </span>
+                                          <span className="font-semibold text-slate-900">
+                                            {issue.tax_status}
+                                          </span>
+                                        </div>
+                                        <div>
+                                          <span className="text-[10px] uppercase text-slate-500 block">
+                                            First Maturity
+                                          </span>
+                                          <time
+                                            dateTime={issue.first_maturity_date}
+                                            className="text-slate-900"
+                                          >
+                                            {formatDisplayDate(issue.first_maturity_date)}
+                                          </time>
+                                        </div>
+                                        <div>
+                                          <span className="text-[10px] uppercase text-slate-500 block">
+                                            Final Maturity
+                                          </span>
+                                          <time
+                                            dateTime={issue.final_maturity_date}
+                                            className="text-slate-900"
+                                          >
+                                            {formatDisplayDate(issue.final_maturity_date)}
+                                          </time>
+                                        </div>
                                       </div>
-                                      <div>
-                                        <span className="text-slate-600">First Maturity: </span>
-                                        <time
-                                          dateTime={issue.first_maturity_date}
-                                          className="font-mono text-slate-900"
-                                        >
-                                          {formatDisplayDate(issue.first_maturity_date)}
-                                        </time>
-                                      </div>
-                                      <div>
-                                        <span className="text-slate-600">Final Maturity: </span>
-                                        <time
-                                          dateTime={issue.final_maturity_date}
-                                          className="font-mono text-slate-900"
-                                        >
-                                          {formatDisplayDate(issue.final_maturity_date)}
-                                        </time>
-                                      </div>
-                                    </div>
 
-                                    <div className="space-y-2">
-                                      <span className="font-mono uppercase tracking-wider font-bold text-slate-500 block">
-                                        Compendium Notes &amp; Direct Link
-                                      </span>
-                                      <p className="text-slate-700">
-                                        {issue.notes ||
-                                          'Open the EMMA listing to inspect CUSIP-9 serial tranches, Official Statement PDF, and secondary market trades.'}
-                                      </p>
-                                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                                      <div className="flex flex-wrap items-center gap-2">
                                         <a
                                           href={issue.emma_issue_url}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white border border-stone-300 font-mono font-semibold text-slate-900 hover:border-slate-900"
+                                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-white border border-stone-300 font-mono font-semibold text-slate-900 hover:border-slate-900"
                                         >
                                           <span>Open IssueView/Details</span>
                                           <ExternalLink className="w-3 h-3" aria-hidden="true" />
                                         </a>
+                                        {issue.official_statement_pdf_url && (
+                                          <a
+                                            href={issue.official_statement_pdf_url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-rose-50 border border-rose-300 font-mono font-semibold text-rose-900 hover:border-rose-700"
+                                          >
+                                            <FileText className="w-3 h-3" aria-hidden="true" />
+                                            <span>Open Official Statement PDF</span>
+                                          </a>
+                                        )}
                                         <button
                                           type="button"
-                                          onClick={() => handleCopyUrl(issue.issue_id, issue.emma_issue_url)}
-                                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white border border-stone-300 font-mono text-slate-700 hover:border-slate-900"
+                                          onClick={() =>
+                                            handleCopyUrl(issue.issue_id, issue.emma_issue_url)
+                                          }
+                                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-white border border-stone-300 font-mono text-slate-700 hover:border-slate-900"
                                         >
                                           {copiedId === issue.issue_id ? (
                                             <>
-                                              <Check className="w-3 h-3 text-teal-700" aria-hidden="true" />
+                                              <Check
+                                                className="w-3 h-3 text-teal-700"
+                                                aria-hidden="true"
+                                              />
                                               <span>Copied URL</span>
                                             </>
                                           ) : (
@@ -864,6 +1089,53 @@ export function EmmaApp() {
                                         </button>
                                       </div>
                                     </div>
+
+                                    {/* Right Column: Itemized Project Authorizations */}
+                                    <div className="lg:col-span-7">
+                                      <span className="font-mono uppercase tracking-wider font-bold text-slate-500 block mb-2">
+                                        Itemized Capital Projects Funded ({issue.projects.length})
+                                      </span>
+                                      {issue.projects.length === 0 ? (
+                                        <div className="p-3 rounded-lg bg-white border border-stone-200 text-slate-600">
+                                          {issue.issue_status === 'refunded'
+                                            ? 'This historical series was refunded into a subsequent lower-rate bond issue ($0 remaining on original CUSIPs).'
+                                            : 'Principal is tracked under the primary parent bond series.'}
+                                        </div>
+                                      ) : (
+                                        <div className="bg-white rounded-lg border border-stone-300 overflow-hidden max-h-64 overflow-y-auto">
+                                          <table className="w-full text-left text-xs">
+                                            <thead className="bg-stone-100 text-slate-700 font-mono sticky top-0">
+                                              <tr>
+                                                <th scope="col" className="px-3 py-2">
+                                                  Project / Purpose
+                                                </th>
+                                                <th scope="col" className="px-3 py-2">
+                                                  Category
+                                                </th>
+                                                <th scope="col" className="px-3 py-2 text-right">
+                                                  Allocated Amount
+                                                </th>
+                                              </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-stone-200">
+                                              {issue.projects.map((proj, idx) => (
+                                                <tr key={`${proj.purpose}-${idx}`}>
+                                                  <td className="px-3 py-1.5 text-slate-900 font-medium">
+                                                    {proj.purpose}
+                                                  </td>
+                                                  <td className="px-3 py-1.5 text-slate-600 font-mono text-[11px]">
+                                                    {proj.category}
+                                                  </td>
+                                                  <td className="px-3 py-1.5 text-right font-mono font-semibold text-slate-900 whitespace-nowrap">
+                                                    {formatExactDollars(proj.amount)}
+                                                  </td>
+                                                </tr>
+                                              ))}
+                                            </tbody>
+                                          </table>
+                                        </div>
+                                      )}
+                                    </div>
                                   </div>
                                 </td>
                               </tr>
@@ -873,6 +1145,51 @@ export function EmmaApp() {
                       })
                     )}
                   </tbody>
+
+                  {/* Table Footer Totals */}
+                  <tfoot className="bg-slate-900 text-white font-mono text-xs">
+                    <tr>
+                      <td colSpan={2} className="px-4 py-4">
+                        <div className="font-bold uppercase tracking-wider text-amber-300">
+                          Total Across Shown Active EMMA Series ({filteredTotals.activeCount}{' '}
+                          active)
+                        </div>
+                        <div className="text-[11px] text-slate-300 mt-0.5 font-sans">
+                          Excludes refunded series ($0) and insured sub-CUSIP duplicates.
+                          {!hasActiveFilters && (
+                            <>
+                              {' '}
+                              Official city-wide direct debt incl. non-EMMA MCWT/MWRA state loans
+                              ($42.6M) &amp; FY25–26 paydowns is{' '}
+                              <strong className="text-white">
+                                {formatExactDollars(summary.total_direct_debt_principal)}
+                              </strong>
+                              .
+                            </>
+                          )}
+                        </div>
+                      </td>
+                      <td className="px-4 py-4 whitespace-nowrap">
+                        <div className="text-base font-bold text-amber-300">
+                          {formatExactDollars(filteredTotals.outstandingSum)}
+                        </div>
+                        <div className="text-[11px] text-slate-300">
+                          Orig Par: {formatExactDollars(filteredTotals.parSum)}
+                        </div>
+                      </td>
+                      <td colSpan={3} className="px-4 py-4 text-right text-[11px] text-slate-300">
+                        {!hasActiveFilters && (
+                          <div>
+                            <span className="block text-white font-semibold">
+                              Incl. Contracted Interest:{' '}
+                              {formatExactDollars(summary.total_direct_debt_with_interest)}
+                            </span>
+                            <span>Source: Sept 28, 2026 Official Statement (pp. 44–46)</span>
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  </tfoot>
                 </table>
               </div>
             </div>
@@ -885,7 +1202,8 @@ export function EmmaApp() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
           <div>
             <p className="font-semibold text-white">
-              Quincy Municipal Debt Compendium • Source Data: MSRB EMMA
+              Quincy Municipal Debt Compendium • Source Data: MSRB EMMA Official Statements &amp;
+              Audited Financial Statements
             </p>
             <p className="text-slate-400 mt-1">
               Independent civic research on Darjix.com. Not investment, municipal, or legal advice.
@@ -893,7 +1211,7 @@ export function EmmaApp() {
           </div>
           <div className="flex flex-wrap items-center gap-4 font-mono">
             <a href="/quincy-finances" className="text-amber-300 hover:underline">
-              ← Quincy $1.8B Debt Explained
+              ← Quincy Debt Explained
             </a>
             <a
               href={QUINCY_EMMA_METADATA.emma_issuer_url}

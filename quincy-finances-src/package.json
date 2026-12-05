@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "ingest:emma": "../.venv/bin/python scripts/ingest_quincy_emma.py",
+    "ingest:emma": "../.venv/bin/python3.14 scripts/ingest_quincy_emma.py",
     "build": "tsc -b && vite build && node scripts/sync-to-public.mjs",
     "preview": "vite preview"
   },
