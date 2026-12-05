@@ -6,11 +6,5 @@ export default defineConfig({
   plugins: [react()],
   build: {
     target: 'esnext',
-    rollupOptions: {
-      input: {
-        main: new URL('./index.html', import.meta.url).pathname,
-        emma: new URL('./emma/index.html', import.meta.url).pathname,
-      },
-    },
   },
 });
