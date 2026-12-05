@@ -19,18 +19,18 @@ import {
 export const RiskSimulatorsSection: React.FC = () => {
   // Simulator A State: T-Bill & BAN Refinancing
   const [selectedPresetId, setSelectedPresetId] = useState<string>('current-market');
-  const [banRefiRate, setBanRefiRate] = useState<number>(4.15);
-  const [tBillReferenceRate, setTBillReferenceRate] = useState<number>(4.30);
+  const [banRefiRate, setBanRefiRate] = useState<number>(4.35);
+  const [tBillReferenceRate, setTBillReferenceRate] = useState<number>(4.10);
   const [amortizationYears, setAmortizationYears] = useState<number>(25);
-  const [banPrincipalToBondM, setBanPrincipalToBondM] = useState<number>(508);
+  const [banPrincipalToBondM, setBanPrincipalToBondM] = useState<number>(562);
 
   // Simulator B State: Quincy Center DIF Breakeven
   const [difGrowthRate, setDifGrowthRate] = useState<number>(2.5);
   const [difOccupancyPct, setDifOccupancyPct] = useState<number>(88);
-  const [difBondRate, setDifBondRate] = useState<number>(3.85);
+  const [difBondRate, setDifBondRate] = useState<number>(4.35);
 
   // Simulator C State: $475M Pension Bond Arbitrage
-  const [pobMarketReturn, setPobMarketReturn] = useState<number>(6.2);
+  const [pobMarketReturn, setPobMarketReturn] = useState<number>(6.0);
 
   const banSim = simulateBanRefinancing(banPrincipalToBondM, banRefiRate, amortizationYears, 2.15);
   const difSim = simulateQuincyCenterDif(difGrowthRate, difBondRate, difOccupancyPct);
@@ -154,7 +154,7 @@ export const RiskSimulatorsSection: React.FC = () => {
                 />
                 <div className="flex justify-between text-[11px] font-mono text-slate-600 mt-1">
                   <span>1.50% (2021 Low)</span>
-                  <span>4.15% (Current Muni AA)</span>
+                  <span>4.35% (2026 Muni AA-)</span>
                   <span>7.50% (Severe Stress)</span>
                 </div>
               </div>
@@ -177,16 +177,16 @@ export const RiskSimulatorsSection: React.FC = () => {
                     id="ban-principal-slider"
                     type="range"
                     min={200}
-                    max={650}
+                    max={700}
                     step={10}
                     value={banPrincipalToBondM}
                     onChange={(e) => setBanPrincipalToBondM(Number(e.target.value))}
                     className="w-full cursor-pointer"
                   />
                   <div className="flex justify-between text-[10px] font-mono text-slate-600">
-                    <span>$200M Partial</span>
-                    <span>$508M Current BANs</span>
-                    <span>$650M w/ CIP</span>
+                    <span>$236M Non-DIF</span>
+                    <span>$562M Active BANs</span>
+                    <span>$692M Auth.</span>
                   </div>
                 </div>
 
@@ -362,19 +362,20 @@ export const RiskSimulatorsSection: React.FC = () => {
             <div>
               <div className="bg-slate-900 text-white px-6 py-4">
                 <span className="text-xs font-mono uppercase tracking-widest text-teal-400 block">
-                  Simulator B • The “Quincy Center Bet” ($210M DIF Exposure)
+                  Simulator B • The “Quincy Center Bet” ($355.5M Validated DIF Debt)
                 </span>
                 <h3 className="text-xl font-serif font-bold flex items-center gap-2 mt-0.5">
                   <Building className="w-5 h-5 text-teal-400" aria-hidden="true" />
-                  Will Downtown Commercial Growth Pay for Its Own Debt?
+                  Will Downtown Commercial Growth Cover $355.5M in DIF Debt?
                 </h3>
               </div>
 
               <div className="p-6 space-y-5">
                 <p className="text-xs sm:text-sm text-slate-700">
-                  The city’s downtown financing plan (DIF) counts on new Quincy Center property taxes
-                  to pay off ~$210M in garages and street upgrades. If new buildings or tenants lag
-                  behind schedule, <strong>homeowners and businesses citywide must cover the shortfall</strong>.
+                  Per the Sept 2026 Official Statement (p. 44), Quincy’s downtown DIF debt has grown
+                  to <strong>$355.5M</strong> ($326.5M in rolling short-term BANs + $29.0M in bonds,
+                  with $350.5M authorized unissued). If downtown incremental tax growth lags permanent
+                  bond costs, <strong>taxpayers citywide must cover the shortfall</strong>.
                 </p>
 
                 <div className="space-y-4 bg-stone-100 p-4 rounded-xl border border-stone-200">
@@ -526,10 +527,11 @@ export const RiskSimulatorsSection: React.FC = () => {
 
               <div className="p-6 space-y-5">
                 <p className="text-xs sm:text-sm text-slate-700">
-                  After Quincy’s unfunded pension liability grew from $165.2M (2007) to $426.7M
-                  (2021), the city borrowed $475M in Dec. 2021 ($575M with interest) to invest in
-                  the pension fund. Following a $90M loss in 2022, the fund is ~95–96% funded in
-                  May 2026, and the board raised its return target from 6.75% to 7.25%:
+                  Quincy borrowed $475M in Dec 2021 ($574.8M with interest; $432.9M principal left at
+                  6/30/2026) to fund its pension system. Per the Sept 2026 Official Statement (p. 50),
+                  2022 investment losses reopened a <strong>$71.1M unfunded liability</strong> (93%
+                  funded at a 6.75% return assumption), projected at <strong>$82.1M</strong> as of
+                  July 1, 2025:
                 </p>
 
                 <div className="bg-stone-100 p-4 rounded-xl border border-stone-200">
@@ -551,7 +553,7 @@ export const RiskSimulatorsSection: React.FC = () => {
                   />
                   <div className="flex justify-between text-[10px] font-mono text-slate-600 mt-1">
                     <span>2.89% (Bond Interest Cost)</span>
-                    <span>7.25% (2026 Target)</span>
+                    <span>6.75% (Actuarial Target)</span>
                     <span>9.0% (Bull Market)</span>
                   </div>
                 </div>
@@ -583,7 +585,7 @@ export const RiskSimulatorsSection: React.FC = () => {
                     <span className="text-lg font-bold text-slate-900">
                       ${pobSim.actuarialTargetBalanceM.toFixed(0)}M
                     </span>
-                    <span className="text-[10px] text-slate-600 block">at 7.0% target</span>
+                    <span className="text-[10px] text-slate-600 block">at 6.75% target</span>
                   </div>
                 </div>
               </div>
@@ -605,10 +607,10 @@ export const RiskSimulatorsSection: React.FC = () => {
                 </span>
                 <span className="text-xs block mt-0.5">
                   {pobSim.netSurplusOrUnfundedLiabilityM >= 0
-                    ? `Pension tranche finishes $${pobSim.netSurplusOrUnfundedLiabilityM.toFixed(0)}M ahead of the 7.0% actuarial schedule.`
+                    ? `Pension tranche finishes $${pobSim.netSurplusOrUnfundedLiabilityM.toFixed(0)}M ahead of the 6.75% actuarial schedule.`
                     : `Even after paying $37.2M/yr on the bonds, a ${pobMarketReturn}% return leaves a $${Math.abs(
                         pobSim.netSurplusOrUnfundedLiabilityM
-                      ).toFixed(0)}M actuarial shortfall vs. the 7% target.`}
+                      ).toFixed(0)}M actuarial shortfall vs. the 6.75% target.`}
                 </span>
               </div>
               <span className="text-xl font-mono font-bold">

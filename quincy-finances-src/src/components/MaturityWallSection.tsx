@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { QUINCY_MATURITY_SCHEDULE } from '../data/quincyFinancesData';
+import {
+  QUINCY_HEADLINE_METRICS,
+  QUINCY_MATURITY_SCHEDULE,
+} from '../data/quincyFinancesData';
 import { calculateAnnualAmortizationM } from '../utils/financialCalculators';
 import { CalendarClock, Eye, EyeOff, Flame, Info } from 'lucide-react';
 
@@ -7,31 +10,40 @@ export const MaturityWallSection: React.FC = () => {
   const [viewMode, setViewMode] = useState<'scheduled-only' | 'ban-cliff' | 'amortized-projection'>(
     'amortized-projection'
   );
-  const [assumedRefiRate, setAssumedRefiRate] = useState<number>(4.25);
+  const [assumedRefiRate, setAssumedRefiRate] = useState<number>(4.35);
 
-  // If the $508M in short-term BANs are converted into 25-year bonds starting FY2026:
-  const annualBanConversionDebtServiceM = calculateAnnualAmortizationM(508, assumedRefiRate, 25);
+  const banTotalM = QUINCY_HEADLINE_METRICS.shortTermBansOutstandingM; // $562.0M
+  // If the $562.0M in short-term BANs are converted into 25-year bonds starting FY2028:
+  const annualBanConversionDebtServiceM = calculateAnnualAmortizationM(
+    banTotalM,
+    assumedRefiRate,
+    25
+  );
 
   return (
     <section id="step-3" className="py-14 md:py-20 border-b border-stone-300 scroll-mt-28 cv-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-4">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-rose-800 block mb-2">
-            Step 3 • When the Bills Come Due (FY2025–FY2045)
+            Step 3 • Validated Maturity Schedule (FY2026–FY2046, Sept 2026 OS pp. 45–46)
           </span>
           <h2 className="fluid-section-title font-serif font-bold text-slate-900">
-            When the Bills Come Due: The $508M Short-Term Loan “Cliff”
+            When the Bills Come Due: The $562M Aug–Oct 2027 Short-Term Loan “Cliff”
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-8">
           <div className="lg:col-span-8">
             <p className="text-slate-700 text-base sm:text-lg">
-              Typical city debt charts only show <em>already locked-in</em> long-term loans, which
-              makes future payments look like they steadily shrink. That view leaves out{' '}
-              <strong className="text-rose-800">~$508M in short-term bridge loans (BANs)</strong>{' '}
-              that come due within 12–18 months and must be renewed or converted into permanent
-              25-year loans.
+              Quincy’s official bonded debt schedule ($91.8M in FY2027, gradually stepping down)
+              excludes{' '}
+              <strong className="text-rose-800">
+                $562,002,921 in short-term Bond Anticipation Notes
+              </strong>
+              —all maturing within a 60-day window on{' '}
+              <strong>August 13, 2027 ($361.8M)</strong> and{' '}
+              <strong>October 12, 2027 ($200.2M)</strong> (FY2028). Those notes must either be
+              rolled over again or permanently bonded over 20–30 years.
             </p>
           </div>
 
@@ -70,7 +82,7 @@ export const MaturityWallSection: React.FC = () => {
               >
                 <span className="flex items-center gap-2">
                   <Flame className="w-3.5 h-3.5 text-rose-500" aria-hidden="true" />
-                  2. Raw Contractual Maturity ($508M BAN Wall)
+                  2. Contractual Maturity ($562M FY28 Wall)
                 </span>
               </button>
 
@@ -85,7 +97,7 @@ export const MaturityWallSection: React.FC = () => {
               >
                 <span className="flex items-center gap-2">
                   <EyeOff className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-                  3. Official Bonded Only (Hides $508M BANs)
+                  3. Official Bonded Only (Hides $562M BANs)
                 </span>
               </button>
             </div>
@@ -99,15 +111,15 @@ export const MaturityWallSection: React.FC = () => {
               <h3 className="text-lg font-serif font-bold text-slate-900 flex items-center gap-2">
                 <CalendarClock className="w-5 h-5 text-rose-700" aria-hidden="true" />
                 {viewMode === 'amortized-projection' &&
-                  `Annual Debt Service Schedule Including 25-Year Takeout of $508M BANs (at ${assumedRefiRate}%)`}
+                  `Official Bonded Debt Service + 25-Year Takeout of $562M BANs (at ${assumedRefiRate.toFixed(2)}%)`}
                 {viewMode === 'ban-cliff' &&
-                  'Raw Contractual Maturity Wall: Showing $508M in Short-Term Notes Maturing FY25–FY26'}
+                  'Contractual Maturity Wall: $562.0M in Short-Term Notes Coming Due Aug & Oct 2027 (FY2028)'}
                 {viewMode === 'scheduled-only' &&
-                  'Long-Term Bonded Debt Service Only (Excludes $508M Short-Term BANs)'}
+                  'Official Long-Term Bonded Debt Service Only (Sept 2026 OS p. 46 — Excludes $562M BANs)'}
               </h3>
               <p className="text-xs text-slate-600 mt-0.5">
-                Notice how the orange Pension Obligation Bond ($37.2M/yr) locks in a rigid floor
-                every single year until a sharp drop-off in FY2040.
+                Notice how the gold Pension Obligation Bond ($37.17M/yr) locks in an unbreakable
+                floor every single year until FY2040.
               </p>
             </div>
 
@@ -124,7 +136,7 @@ export const MaturityWallSection: React.FC = () => {
                   type="range"
                   min={2.0}
                   max={6.5}
-                  step={0.25}
+                  step={0.05}
                   value={assumedRefiRate}
                   onChange={(e) => setAssumedRefiRate(Number(e.target.value))}
                   className="w-28 cursor-pointer"
@@ -137,29 +149,29 @@ export const MaturityWallSection: React.FC = () => {
           <div className="flex flex-wrap gap-4 mb-6 text-xs font-mono">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-sm bg-blue-700 inline-block" />
-              Core Capital & Enterprise Bonds (P&I)
+              Core Capital &amp; Enterprise Bonds (P&amp;I)
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-sm bg-amber-500 inline-block" />
-              Pension Obligation Bonds ($37.2M/yr through 2040)
+              Pension Obligation Bonds ($37.17M/yr through FY2040)
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-sm bg-teal-700 inline-block" />
-              Quincy Center DIF Bonds
+              Bonded Quincy Center DIF
             </span>
             {viewMode !== 'scheduled-only' && (
               <span className="inline-flex items-center gap-1.5 font-bold text-rose-800">
                 <span className="w-3 h-3 rounded-sm bg-rose-600 inline-block" />
                 {viewMode === 'ban-cliff'
-                  ? 'Short-Term BAN Rollover Cliff ($508M Total)'
-                  : `Refinanced $508M BANs (+$${annualBanConversionDebtServiceM.toFixed(1)}M/yr)`}
+                  ? 'Short-Term BAN Maturity Cliff ($562.0M in FY2028)'
+                  : `Refinanced $562.0M BANs (+$${annualBanConversionDebtServiceM.toFixed(1)}M/yr from FY28)`}
               </span>
             )}
           </div>
 
-          {/* Interactive Bar Chart (FY2025 - FY2045) */}
+          {/* Interactive Bar Chart (FY2026 - FY2046) */}
           {(() => {
-            const maxScaleM = viewMode === 'ban-cliff' ? 420 : 140;
+            const maxScaleM = viewMode === 'ban-cliff' ? 680 : 150;
             const yAxisTicks = [1, 0.75, 0.5, 0.25, 0].map((frac) =>
               Math.round(maxScaleM * frac)
             );
@@ -168,7 +180,7 @@ export const MaturityWallSection: React.FC = () => {
               <div
                 className="bg-stone-50 rounded-xl border border-stone-200 px-3 sm:px-4 pb-3 pt-2 overflow-x-auto"
                 role="img"
-                aria-label="Stacked bar chart of Quincy's annual debt service from FY2025 to FY2045 across Capital Bonds, Pension Bonds, DIF, and Short-Term BAN refinancing."
+                aria-label="Stacked bar chart of Quincy's annual debt service from FY2026 to FY2046 across Capital Bonds, Pension Bonds, DIF, and $562M Short-Term BAN refinancing."
               >
                 <div className="min-w-[680px] pt-8">
                   <div className="flex items-stretch">
@@ -178,7 +190,10 @@ export const MaturityWallSection: React.FC = () => {
                       className="w-12 shrink-0 h-56 flex flex-col justify-between items-end pr-2.5 text-[10px] font-mono text-slate-500 select-none"
                     >
                       {yAxisTicks.map((tick) => (
-                        <span key={tick} className="leading-none -translate-y-1/2 first:translate-y-0 last:translate-y-1/2">
+                        <span
+                          key={tick}
+                          className="leading-none -translate-y-1/2 first:translate-y-0 last:translate-y-1/2"
+                        >
                           ${tick}M
                         </span>
                       ))}
@@ -207,13 +222,15 @@ export const MaturityWallSection: React.FC = () => {
                       <div className="relative z-10 flex items-end gap-1 sm:gap-1.5 h-full px-1">
                         {QUINCY_MATURITY_SCHEDULE.map((row, idx) => {
                           const coreCapitalM =
-                            row.goBondPrincipalM + row.goBondInterestM + row.enterpriseDebtServiceM;
+                            row.goBondPrincipalM +
+                            row.goBondInterestM +
+                            row.enterpriseDebtServiceM;
                           const pobM = row.pobPrincipalM + row.pobInterestM;
                           const difM = row.difDebtServiceM;
                           const banOverlayM =
                             viewMode === 'ban-cliff'
                               ? row.shortTermBanMaturityM
-                              : viewMode === 'amortized-projection' && row.fiscalYear >= 2026
+                              : viewMode === 'amortized-projection' && row.fiscalYear >= 2028
                               ? annualBanConversionDebtServiceM
                               : 0;
 
@@ -223,7 +240,8 @@ export const MaturityWallSection: React.FC = () => {
                           const banPctOfBar = totalBarM > 0 ? (banOverlayM / totalBarM) * 100 : 0;
                           const difPctOfBar = totalBarM > 0 ? (difM / totalBarM) * 100 : 0;
                           const pobPctOfBar = totalBarM > 0 ? (pobM / totalBarM) * 100 : 0;
-                          const corePctOfBar = totalBarM > 0 ? (coreCapitalM / totalBarM) * 100 : 0;
+                          const corePctOfBar =
+                            totalBarM > 0 ? (coreCapitalM / totalBarM) * 100 : 0;
 
                           const tooltipAlignClass =
                             idx <= 1
@@ -260,7 +278,7 @@ export const MaturityWallSection: React.FC = () => {
                                   <div
                                     style={{ height: `${difPctOfBar}%` }}
                                     className="w-full bg-teal-700 border-b border-white/25 transition-all duration-300"
-                                    title={`FY${row.fiscalYear} DIF Debt Service: $${difM.toFixed(1)}M`}
+                                    title={`FY${row.fiscalYear} Bonded DIF Debt Service: $${difM.toFixed(1)}M`}
                                   />
                                 )}
                                 {pobM > 0 && (
@@ -308,36 +326,37 @@ export const MaturityWallSection: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
             <div className="p-4 rounded-xl bg-rose-50 border border-rose-200">
               <span className="text-xs font-mono uppercase font-bold text-rose-900 block">
-                2025–2026: The $508M Rollover Wall
+                Aug–Oct 2027 (FY28): The $562M Wall
               </span>
               <p className="text-xs sm:text-sm text-rose-950 mt-1">
-                Converting $508M of short-term notes into 25-year bonds at{' '}
-                <strong>{assumedRefiRate}%</strong> adds{' '}
-                <strong>${annualBanConversionDebtServiceM.toFixed(1)}M per year</strong> in permanent
-                annual debt service—pushing Quincy’s peak annual debt bill past{' '}
-                <strong>${(88.8 + annualBanConversionDebtServiceM - 15).toFixed(1)}M/year</strong>.
+                Converting $562.0M of short-term notes into 25-year bonds at{' '}
+                <strong>{assumedRefiRate.toFixed(2)}%</strong> adds{' '}
+                <strong>${annualBanConversionDebtServiceM.toFixed(1)}M/yr</strong> in permanent
+                debt service—pushing total annual debt payments across all funds to{' '}
+                <strong>${(88.9 + annualBanConversionDebtServiceM).toFixed(1)}M/year</strong> in
+                FY2028.
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-amber-50 border border-amber-200">
               <span className="text-xs font-mono uppercase font-bold text-amber-900 block">
-                2025–2039: The 15-Year POB Plateau
+                FY2026–2040: The $37.2M/Yr POB Floor
               </span>
               <p className="text-xs sm:text-sm text-amber-950 mt-1">
-                The yellow band ($37.2M/yr) does not decline for the next 15 years. Even if property
-                tax growth slows or state aid is cut, Quincy must legally wire $37.2M to pension
-                bondholders every year through FY2039.
+                The gold band ($37.17M/yr) never declines through FY2040—and because 2022 market
+                losses reopened an <strong>$82.1M unfunded pension liability</strong>, Quincy still
+                pays ~$9.6M–$16.0M/yr in pension assessments on top of the bond bill.
               </p>
             </div>
 
             <div className="p-4 rounded-xl bg-stone-100 border border-stone-300">
               <span className="text-xs font-mono uppercase font-bold text-slate-800 block">
-                FY2040–2041: The Pension Bond Drop-Off
+                FY2041+: The Post-POB Drop-Off
               </span>
               <p className="text-xs sm:text-sm text-slate-700 mt-1">
-                Relief finally arrives in FY2040–2041 when the 2021 Pension Obligation Bonds mature—
-                assuming pension investment returns hit their ~7.0% target and haven't created a new
-                unfunded liability in the meantime.
+                Bonded debt service finally drops from $64.8M (FY2040) to $24.6M (FY2041) once the
+                2021 Pension Bonds mature—excluding whatever permanent bonds replace today’s $562M
+                in BANs and $159.5M in unissued authorizations.
               </p>
             </div>
           </div>
@@ -348,7 +367,7 @@ export const MaturityWallSection: React.FC = () => {
           <summary className="cursor-pointer font-mono text-xs sm:text-sm font-semibold text-slate-800 flex items-center justify-between">
             <span className="inline-flex items-center gap-2">
               <Info className="w-4 h-4 text-blue-700" aria-hidden="true" />
-              View Year-by-Year Debt Service Table (FY2025–FY2045 in $ Millions)
+              View Validated Year-by-Year Debt Service Table (FY2026–FY2046 in $ Millions)
             </span>
           </summary>
           <div className="mt-4 overflow-x-auto max-h-80">
@@ -358,30 +377,31 @@ export const MaturityWallSection: React.FC = () => {
                   <th className="py-2 px-3">Fiscal Year</th>
                   <th className="py-2 px-3 text-right">Core GO + Enterprise ($M)</th>
                   <th className="py-2 px-3 text-right">Pension Bonds POB ($M)</th>
-                  <th className="py-2 px-3 text-right">Quincy Center DIF ($M)</th>
-                  <th className="py-2 px-3 text-right">Refinanced BAN Add-On ($M)</th>
+                  <th className="py-2 px-3 text-right">Bonded DIF ($M)</th>
+                  <th className="py-2 px-3 text-right">Refinanced $562M BANs ($M)</th>
                   <th className="py-2 px-3 text-right">Total Projected ($M)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-200">
                 {QUINCY_MATURITY_SCHEDULE.map((r) => {
-                  const core = r.goBondPrincipalM + r.goBondInterestM + r.enterpriseDebtServiceM;
+                  const core =
+                    r.goBondPrincipalM + r.goBondInterestM + r.enterpriseDebtServiceM;
                   const pob = r.pobPrincipalM + r.pobInterestM;
-                  const banAdd = r.fiscalYear >= 2026 ? annualBanConversionDebtServiceM : 0;
+                  const banAdd = r.fiscalYear >= 2028 ? annualBanConversionDebtServiceM : 0;
                   const tot = core + pob + r.difDebtServiceM + banAdd;
                   return (
                     <tr key={r.fiscalYear} className="hover:bg-stone-50">
                       <td className="py-1.5 px-3 font-bold">FY{r.fiscalYear}</td>
-                      <td className="py-1.5 px-3 text-right">${core.toFixed(1)}M</td>
-                      <td className="py-1.5 px-3 text-right text-amber-800">${pob.toFixed(1)}M</td>
+                      <td className="py-1.5 px-3 text-right">${core.toFixed(2)}M</td>
+                      <td className="py-1.5 px-3 text-right text-amber-800">${pob.toFixed(2)}M</td>
                       <td className="py-1.5 px-3 text-right text-teal-800">
-                        ${r.difDebtServiceM.toFixed(1)}M
+                        ${r.difDebtServiceM.toFixed(2)}M
                       </td>
                       <td className="py-1.5 px-3 text-right text-rose-800">
-                        ${banAdd.toFixed(1)}M
+                        ${banAdd.toFixed(2)}M
                       </td>
                       <td className="py-1.5 px-3 text-right font-bold text-slate-900">
-                        ${tot.toFixed(1)}M
+                        ${tot.toFixed(2)}M
                       </td>
                     </tr>
                   );

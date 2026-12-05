@@ -1,26 +1,34 @@
 import React, { useState } from 'react';
-import { QUINCY_DEBT_BUCKETS, DebtBucket } from '../data/quincyFinancesData';
-import { AlertCircle, CheckCircle2, Info, Layers, Scale } from 'lucide-react';
+import {
+  QUINCY_DEBT_BUCKETS,
+  QUINCY_HEADLINE_METRICS,
+  DebtBucket,
+} from '../data/quincyFinancesData';
+import { AlertCircle, CheckCircle2, ExternalLink, Info, Layers, Scale } from 'lucide-react';
 
 export const DebtAnatomySection: React.FC = () => {
-  const [selectedBucket, setSelectedBucket] = useState<DebtBucket>(QUINCY_DEBT_BUCKETS[0]);
+  // Default to Quincy Center DIF or Short-Term BANs to highlight risk, or first bucket
+  const [selectedBucket, setSelectedBucket] = useState<DebtBucket>(QUINCY_DEBT_BUCKETS[2]);
 
   return (
     <section id="step-2" className="py-14 md:py-20 border-b border-stone-300 scroll-mt-28 cv-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-10">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-rose-800 block mb-2">
-            Step 2 • Anatomy of the Liabilities
+            Step 2 • Validated Anatomy of the Liabilities (Sept 2026 Direct Debt Summary)
           </span>
           <h2 className="fluid-section-title font-serif font-bold text-slate-900">
-            Not All City Debt Is the Same: The Four Buckets of Quincy’s Debt ($1.8B as of May 2026)
+            The Four Buckets of Quincy’s $1,546.3M Principal Debt ($1.87B With Interest)
           </h2>
           <p className="mt-3 text-slate-700 text-base sm:text-lg">
-            Usually, cities borrow with long-term, fixed-rate loans to build schools, water mains,
-            and roads. Quincy is unusual because{' '}
-            <strong>more than 60% of its total borrowing</strong> is outside those everyday projects—split
-            between short-term variable-rate bridge loans (called BANs) and big loans taken out to
-            invest in the city pension fund (Pension Obligation Bonds).
+            Most cities borrow primarily with long-term fixed-rate bonds for schools, roads, and
+            water mains. Per Page 44 of Quincy’s September 2026 Official Statement,{' '}
+            <strong>66.2% of Quincy’s $1,546.3M direct principal</strong> sits outside standard
+            long-term capital bonds—concentrated in{' '}
+            <strong>$432.9M of Pension Obligation Bonds</strong>,{' '}
+            <strong>$355.5M of Quincy Center DIF debt</strong> ($326.5M of it in short-term BANs),
+            and <strong>$235.5M of non-DIF short-term BANs</strong> (bringing total short-term BANs
+            to <strong>$562.0M, or 36.3% of all direct debt</strong>).
           </p>
         </div>
 
@@ -29,7 +37,7 @@ export const DebtAnatomySection: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <span className="text-xs font-mono uppercase tracking-wider font-semibold text-slate-600 flex items-center gap-1.5">
               <Layers className="w-4 h-4 text-slate-700" aria-hidden="true" />
-              Click Any Segment Below to Inspect Rationale vs. Taxpayer Risk ($1,618M Total)
+              Click Any Segment Below to Inspect Rationale vs. Taxpayer Risk ($1,546.3M Principal — Zero Double-Counting)
             </span>
             <span className="text-xs font-mono text-slate-600">
               Selected: <strong className="text-slate-900">{selectedBucket.name}</strong>
@@ -40,7 +48,7 @@ export const DebtAnatomySection: React.FC = () => {
           <div
             className="h-16 w-full rounded-xl overflow-hidden flex border-2 border-slate-900 p-0.5 bg-slate-900 gap-0.5"
             role="group"
-            aria-label="Proportional breakdown of Quincy's $1.618 Billion debt across 4 categories"
+            aria-label="Proportional breakdown of Quincy's $1,546.3 Million direct debt principal across 4 mutually-exclusive categories"
           >
             {QUINCY_DEBT_BUCKETS.map((bucket) => {
               const isSelected = selectedBucket.id === bucket.id;
@@ -60,7 +68,7 @@ export const DebtAnatomySection: React.FC = () => {
                   }`}
                 >
                   <span className="font-mono text-xs sm:text-sm font-bold truncate drop-shadow">
-                    ${bucket.amountMillions}M ({bucket.sharePercent}%)
+                    ${bucket.amountMillions.toFixed(1)}M ({bucket.sharePercent}%)
                   </span>
                   <span className="text-[11px] font-medium truncate opacity-95 hidden sm:block">
                     {bucket.shortName}
@@ -106,7 +114,9 @@ export const DebtAnatomySection: React.FC = () => {
                     </span>
                   </div>
                   <div className="mt-1">
-                    <span className="text-xl font-mono font-bold">${bucket.amountMillions}M</span>
+                    <span className="text-xl font-mono font-bold">
+                      ${bucket.amountMillions.toFixed(1)}M
+                    </span>
                     <span
                       className={`text-xs font-mono ml-1.5 ${
                         isSelected ? 'text-slate-300' : 'text-slate-600'
@@ -138,11 +148,13 @@ export const DebtAnatomySection: React.FC = () => {
             </div>
             <div className="flex items-center gap-6 font-mono">
               <div>
-                <span className="text-xs uppercase opacity-85 block">Principal / Exposure</span>
-                <span className="text-2xl font-bold">${selectedBucket.amountMillions}M</span>
+                <span className="text-xs uppercase opacity-85 block">Validated Principal</span>
+                <span className="text-2xl font-bold">
+                  ${selectedBucket.amountMillions.toFixed(1)}M
+                </span>
               </div>
               <div>
-                <span className="text-xs uppercase opacity-85 block">Est. Avg Rate</span>
+                <span className="text-xs uppercase opacity-85 block">Coupon / Rate</span>
                 <span className="text-2xl font-bold">{selectedBucket.avgRatePercent}%</span>
               </div>
               <div className="hidden sm:block">
@@ -164,7 +176,7 @@ export const DebtAnatomySection: React.FC = () => {
               </p>
               <div className="mt-4 pt-4 border-t border-stone-200">
                 <span className="text-xs font-mono uppercase font-semibold text-slate-600 block mb-2">
-                  Notable Projects & Issuances in This Bucket:
+                  Verified Issuances &amp; Allocations in This Bucket:
                 </span>
                 <ul className="space-y-1 text-xs sm:text-sm text-slate-700">
                   {selectedBucket.examples.map((ex) => (
@@ -197,47 +209,54 @@ export const DebtAnatomySection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-rose-200 flex items-center justify-between text-xs font-mono text-rose-900">
+              <div className="mt-4 pt-3 border-t border-rose-200 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-rose-900">
                 <span>
                   Household Share of This Bucket:{' '}
                   <strong>
                     $
                     {Math.round(
-                      (selectedBucket.amountMillions * 1_000_000) / 44800
+                      (selectedBucket.amountMillions * 1_000_000) /
+                        QUINCY_HEADLINE_METRICS.households
                     ).toLocaleString()}{' '}
                     per Quincy household
                   </strong>
                 </span>
-                <a
-                  href="#step-4"
-                  className="underline font-bold hover:text-rose-700"
-                >
-                  Stress-test in Simulator →
-                </a>
+                <div className="flex items-center gap-3">
+                  <a
+                    href="/quincy-finances/emma"
+                    className="underline font-bold hover:text-rose-700 inline-flex items-center gap-1"
+                  >
+                    <span>Browse EMMA Series</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                  <a href="#step-4" className="underline font-bold hover:text-rose-700">
+                    Stress-test in Simulator →
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </article>
 
-        {/* Accessible Semantic Data Table Drawer per modern-web-guidance */}
+        {/* Accessible Semantic Data Table Drawer */}
         <details className="methodology-drawer bg-white rounded-xl border border-stone-300 p-4">
           <summary className="cursor-pointer font-mono text-xs sm:text-sm font-semibold text-slate-800 flex items-center justify-between">
             <span className="inline-flex items-center gap-2">
               <Info className="w-4 h-4 text-blue-700" aria-hidden="true" />
-              Inspect Full Debt Portfolio Table & Statutory Debt Limit Breakdown
+              Inspect Full Sept 2026 Direct Debt Summary &amp; Off-Balance-Sheet Liabilities
             </span>
           </summary>
-          <div className="mt-4 overflow-x-auto">
+          <div className="mt-4 overflow-x-auto space-y-4">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr className="border-b-2 border-slate-300 font-mono text-xs uppercase text-slate-600 bg-stone-50">
-                  <th className="py-2.5 px-3">Debt Category</th>
-                  <th className="py-2.5 px-3 text-right">Amount ($M)</th>
+                  <th className="py-2.5 px-3">Debt Category (Mutually Exclusive)</th>
+                  <th className="py-2.5 px-3 text-right">Principal ($M)</th>
                   <th className="py-2.5 px-3 text-right">Share (%)</th>
                   <th className="py-2.5 px-3">Interest Structure</th>
-                  <th className="py-2.5 px-3 text-right">Est. Rate</th>
+                  <th className="py-2.5 px-3 text-right">Rate / Coupon</th>
                   <th className="py-2.5 px-3">Maturity Window</th>
-                  <th className="py-2.5 px-3">Taxpayer Risk Level</th>
+                  <th className="py-2.5 px-3">Risk Level</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-200">
@@ -257,6 +276,20 @@ export const DebtAnatomySection: React.FC = () => {
                   </tr>
                 ))}
               </tbody>
+              <tfoot className="border-t-2 border-slate-900 bg-stone-100 font-mono text-xs font-bold">
+                <tr>
+                  <td className="py-2.5 px-3">
+                    Total Direct Debt Principal (Sept 28, 2026 Official Statement p. 44)
+                  </td>
+                  <td className="py-2.5 px-3 text-right">$1,546.3M</td>
+                  <td className="py-2.5 px-3 text-right">100.0%</td>
+                  <td colSpan={4} className="py-2.5 px-3 text-slate-700 font-normal">
+                    +$324.9M contracted bond &amp; BAN interest ={' '}
+                    <strong>$1,871.2M total P+I</strong> (plus $664.8M Net OPEB &amp; $82.1M pension
+                    UAAL)
+                  </td>
+                </tr>
+              </tfoot>
             </table>
           </div>
         </details>

@@ -15,7 +15,7 @@ export const ConclusionSection: React.FC = () => {
     {
       title: 'Monitor the Annual Debt Book & BAN Rollovers',
       detail:
-        'Before each spring budget cycle, check the Quincy Office of Municipal Finance disclosures to see how much of the ~$508M short-term BAN balance has been permanently bonded—and at what interest rate.',
+        'Check Quincy’s MSRB EMMA securities filings before each budget cycle to see how much of the $562.0M short-term BAN balance (due Aug 13 & Oct 12, 2027) has been permanently bonded—and at what interest rate.',
     },
     {
       title: 'Ask Whether New Projects Are Inside the Levy',
@@ -38,7 +38,7 @@ export const ConclusionSection: React.FC = () => {
     {
       title: 'Publish a Transparent BAN-to-Bond Takeout Roadmap',
       detail:
-        'Lay out a multi-year schedule for converting the $508M short-term BAN portfolio into fixed-rate bonds, including public sensitivity tables at 4.0%–6.0% borrowing rates.',
+        'Lay out a multi-year schedule for converting the $562.0M short-term BAN portfolio ($326.5M DIF + $235.5M capital) into fixed-rate bonds, including public sensitivity tables at 4.0%–6.0% borrowing rates.',
     },
     {
       title: 'Adopt a Formal Debt-Service Cap & Reserve Floor',
@@ -48,7 +48,7 @@ export const ConclusionSection: React.FC = () => {
     {
       title: 'Publish Annual POB Arbitrage & DIF Cash-Flow Audits',
       detail:
-        'Give residents a plain-English annual scorecard comparing actual Quincy Retirement System investment returns against the 2.89% POB interest cost and 7.0% actuarial assumption.',
+        'Give residents a plain-English annual scorecard comparing actual Quincy Retirement System returns (and the $82.1M reopened pension UAAL) against the 2.89% POB interest cost and 6.75% actuarial assumption.',
     },
   ];
 
@@ -67,13 +67,14 @@ export const ConclusionSection: React.FC = () => {
             The Bottom Line for Quincy—and Concrete Steps Residents & Leaders Can Take
           </h2>
           <p className="mt-3 text-slate-700 text-base sm:text-lg">
-            Quincy’s debt footprint ($1.62B in FY2025, rising to $1.8B as of May 2026 after $200M
-            in additional borrowing) bought real physical assets—new schools, seawalls, public
-            safety facilities, and a transformed downtown. At the same time, concentrating{' '}
-            <strong>$508M in short-term BANs</strong> (including ~$330M in short-term DIF debt)
-            alongside a rigid <strong>$37.2M/year pension bond bill</strong> and an S&amp;P Global
-            bond rating downgrade leaves far less margin for error if interest rates stay elevated
-            or commercial growth slows.
+            Per Quincy’s September 28, 2026 Official Statement, the City’s direct debt principal now
+            stands at <strong>$1,546.3M</strong> (<strong>$1,871.2M</strong> including contracted
+            interest) and funded real physical assets—new schools, seawalls, a public safety
+            headquarters, and downtown infrastructure. At the same time, concentrating{' '}
+            <strong>$562.0M in short-term BANs</strong> (including <strong>$326.5M in DIF notes</strong>)
+            alongside a rigid <strong>$37.17M/year pension bond bill</strong>, just{' '}
+            <strong>$12.6M in Free Cash + General Stabilization</strong>, and an S&amp;P{' '}
+            <strong>AA- (Negative)</strong> rating leaves minimal margin for error.
           </p>
         </div>
 
@@ -84,11 +85,12 @@ export const ConclusionSection: React.FC = () => {
               Takeaway 1 • Budget Rigidity
             </span>
             <h3 className="font-serif font-bold text-lg text-slate-900 mb-1.5">
-              18.6% Debt Bite Before Services
+              19.2% Debt Bite Before Services
             </h3>
             <p className="text-sm text-slate-700">
-              Roughly $88.8M of Quincy’s $478.5M operating budget goes to debt service—roughly
-              double Cambridge (9.1%) and 6x–7x higher than Lynn (2.8%) or New Bedford (2.7%).
+              General Fund debt service doubled from $47.3M (FY2023) to <strong>$94.6M</strong> of
+              Quincy’s $492.4M FY2027 budget—more than double Cambridge (9.1%) and ~7x Lynn (2.8%)
+              or New Bedford (2.7%).
             </p>
           </div>
 
@@ -97,12 +99,12 @@ export const ConclusionSection: React.FC = () => {
               Takeaway 2 • Rate Sensitivity
             </span>
             <h3 className="font-serif font-bold text-lg text-slate-900 mb-1.5">
-              The $508M Refinancing Window
+              The $562M Aug–Oct 2027 Cliff
             </h3>
             <p className="text-sm text-slate-700">
-              Every 1% increase in permanent bond rates when converting Quincy’s $508M in short-term
-              BANs adds millions per year in fixed costs that compete with teachers, public safety,
-              and road paving.
+              Short-term BANs surged +143% since May 2025 to $562.0M, all maturing in Aug &amp; Oct
+              2027. Every +1% increase in permanent bond rates adds ~$5.6M/yr in fixed taxpayer
+              costs.
             </p>
           </div>
 
@@ -111,11 +113,12 @@ export const ConclusionSection: React.FC = () => {
               Takeaway 3 • Reserve Cushion
             </span>
             <h3 className="font-serif font-bold text-lg text-slate-900 mb-1.5">
-              Thin Buffer vs. Short-Term Debt
+              $12.6M Buffer vs. $562M BANs
             </h3>
             <p className="text-sm text-slate-700">
-              With ~$36.5M in Free Cash and Stabilization reserves against $508M in short-term
-              notes, rebuilding liquid reserves is essential to protect taxpayers from surprises.
+              With $2.06M in certified Free Cash, $10.54M in General Stabilization, and FY26’s
+              $24.05M unused Prop 2½ levy capacity slated to balance FY27 (OS p. 24), rebuilding
+              reserves is urgent.
             </p>
           </div>
         </div>
@@ -190,6 +193,14 @@ export const ConclusionSection: React.FC = () => {
             {/* Quick Links Bar */}
             <div className="mt-6 pt-4 border-t border-stone-200 flex flex-wrap items-center gap-3 text-xs font-mono">
               <a
+                href="/quincy-finances/emma"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-800 text-white font-semibold hover:bg-rose-900 transition-colors"
+              >
+                <Landmark className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
+                <span>Browse All 36 EMMA Filings</span>
+                <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+              </a>
+              <a
                 href="#step-4"
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 text-white font-semibold hover:bg-slate-800 transition-colors"
               >
@@ -245,7 +256,7 @@ export const ConclusionSection: React.FC = () => {
               </h4>
               <p className="text-xs text-slate-700">
                 Focus capital dollars on essential school, water, and road maintenance while pausing
-                discretionary projects until the $508M in short-term bridge loans is locked in.
+                discretionary projects until the $562.0M in short-term bridge loans is locked in.
               </p>
             </div>
 

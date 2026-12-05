@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { QUINCY_HEADLINE_METRICS } from '../data/quincyFinancesData';
-import { AlertTriangle, Building2, Calculator, DollarSign, FileText, ShieldAlert } from 'lucide-react';
+import { AlertTriangle, Building2, Calculator, ExternalLink, FileText } from 'lucide-react';
 
 export const HeroReceiptSection: React.FC = () => {
   const [householdTaxInput, setHouseholdTaxInput] = useState<number>(
@@ -8,25 +8,36 @@ export const HeroReceiptSection: React.FC = () => {
   );
 
   const debtPerResident = Math.round(
-    (QUINCY_HEADLINE_METRICS.comprehensiveDebtFootprintM * 1_000_000) /
+    (QUINCY_HEADLINE_METRICS.directDebtPrincipalM * 1_000_000) /
+      QUINCY_HEADLINE_METRICS.population
+  );
+  const debtWithInterestPerResident = Math.round(
+    (QUINCY_HEADLINE_METRICS.totalDebtWithInterestM * 1_000_000) /
       QUINCY_HEADLINE_METRICS.population
   );
   const debtPerHousehold = Math.round(
-    (QUINCY_HEADLINE_METRICS.comprehensiveDebtFootprintM * 1_000_000) /
+    (QUINCY_HEADLINE_METRICS.directDebtPrincipalM * 1_000_000) /
+      QUINCY_HEADLINE_METRICS.households
+  );
+  const debtWithInterestPerHousehold = Math.round(
+    (QUINCY_HEADLINE_METRICS.totalDebtWithInterestM * 1_000_000) /
       QUINCY_HEADLINE_METRICS.households
   );
 
   const debtSharePct =
-    (QUINCY_HEADLINE_METRICS.fy2025TotalDebtServiceM /
-      QUINCY_HEADLINE_METRICS.fy2025OperatingBudgetM) *
+    (QUINCY_HEADLINE_METRICS.fy2027TotalDebtServiceM /
+      QUINCY_HEADLINE_METRICS.fy2027OperatingBudgetM) *
     100;
 
+  const pobSharePct =
+    (QUINCY_HEADLINE_METRICS.annualPobDebtServiceM /
+      QUINCY_HEADLINE_METRICS.fy2027OperatingBudgetM) *
+    100;
+  const nonPobDebtSharePct = debtSharePct - pobSharePct;
+  const servicesSharePct = 100 - debtSharePct;
+
   const userTaxGoingToDebt = Math.round(householdTaxInput * (debtSharePct / 100));
-  const userTaxGoingToPob = Math.round(
-    householdTaxInput *
-      (QUINCY_HEADLINE_METRICS.annualPobDebtServiceM /
-        QUINCY_HEADLINE_METRICS.fy2025OperatingBudgetM)
-  );
+  const userTaxGoingToPob = Math.round(householdTaxInput * (pobSharePct / 100));
 
   return (
     <>
@@ -35,36 +46,48 @@ export const HeroReceiptSection: React.FC = () => {
       ===================================================================== */}
       <section id="introduction" className="py-12 md:py-16 border-b border-stone-300 scroll-mt-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-4">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-mono text-slate-600">
-              Sources: Quincy Office of Municipal Finance • MA DOR DLS Databank • US Treasury • The Patriot Ledger (May 2026)
+              Validated Primary Sources: Sept 28, 2026 &amp; July 23, 2026 MSRB EMMA Official Statements • FY2025 Audited ACFR • MA DOR DLS
             </span>
+            <a
+              href="/quincy-finances/emma"
+              className="inline-flex items-center gap-1 text-xs font-mono font-bold text-rose-800 hover:underline"
+            >
+              <span>Inspect All 36 EMMA Bond &amp; BAN Filings →</span>
+            </a>
           </div>
 
           <div className="space-y-6">
             <h1 className="fluid-hero-title font-serif font-bold text-slate-900 tracking-tight">
-              The $1.8 Billion Tab: Inside Quincy’s Debt Machine
+              The $1.87 Billion Tab: Inside Quincy’s Debt Machine
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-700 leading-relaxed font-normal">
-              Over the past decade, the City of Quincy has taken on one of the largest municipal
-              borrowing loads in New England. By combining{' '}
+              While the City of Quincy has not updated its local online Debt Overview since May 2025,
+              legally required securities disclosures filed on <strong>MSRB EMMA</strong> through
+              September 28, 2026 reveal the full picture: Quincy now carries{' '}
               <strong className="font-semibold text-slate-900">
-                $475M in loans to fund city pensions
+                $1,546.3M in direct principal debt
               </strong>{' '}
-              (Pension Obligation Bonds), over{' '}
+              — or{' '}
               <strong className="font-semibold text-slate-900">
-                $200M in downtown Quincy Center development loans
-              </strong>{' '}
-              (DIF), and roughly{' '}
+                $1,871.2M ($1.87B) including contracted bond and note interest
+              </strong>
+              . Driven by{' '}
+              <strong className="font-semibold text-slate-900">
+                $432.9M in remaining Pension Obligation Bonds
+              </strong>
+              ,{' '}
+              <strong className="font-semibold text-slate-900">
+                $355.5M in downtown Quincy Center DIF debt
+              </strong>
+              , and a surging{' '}
               <strong className="font-semibold text-rose-800">
-                $508M in short-term construction “bridge loans”
+                $562.0M in short-term “bridge loans” (BANs)
               </strong>{' '}
-              (called BANs), the city’s FY2025 debt footprint reached $1.62B—and grew by another{' '}
-              <strong className="font-semibold text-slate-900">
-                $200M to $1.8B as of May 2026
-              </strong>{' '}
-              (The Patriot Ledger).
+              (up +143% from $230.9M in May 2025), annual General Fund debt service has doubled in
+              four years to <strong>$94.6M in FY2027</strong>.
             </p>
 
             {/* Dual Framing: Rationale vs. Explicit Taxpayer Risk */}
@@ -75,22 +98,23 @@ export const HeroReceiptSection: React.FC = () => {
                   Why the City Borrowed
                 </div>
                 <p className="text-sm text-slate-700">
-                  Revitalize downtown Quincy Center to attract new businesses and tax revenue,
-                  modernize aging schools (Quincy High, Squantum Elementary), and lock in low 2021
-                  interest rates to pay down the city’s pension obligations.
+                  Rebuild downtown Quincy Center infrastructure under Chapter 40Q DIF to attract
+                  private commercial growth, construct modern schools and a new Public Safety
+                  Headquarters, and fund the city’s pension liability with 2021 taxable bonds.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-rose-50/90 border border-rose-300 shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-rose-900 font-bold mb-1.5">
                   <AlertTriangle className="w-4 h-4" aria-hidden="true" />
-                  The Risk to Taxpayers
+                  The Validated Risk to Taxpayers (Sept 2026 Filing)
                 </div>
                 <p className="text-sm text-rose-950">
-                  Nearly <strong>$1 out of every $5 (18.6%)</strong> of Quincy’s annual budget now
-                  goes toward paying off past debt and interest—and{' '}
-                  <strong>$508M in short-term bridge loans</strong> still need to be locked into
-                  long-term loans at today’s higher interest rates.
+                  Nearly <strong>$1 out of every $5 (19.2%)</strong> of Quincy’s FY2027 General Fund
+                  budget goes to debt service, unrestricted reserves stand at just{' '}
+                  <strong>$12.6M</strong> ($2.06M Free Cash + $10.54M Stabilization), S&amp;P carries
+                  an <strong>AA- (Negative)</strong> rating, and <strong>$562.0M in BANs</strong> all
+                  come due between August and October 2027.
                 </p>
               </div>
             </div>
@@ -98,10 +122,10 @@ export const HeroReceiptSection: React.FC = () => {
             {/* Key Stat Strip */}
             <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
               <div className="p-3.5 rounded-lg bg-slate-900 text-white">
-                <dt className="text-xs font-mono uppercase text-slate-300">Total Debt Footprint</dt>
-                <dd className="text-2xl font-mono font-bold text-amber-400 mt-1">$1.8B</dd>
+                <dt className="text-xs font-mono uppercase text-slate-300">Direct Principal Debt</dt>
+                <dd className="text-2xl font-mono font-bold text-amber-400 mt-1">$1.55B</dd>
                 <span className="text-[11px] text-slate-300 block mt-0.5">
-                  May 2026 (+$200M vs. $1.62B FY25)
+                  $1,546.3M ($1.87B w/ interest)
                 </span>
               </div>
               <div className="p-3.5 rounded-lg bg-white border border-stone-300">
@@ -110,7 +134,7 @@ export const HeroReceiptSection: React.FC = () => {
                   ${debtPerResident.toLocaleString()}
                 </dd>
                 <span className="text-[11px] text-slate-600 block mt-0.5">
-                  101,636 residents
+                  ${debtWithInterestPerResident.toLocaleString()} incl. interest (101,636 pop.)
                 </span>
               </div>
               <div className="p-3.5 rounded-lg bg-white border border-stone-300">
@@ -119,16 +143,18 @@ export const HeroReceiptSection: React.FC = () => {
                   ${debtPerHousehold.toLocaleString()}
                 </dd>
                 <span className="text-[11px] text-slate-600 block mt-0.5">
-                  ~44,800 households
+                  ${debtWithInterestPerHousehold.toLocaleString()} incl. interest (~44,800 HH)
                 </span>
               </div>
               <div className="p-3.5 rounded-lg bg-civic-crimson text-paper-50">
-                <dt className="text-xs font-mono uppercase text-paper-50/90 font-semibold">Share of Budget</dt>
+                <dt className="text-xs font-mono uppercase text-paper-50/90 font-semibold">
+                  FY27 Budget Bite
+                </dt>
                 <dd className="text-2xl font-mono font-bold text-paper-50 mt-1">
                   {debtSharePct.toFixed(1)}%
                 </dd>
                 <span className="text-[11px] text-paper-50/90 font-medium block mt-0.5">
-                  $88.8M of $478.5M budget
+                  $94.6M of $492.4M GF budget
                 </span>
               </div>
             </dl>
@@ -143,16 +169,17 @@ export const HeroReceiptSection: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-rose-800 block mb-2">
-              Step 1 • Your Household Debt Receipt
+              Step 1 • Your Household Debt Receipt (FY2027 Approved Budget)
             </span>
             <h2 className="fluid-section-title font-serif font-bold text-slate-900">
               How Much of Your Property Tax Bill Goes to Paying Off Debt?
             </h2>
             <p className="mt-3 text-slate-700 text-base sm:text-lg">
-              Before Quincy can pay for schools, police, fire, or repaving roads, roughly{' '}
-              <strong>{debtSharePct.toFixed(1)} cents of every budget dollar</strong> goes straight
-              to paying off principal and interest on past borrowing. Slide the bar below to match
-              your annual property tax bill and see your household’s share.
+              Per Page 28 of the September 2026 Official Statement, Quincy’s General Fund debt
+              service climbed from $47.3M (FY2023) to $89.1M (FY2026) and{' '}
+              <strong>$94.6M in FY2027</strong>—meaning{' '}
+              <strong>{debtSharePct.toFixed(1)} cents of every General Fund dollar</strong> goes to
+              past borrowing before funding schools, police, fire, or road repairs.
             </p>
           </div>
 
@@ -168,7 +195,7 @@ export const HeroReceiptSection: React.FC = () => {
                   Your Household Debt Receipt
                 </h3>
                 <span className="px-2.5 py-1 bg-slate-100 text-slate-800 font-mono text-xs font-semibold rounded">
-                  FY2025–2026
+                  FY2027 Budget
                 </span>
               </div>
 
@@ -199,12 +226,16 @@ export const HeroReceiptSection: React.FC = () => {
                     const pct = ((val - 3000) / (15000 - 3000)) * 100;
                     e.currentTarget.style.setProperty('--progress', `${pct}%`);
                   }}
-                  style={{ '--progress': `${((householdTaxInput - 3000) / 12000) * 100}%` } as React.CSSProperties}
+                  style={
+                    {
+                      '--progress': `${((householdTaxInput - 3000) / 12000) * 100}%`,
+                    } as React.CSSProperties
+                  }
                   className="w-full cursor-pointer"
                 />
                 <div className="flex justify-between text-[11px] font-mono text-slate-600 mt-1">
                   <span>$3,000 (Condo)</span>
-                  <span>$6,680 (Quincy Avg Home)</span>
+                  <span>$6,950 (Quincy Avg Home)</span>
                   <span>$15,000 (2-Fam/Comm)</span>
                 </div>
               </div>
@@ -212,29 +243,31 @@ export const HeroReceiptSection: React.FC = () => {
               {/* Receipt Line Items */}
               <div className="space-y-2.5 font-mono text-sm">
                 <div className="flex justify-between py-1.5 border-b border-stone-200">
-                  <span className="text-slate-700">1. Pension Loan Payments (POBs)</span>
-                  <span className="font-bold text-slate-900">${userTaxGoingToPob.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between py-1.5 border-b border-stone-200">
-                  <span className="text-slate-700">2. School, Road & Building Loans</span>
+                  <span className="text-slate-700">1. Pension Loan Payments (2021 POBs)</span>
                   <span className="font-bold text-slate-900">
-                    ${Math.round((userTaxGoingToDebt - userTaxGoingToPob) * 0.62).toLocaleString()}
+                    ${userTaxGoingToPob.toLocaleString()}
                   </span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-stone-200">
-                  <span className="text-slate-700">3. Bridge Loan Interest & Downtown DIF</span>
+                  <span className="text-slate-700">2. School, Public Safety &amp; Building Bonds</span>
                   <span className="font-bold text-slate-900">
-                    ${Math.round((userTaxGoingToDebt - userTaxGoingToPob) * 0.38).toLocaleString()}
+                    ${Math.round((userTaxGoingToDebt - userTaxGoingToPob) * 0.65).toLocaleString()}
+                  </span>
+                </div>
+                <div className="flex justify-between py-1.5 border-b border-stone-200">
+                  <span className="text-slate-700">3. Short-Term BAN Interest &amp; DIF Debt</span>
+                  <span className="font-bold text-slate-900">
+                    ${Math.round((userTaxGoingToDebt - userTaxGoingToPob) * 0.35).toLocaleString()}
                   </span>
                 </div>
 
                 <div className="flex justify-between items-center pt-3 pb-2 bg-rose-50 px-3 rounded-lg border border-rose-200">
                   <div>
                     <span className="text-xs uppercase font-bold text-rose-900 block">
-                      Total Going Toward Debt & Interest
+                      Total Going Toward Debt &amp; Interest
                     </span>
                     <span className="text-[11px] text-rose-800">
-                      ({debtSharePct.toFixed(1)}¢ of every tax dollar before city services)
+                      ({debtSharePct.toFixed(1)}¢ of every General Fund dollar before city services)
                     </span>
                   </div>
                   <span className="text-xl font-bold text-rose-800">
@@ -248,42 +281,45 @@ export const HeroReceiptSection: React.FC = () => {
             <div className="lg:col-span-5 bg-white rounded-2xl border border-stone-300 shadow-sm p-6 space-y-5">
               <div>
                 <span className="text-xs font-mono uppercase tracking-wider font-bold text-slate-600 block mb-1">
-                  Big Picture • City Budget Split
+                  Validated Budget Trends • Sept 2026 OS (Page 28)
                 </span>
                 <h3 className="text-lg font-serif font-bold text-slate-900">
-                  Where Every $1 of Quincy’s Operating Budget Goes
+                  Where Every $1 of Quincy’s FY2027 General Fund Goes
                 </h3>
                 <p className="text-sm text-slate-700 mt-1.5">
-                  Out of Quincy’s <strong>$478.5M</strong> annual operating budget,{' '}
-                  <strong>$88.8M (18.6%)</strong> is locked into paying down debt and interest,
-                  leaving <strong>81.4%</strong> for everything else the city runs.
+                  Out of Quincy’s approved <strong>$492.4M</strong> FY2027 General Fund operating
+                  budget, <strong>$94.6M ({debtSharePct.toFixed(1)}%)</strong> is committed to debt
+                  service (up from $89.1M / 18.9% in FY2026), leaving{' '}
+                  <strong>{servicesSharePct.toFixed(1)}%</strong> for city operations.
                 </p>
               </div>
 
               <div>
                 <div className="flex justify-between text-xs font-mono text-slate-700 mb-1.5">
-                  <span>Operating Budget Breakdown</span>
-                  <span className="font-bold text-rose-800">18.6% Debt Payments</span>
+                  <span>FY2027 General Fund Split</span>
+                  <span className="font-bold text-rose-800">
+                    {debtSharePct.toFixed(1)}% Debt Service
+                  </span>
                 </div>
                 <div
                   className="h-6 w-full rounded-full overflow-hidden flex border border-slate-300"
                   role="img"
-                  aria-label="Bar chart showing 18.6% of Quincy's budget goes to debt payments (7.8% pension loans, 10.8% capital and bridge loans) and 81.4% goes to schools, police, fire, DPW, and other city services."
+                  aria-label={`Bar chart showing ${debtSharePct.toFixed(1)}% of Quincy's FY2027 General Fund goes to debt service (${pobSharePct.toFixed(1)}% pension loans, ${nonPobDebtSharePct.toFixed(1)}% capital and bridge loans) and ${servicesSharePct.toFixed(1)}% goes to city services.`}
                 >
                   <div
-                    style={{ width: '7.8%' }}
+                    style={{ width: `${pobSharePct.toFixed(1)}%` }}
                     className="bg-amber-600 h-full"
-                    title="Pension Loans (POB): 7.8%"
+                    title={`Pension Loans (POB): ${pobSharePct.toFixed(1)}%`}
                   />
                   <div
-                    style={{ width: '10.8%' }}
+                    style={{ width: `${nonPobDebtSharePct.toFixed(1)}%` }}
                     className="bg-rose-700 h-full"
-                    title="School, Capital & Bridge Loans: 10.8%"
+                    title={`School, Capital & BAN Debt Service: ${nonPobDebtSharePct.toFixed(1)}%`}
                   />
                   <div
-                    style={{ width: '81.4%' }}
+                    style={{ width: `${servicesSharePct.toFixed(1)}%` }}
                     className="bg-slate-200 h-full"
-                    title="All Other City Services (Schools, Police, Fire, DPW): 81.4%"
+                    title={`All Other City Services (Schools, Police, Fire, DPW): ${servicesSharePct.toFixed(1)}%`}
                   />
                 </div>
                 <div className="space-y-2 mt-4 text-xs font-mono text-slate-700">
@@ -292,22 +328,41 @@ export const HeroReceiptSection: React.FC = () => {
                       <span className="w-3 h-3 rounded-sm bg-amber-600 inline-block" />
                       Pension Loan Payments (POBs)
                     </span>
-                    <span className="font-bold text-slate-900">7.8% ($37.2M)</span>
+                    <span className="font-bold text-slate-900">
+                      {pobSharePct.toFixed(1)}% ($37.2M)
+                    </span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-2">
                       <span className="w-3 h-3 rounded-sm bg-rose-700 inline-block" />
-                      School, Capital & Bridge Loans
+                      Capital Bonds &amp; BAN Debt Service
                     </span>
-                    <span className="font-bold text-slate-900">10.8% ($51.6M)</span>
+                    <span className="font-bold text-slate-900">
+                      {nonPobDebtSharePct.toFixed(1)}% ($57.4M)
+                    </span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-2">
                       <span className="w-3 h-3 rounded-sm bg-slate-300 inline-block" />
-                      Schools, Police, Fire, Roads & Services
+                      Schools, Police, Fire, Roads &amp; Services
                     </span>
-                    <span className="font-bold text-slate-900">81.4% ($389.7M)</span>
+                    <span className="font-bold text-slate-900">
+                      {servicesSharePct.toFixed(1)}% ($397.8M)
+                    </span>
                   </div>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-stone-200 flex items-center justify-between text-xs font-mono text-slate-600">
+                  <span>4-Yr Debt Service Surge: $47.3M (FY23) → $94.6M (FY27)</span>
+                  <a
+                    href="https://emma.msrb.org/P31466302-P31137596-P31551109.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-rose-800 hover:underline"
+                  >
+                    <span>OS p. 28</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </div>

@@ -30,43 +30,43 @@ export const PeerComparisonSection: React.FC = () => {
       label: 'Debt Service as % of Operating Budget',
       unit: '%',
       description:
-        'Municipal credit agencies generally consider 8%–10% of the operating budget to be a prudent ceiling for annual debt service. Quincy’s 18.6% (including POBs) is roughly double Cambridge and Somerville—and 2.6x to 7.7x higher than Gateway City peers Brockton (7.0%), Lynn (2.8%), New Bedford (2.7%), and Springfield (2.4%).',
+        'Municipal credit agencies generally consider 8%–10% of the operating budget to be a prudent ceiling for annual debt service. Quincy’s validated 19.2% ($94.6M of $492.4M FY2027 General Fund, OS p. 28) is more than double Cambridge (9.1%)—and 2.7x to 8x higher than Gateway City peers Brockton (7.0%), Lynn (2.8%), New Bedford (2.7%), and Springfield (2.4%).',
       format: (v) => `${v.toFixed(1)}%`,
       maxVal: 22,
       higherIsRiskier: true,
     },
     debtPerCapita: {
-      label: 'Total Debt Footprint Per Resident',
+      label: 'Direct Debt Principal Per Resident',
       unit: '$',
       description:
-        'Total direct bonded debt, Pension Obligation Bonds, and short-term Bond Anticipation Notes divided by city population. Even against population twins Lynn (~102.3k) and New Bedford (~101.8k), Quincy’s $15,919 per-capita debt is 8.8x to 15x higher.',
+        'Total direct bonded debt, Pension Obligation Bonds, and short-term Bond Anticipation Notes ($1,546.3M per Sept 2026 OS p. 44) divided by population (101,636). Against population twins Lynn (~102.3k) and New Bedford (~101.8k), Quincy’s $15,214 per-capita principal ($18,411 incl. interest) is 8.4x to 14.4x higher.',
       format: (v) => `$${v.toLocaleString()}`,
-      maxVal: 17000,
+      maxVal: 16500,
       higherIsRiskier: true,
     },
     shortTermBanExposureM: {
       label: 'Short-Term BAN Rollover Exposure ($M)',
       unit: '$M',
       description:
-        'Short-term notes maturing within 12–18 months that are exposed to current interest rate fluctuations before permanent bonding. Quincy’s $508M BAN exposure dwarfs every peer city in both cohorts.',
+        'Short-term notes maturing within 12–18 months exposed to refinancing rate risk. Per the July & Sept 2026 Official Statements, Quincy’s $562.0M BAN balance ($361.8M due Aug 2027 + $200.2M due Oct 2027) dwarfs every peer city in both cohorts.',
       format: (v) => `$${v.toFixed(0)}M`,
-      maxVal: 550,
+      maxVal: 600,
       higherIsRiskier: true,
     },
     pobOutstandingM: {
       label: 'Pension Obligation Bonds Outstanding ($M)',
       unit: '$M',
       description:
-        'Taxable bonds issued to pay off unfunded pension liabilities, converting flexible actuarial schedules into rigid bond debt service. Only Quincy ($416M remaining) and Brockton ($300M 2021 issuance) among these 8 cities took this gamble.',
+        'Taxable bonds issued to fund pension liabilities, converting flexible actuarial schedules into rigid bond debt service. Only Quincy ($432.9M remaining at 6/30/2026 of $475M issued) and Brockton ($300M 2021 issuance) among these 8 cities took this gamble.',
       format: (v) => (v > 0 ? `$${v.toFixed(0)}M` : '$0M'),
       maxVal: 450,
       higherIsRiskier: true,
     },
     freeCashAndStabilizationM: {
-      label: 'Free Cash & Stabilization Reserves ($M)',
+      label: 'Free Cash & General Stabilization ($M)',
       unit: '$M',
       description:
-        'The city’s liquid "rainy day" cushion available to absorb revenue shocks, construction overruns, or DIF shortfalls without cutting services.',
+        'Unrestricted liquid reserves available to absorb deficits or rate shocks. Per Quincy’s Sept 2026 Official Statement (pp. 40–41), certified Free Cash fell to $2.06M alongside $10.54M in General Stabilization ($12.6M total, plus $5.35M restricted Water/Sewer stabilization).',
       format: (v) => `$${v.toFixed(1)}M`,
       maxVal: 320,
       higherIsRiskier: false,

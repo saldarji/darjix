@@ -57,13 +57,13 @@ export function simulateBanRefinancing(
   const baselineLifetimeInterestM = baselineLifetimePaymentsM - principalM;
   const extraLifetimeInterestVs2021M = totalLifetimeInterestM - baselineLifetimeInterestM;
 
-  // Current annual debt service ($88.8M) includes ~15M of existing BAN interest/paydowns,
-  // so adding permanent amortization of $508M replaces ~$15M and adds the net new payment
-  const netAdditionalBudgetLoadM = Math.max(0, annualDebtServiceM - 15.0);
+  // Approved FY2027 General Fund debt service ($94.6M) already includes ~$16.5M of short-term BAN interest/paydowns
+  // (net of note premiums), so permanent amortization replaces ~$16.5M and adds the net incremental annual payment.
+  const netAdditionalBudgetLoadM = Math.max(0, annualDebtServiceM - 16.5);
   const projectedTotalDebtServiceM =
-    QUINCY_HEADLINE_METRICS.fy2025TotalDebtServiceM + netAdditionalBudgetLoadM;
+    QUINCY_HEADLINE_METRICS.fy2027TotalDebtServiceM + netAdditionalBudgetLoadM;
   const newBudgetSharePct =
-    (projectedTotalDebtServiceM / QUINCY_HEADLINE_METRICS.fy2025OperatingBudgetM) * 100;
+    (projectedTotalDebtServiceM / QUINCY_HEADLINE_METRICS.fy2027OperatingBudgetM) * 100;
 
   const extraAnnualDollars = extraAnnualCostVs2021M * 1_000_000;
   const extraCostPerHouseholdPerYear =
@@ -116,25 +116,25 @@ export interface DifBreakevenSimulationResult {
 
 /**
  * Simulates Quincy Center District Improvement Financing (DIF) self-funding vs. General Fund subsidy
+ * across the validated $355.5M DIF debt load ($326.5M DIF BANs + $29.0M DIF Bonds per Sept 2026 OS p. 44).
  */
 export function simulateQuincyCenterDif(
   commercialGrowthRatePct: number,
   difBondRatePct: number,
   occupancyFactorPct = 90
 ): DifBreakevenSimulationResult {
-  const difDebtTotalM = QUINCY_HEADLINE_METRICS.quincyCenterDifExposureM; // $210M
-  // 25-year amortization of the $210M total DIF debt footprint
+  const difDebtTotalM = QUINCY_HEADLINE_METRICS.quincyCenterDifTotalDebtM; // $355.5M
+  // 25-year amortization of the $355.5M total DIF debt footprint
   const requiredAnnualDifDebtServiceM = calculateAnnualAmortizationM(
     difDebtTotalM,
     difBondRatePct,
     25
   );
 
-  // Baseline incremental downtown tax revenue (~$8.4M current run-rate before new growth/occupancy adjustments)
-  const baseIncrementalTaxM = 8.4;
-  // Compounded 5-year medium-term realization based on growth rate and occupancy
+  // Baseline incremental downtown tax revenue (~$12.5M current run-rate toward DIF debt & operations)
+  const baseIncrementalTaxM = 12.5;
   const growthMultiplier = Math.pow(1 + commercialGrowthRatePct / 100, 5);
-  const occupancyMultiplier = occupancyFactorPct / 92; // Normalized to 92% healthy stabilization
+  const occupancyMultiplier = occupancyFactorPct / 92;
   const projectedAnnualIncrementalTaxRevenueM =
     baseIncrementalTaxM * growthMultiplier * occupancyMultiplier;
 
@@ -147,7 +147,6 @@ export function simulateQuincyCenterDif(
         QUINCY_HEADLINE_METRICS.households
       : 0;
 
-  // Solve for growth rate r where base * (1+r)^5 * occMult = requiredAnnualDifDebtServiceM
   const targetRatio =
     requiredAnnualDifDebtServiceM / (baseIncrementalTaxM * occupancyMultiplier);
   const breakevenGrowthRateNeededPct =
@@ -174,7 +173,7 @@ export interface PobArbitrageSimulationResult {
   yearsSimulated: number;
   endingFundBalanceM: number;
   actuarialTargetBalanceM: number;
-  netSurplusOrUnfundedLiabilityM: number; // Negative means new unfunded liability on top of bond payment
+  netSurplusOrUnfundedLiabilityM: number;
   yearByYearTrajectory: Array<{
     year: number;
     bondPaymentM: number;
@@ -186,17 +185,17 @@ export interface PobArbitrageSimulationResult {
 
 /**
  * Simulates the $475M Pension Obligation Bond (POB) arbitrage gamble from 2022 to 2040 (18 years)
+ * against the Quincy Retirement System's validated 6.75% actuarial discount rate (Sept 2026 OS p. 50).
  */
 export function simulatePobArbitrage(assumedReturnPct: number): PobArbitrageSimulationResult {
   const initialProceedsM = 475.0;
   const bondRatePct = 2.89;
-  const actuarialTargetRatePct = 7.0; // Typical PERAC actuarial target discount rate
-  const annualLockedDebtServiceM = 37.2;
+  const actuarialTargetRatePct = 6.75; // Validated Jan 1, 2024 actuarial valuation rate (Sept 2026 OS p. 50)
+  const annualLockedDebtServiceM = 37.17;
   const yearsSimulated = 18; // 2022 -> 2040
 
   let simulatedAssetValueM = initialProceedsM;
   let targetAssetValueM = initialProceedsM;
-  // Assume ~5.2% annual benefit payout outflow from the POB proceeds tranche
   const annualBenefitOutflowRate = 0.052;
 
   const yearByYearTrajectory = [];
@@ -208,7 +207,6 @@ export function simulatePobArbitrage(assumedReturnPct: number): PobArbitrageSimu
     targetAssetValueM =
       targetAssetValueM * (1 + actuarialTargetRatePct / 100 - annualBenefitOutflowRate);
 
-    // Compare against the counterfactual of paying the bond rate (2.89%)
     const bondCostBenchmarkM =
       initialProceedsM * Math.pow(1 + bondRatePct / 100 - annualBenefitOutflowRate, i);
 

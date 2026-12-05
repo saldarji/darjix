@@ -25,33 +25,33 @@ export function App() {
   const glossaryTerms = [
     {
       term: 'Bond Anticipation Notes (BANs)',
-      category: 'Short-Term Debt (~$508M in Quincy)',
+      category: 'Short-Term Debt ($562.0M in Quincy)',
       definition:
-        'Short-term interest-bearing notes (usually 1 year or less) issued by a municipality to finance capital projects during construction before converting them into long-term bonds. Rolling large BAN balances during rising interest rate cycles exposes taxpayers to sharp refinancing shocks.',
+        'Short-term interest-bearing notes (usually 1 year or less) issued to finance capital projects before converting them into long-term bonds. Per Quincy’s July & Sept 2026 Official Statements, Quincy carries $562.0M in 5.00% coupon BANs ($361.8M due Aug 13, 2027 and $200.2M due Oct 12, 2027), up +143% from $230.9M in May 2025.',
     },
     {
       term: 'Pension Obligation Bonds (POBs)',
-      category: 'Taxable Arbitrage Bonds ($475M in Quincy)',
+      category: 'Taxable Arbitrage Bonds ($475M Issued / $432.9M Left)',
       definition:
-        'Taxable general obligation bonds issued to pay off a municipality’s unfunded pension liability. The strategy bets that pension fund investment returns (~7.0% target) will exceed the bond interest rate (~2.89%), but converts a flexible pension schedule into an unbreakable $37.2M/year legal debt payment through 2040.',
+        'Taxable general obligation bonds issued Dec 22, 2021 ($574.8M total P+I) to fund Quincy’s pension liability, locking in an unbreakable $37.17M/year debt payment through FY2040. Following 2022 investment losses, the system still carries an $82.1M projected unfunded liability (7/1/2025, 6.75% target).',
     },
     {
       term: 'District Improvement Financing (DIF)',
-      category: 'Downtown Quincy Center Debt (>$200M)',
+      category: 'Downtown Quincy Center Debt ($355.5M Issued)',
       definition:
-        'A Massachusetts economic development financing tool (M.G.L. c. 40Q) that earmarks new property tax growth ("tax increment") within a designated district to pay for public garages, roads, and utilities. If private commercial growth falls short, the City’s General Fund remains legally on the hook.',
+        'A Massachusetts tool (M.G.L. c. 40Q) earmarking downtown incremental property tax growth to pay for public garages, roads, and utilities. Quincy carries $326.5M in short-term DIF BANs plus $29.0M in long-term DIF bonds ($355.5M total, with $350.5M authorized unissued)—all backed by the City’s General Fund if commercial growth lags.',
     },
     {
       term: 'Proposition 2½ & Debt Exclusions',
-      category: 'Massachusetts Tax Levy Cap',
+      category: 'Massachusetts Tax Levy Cap ($0 Excluded in Quincy)',
       definition:
-        'Massachusetts law capping a city’s annual property tax levy increase at 2.5% plus new construction growth. Unlike many towns that ask voters to approve temporary "Debt Exclusions" for new schools, Quincy services nearly all of its debt inside the standard levy—meaning rising debt service directly crowds out operating budgets.',
+        'Massachusetts law capping annual property tax levy growth at 2.5% plus new construction. Page 24 of Quincy’s Sept 2026 Official Statement confirms "None of the City’s outstanding debt is excluded from Proposition 2½"—meaning all $94.6M of FY2027 General Fund debt service competes directly with operating budgets.',
     },
     {
       term: 'Equalized Valuation (EQV) & Free Cash',
-      category: 'MA DOR DLS Benchmarks',
+      category: 'Reserves ($2.06M Free Cash + $10.54M Stabilization)',
       definition:
-        'EQV is the Massachusetts Department of Revenue’s biennial estimate of the full and fair cash value of all property in a municipality. Free Cash is unrestricted available funds certified annually by the DOR that serve as a city’s primary fiscal buffer alongside Stabilization reserves.',
+        'EQV ($24.36B in 2024; $26.71B proposed 2026) is the MA DOR’s biennial full-value property estimate. Certified Free Cash dropped to $2.06M (7/1/2025) while Unassigned General Fund Balance fell from $30.05M (FY22) to $3.79M (FY25), alongside $10.54M in General Stabilization.',
     },
   ];
 
@@ -280,7 +280,7 @@ export function App() {
               <span>City of Quincy Municipal Debt & Taxpayer Risk Infographic</span>
             </div>
             <div className="text-slate-400">
-              Updated: November 13, 2026 • Built for civic transparency & public financial literacy
+              Validated against Sept 28, 2026 MSRB EMMA Official Statements • Built for civic transparency
             </div>
           </div>
 

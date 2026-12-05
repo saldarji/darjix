@@ -44,10 +44,10 @@ export const NationalDebtComparisonSection: React.FC = () => {
               </div>
 
               <p className="text-sm text-slate-700 mb-6">
-                Even before locking in its $508M in short-term bridge loans, the City of Quincy
-                spends a <strong>larger share of its operating budget</strong> paying off debt and
-                interest than the US Federal Government spends on interest for the $36.2T national
-                debt:
+                Even before permanently bonding its $562.0M in short-term bridge loans, the City of
+                Quincy spends a <strong>larger share of its General Fund budget (19.2%)</strong>{' '}
+                paying off debt and interest than the US Federal Government spends on net interest
+                for the $36.2T national debt:
               </p>
 
               {/* Visual Bar Gauges */}
@@ -72,10 +72,10 @@ export const NationalDebtComparisonSection: React.FC = () => {
                 <div>
                   <div className="flex justify-between text-xs mb-1.5">
                     <span className="font-bold text-rose-900">
-                      City of Quincy Today (Bonded Debt + POBs / Budget)
+                      City of Quincy FY2027 (General Fund Debt Service)
                     </span>
                     <span className="font-bold text-rose-800">
-                      {macro.quincyInterestAndPrincipalPctOfBudget}% ($88.8M of $478.5M)
+                      {macro.quincyInterestAndPrincipalPctOfBudget}% ($94.6M of $492.4M)
                     </span>
                   </div>
                   <div className="h-5 w-full bg-stone-200 rounded-lg overflow-hidden border border-rose-300">
@@ -91,7 +91,7 @@ export const NationalDebtComparisonSection: React.FC = () => {
                 <div>
                   <div className="flex justify-between text-xs mb-1.5">
                     <span className="font-bold text-amber-900">
-                      Quincy Pro-Forma (Once $508M BANs Are Bonded at ~4.15%)
+                      Quincy Pro-Forma (Once $562M BANs Are Bonded at ~4.35%)
                     </span>
                     <span className="font-bold text-amber-900">
                       ~{macro.quincyUnfundedBanPlusDebtSchedulePct}% of Current Budget
@@ -125,7 +125,7 @@ export const NationalDebtComparisonSection: React.FC = () => {
                     Comparison 2 • The Short-Term Maturity Trap
                   </span>
                   <h3 className="text-xl font-serif font-bold text-slate-900">
-                    31% Short-Term Debt Rollover Exposure
+                    36.3% Short-Term Debt Rollover Exposure
                   </h3>
                 </div>
                 <RefreshCw className="w-7 h-7 text-rose-700 shrink-0" aria-hidden="true" />
@@ -134,8 +134,8 @@ export const NationalDebtComparisonSection: React.FC = () => {
               <p className="text-sm text-slate-700 mb-6">
                 Macroeconomists frequently criticize the US Treasury for financing roughly{' '}
                 <strong>31.8% of US marketable debt in short-term T-Bills</strong> maturing within 12
-                months. Remarkably, Quincy has replicated the exact same maturity structure at the
-                local level:
+                months. Remarkably, Quincy’s September 2026 disclosures show it has{' '}
+                <strong>surpassed the US Treasury’s short-term reliance</strong>:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -164,7 +164,7 @@ export const NationalDebtComparisonSection: React.FC = () => {
                     {macro.quincyShortTermBanSharePct}%
                   </span>
                   <span className="text-[11px] text-rose-900 block mt-1">
-                    $508M of $1.8B Footprint
+                    $562.0M of $1,546.3M Principal
                   </span>
                 </div>
               </div>
@@ -188,7 +188,7 @@ export const NationalDebtComparisonSection: React.FC = () => {
             <div className="mt-6 pt-4 border-t border-stone-200 flex justify-between text-xs font-mono text-slate-700">
               <span>US National Debt Per Capita: $107,578</span>
               <span className="font-bold text-rose-800">
-                Quincy Municipal Debt Per Capita: $15,919
+                Quincy Direct Principal Per Capita: $15,214 ($18,411 w/ Interest)
               </span>
             </div>
           </div>

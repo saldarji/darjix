@@ -5,7 +5,11 @@ export interface DebtBucket {
   amountMillions: number;
   sharePercent: number;
   category: 'long-term-go' | 'pob' | 'short-term-ban' | 'dif';
-  interestType: 'Fixed Tax-Exempt' | 'Fixed Taxable (POB)' | 'Variable / Short-Term Rollover' | 'Mixed (Bonds + BANs)';
+  interestType:
+    | 'Fixed Tax-Exempt'
+    | 'Fixed Taxable (POB)'
+    | 'Variable / Short-Term Rollover'
+    | 'Mixed (Bonds + BANs)';
   avgRatePercent: number;
   maturityHorizon: string;
   cityRationale: string;
@@ -53,160 +57,188 @@ export interface PeerCityProfile {
   taxpayerTakeaway: string;
 }
 
+/**
+ * Validated figures from City of Quincy Official Statement Dated September 10, 2026
+ * (Issue P3408283, $200,222,182 GO BANs; Direct Debt Summary pp. 44–46, Budget Trends p. 28,
+ * Reserves pp. 40–41, Retirement & OPEB pp. 49–53) and July 14, 2026 Official Statement (P2446117).
+ */
 export const QUINCY_HEADLINE_METRICS = {
-  comprehensiveDebtFootprintM: 1618.0, // ~$1.62B FY2025 4-bucket breakdown across bonded debt, POBs, BANs, and DIF obligations
-  may2026ReportedDebtM: 1800.0, // $1.8B total outstanding debt as of May 2026 (+$200M borrowed since May 2025, per The Patriot Ledger)
-  unfundedPensionLiability2007M: 165.2, // Pre-Koch 2007 unfunded pension liability (Pioneer Institute)
-  unfundedPensionLiability2021M: 426.7, // Pre-POB 2021 unfunded pension liability
-  population: 101636, // US Census / MA DLS estimate
+  directDebtPrincipalM: 1546.3, // $1,546,306,094 exact ($984,303,173 LT Bonds + $562,002,921 ST BANs)
+  totalDebtWithInterestM: 1871.2, // $1,871,227,578 ($1,280.75M Bond P+I + $590.48M BAN P+I)
+  authorizedUnissuedM: 691.5, // $691.5M authorized unissued ($532.0M in BANs + $159.5M unissued)
+  may2025ReportedBansM: 230.9, // $230,896,416 short-term BANs in City's last May 2025 Debt Overview
+  unfundedPensionLiability2007M: 165.2,
+  unfundedPensionLiability2021M: 426.7,
+  unfundedPensionLiability2025ProjM: 82.1, // Projected 7/1/2025 UAAL after 2022 investment losses (OS p. 50)
+  netOpebLiabilityM: 664.8, // $649.8M City + $15.0M Quincy College Net OPEB Liability (OS pp. 52–53)
+  population: 101636, // 2020 Federal Census (OS p. 43)
   households: 44800,
-  fy2025OperatingBudgetM: 478.5,
-  fy2025TotalDebtServiceM: 88.8, // ~18.56% of budget
-  annualPobDebtServiceM: 37.2, // Fixed annual POB commitment through 2040
-  shortTermBansOutstandingM: 508.0, // Short-term Bond Anticipation Notes requiring rollover or permanent financing
+  fy2026OperatingBudgetM: 471.2, // $471,202,283 FY26 General Fund budget (OS p. 28)
+  fy2026TotalDebtServiceM: 89.1, // $89,072,350 FY26 General Fund debt service (18.90%, OS p. 28)
+  fy2027OperatingBudgetM: 492.4, // $492,362,846 approved FY27 General Fund budget (OS p. 28)
+  fy2027TotalDebtServiceM: 94.6, // $94,605,923 approved FY27 General Fund debt service (19.21%, OS p. 28)
+  annualPobDebtServiceM: 37.17, // $37,169,358 fixed annual POB commitment through FY2040
+  shortTermBansOutstandingM: 562.0, // $562,002,921 ($361.78M due 8/13/2027 + $200.22M due 10/12/2027)
+  shortTermBansDifM: 326.5, // $326,500,000 DIF BANs
+  shortTermBansNonDifM: 235.5, // $235,502,921 Non-DIF BANs
+  longTermBondsOutstandingM: 984.3, // $984,303,173 total LT bonds outstanding at 6/30/2026 (OS p. 44)
   pobPrincipalIssuedM: 475.0,
-  generalCapitalBondsM: 425.0, // Non-POB, non-DIF general & school/water/sewer long-term bonds
-  quincyCenterDifExposureM: 210.0, // Downtown revitalization DIF long-term & short-term authorizations
-  creditRatingSP: 'AA (Stable) / SP-1+ Short-Term',
-  averageSingleFamilyTaxBill: 6680,
+  pobPrincipalRemainingM: 432.9, // $432,900,000 remaining POB principal at 6/30/2026 (OS p. 44)
+  generalCapitalBondsM: 522.4, // $522,366,173 non-POB, non-DIF LT bonds (General, School, Water/Sewer, CPA)
+  quincyCenterDifBondsM: 29.0, // $29,037,000 long-term DIF bonds
+  quincyCenterDifTotalDebtM: 355.5, // $355,537,000 ($326.5M DIF BANs + $29.04M DIF Bonds)
+  freeCashCertifiedM: 2.06, // $2,055,909 certified Free Cash as of 7/1/2025 (OS p. 40)
+  generalStabilizationM: 10.54, // $10,543,751 Stabilization Fund at 6/30/2026 (OS p. 41)
+  unusedProp25LevyCapacityM: 24.05, // $24,046,285 FY26 unused levy capacity, expected used to balance FY27 (OS p. 24)
+  creditRatingSP: 'AA- (Negative) / SP-1+ Short-Term',
+  averageSingleFamilyTaxBill: 6950, // Reflects FY26 $11.78/thousand residential rate
 };
 
+/**
+ * Four mutually-exclusive buckets summing to the exact $1,546.3M Direct Debt Principal
+ * reported on Page 44 of the September 2026 Official Statement (zero double-counting).
+ * Note: Total Short-Term BAN exposure across DIF ($326.5M) + Non-DIF ($235.5M) is $562.0M (36.3%).
+ */
 export const QUINCY_DEBT_BUCKETS: DebtBucket[] = [
   {
-    id: 'short-term-bans',
-    name: 'Short-Term Bond Anticipation Notes (BANs)',
-    shortName: 'Short-Term BANs',
-    amountMillions: 508.0,
-    sharePercent: 31.4,
-    category: 'short-term-ban',
-    interestType: 'Variable / Short-Term Rollover',
-    avgRatePercent: 4.25,
-    maturityHorizon: 'Rolling 6–12 Month Maturities',
+    id: 'core-capital-bonds',
+    name: 'Core Capital, School & Utility GO Bonds (Non-POB, Non-DIF)',
+    shortName: 'Core Capital GO Bonds',
+    amountMillions: 522.4,
+    sharePercent: 33.8,
+    category: 'long-term-go',
+    interestType: 'Fixed Tax-Exempt',
+    avgRatePercent: 3.45,
+    maturityHorizon: 'Staggered through FY2052',
     cityRationale:
-      'Used as municipal "construction bridge loans" to fund active capital projects (like Squantum Elementary School, public safety facilities, and downtown infrastructure) before issuing permanent 20- or 30-year bonds, giving the city timing flexibility.',
+      'Traditional long-term municipal borrowing for physical infrastructure—$323.5M in general city facilities/roads/parks, $82.1M in school construction, $86.9M in water/sewer/MCWT/MWRA utility infrastructure, and $29.9M in Community Preservation Act (CPA) land purchases.',
     taxpayerRisk:
-      'Refinancing & Interest Rate Shock: Unlike fixed-rate bonds locked in during 2020–2021 at <2%, half a billion dollars in short-term BANs must be rolled over or permanently bonded in today’s higher interest rate environment. Every +1% increase in permanent bond rates adds ~$5M+ per year to taxpayer debt service for decades.',
-    riskSeverity: 'Critical',
+      'Proposition 2½ Operating Squeeze: Per Page 24 of the Sept 2026 Official Statement, zero dollars of Quincy’s debt is excluded from Proposition 2½—meaning every dollar of General Fund debt service ($94.6M in FY2027, double FY2023’s $47.3M) directly crowds out school, police, fire, and road operating budgets.',
+    riskSeverity: 'Moderate',
     examples: [
-      'Squantum Elementary School Construction Notes',
-      'Public Safety Headquarters & Fire Station Renovations',
-      'Roadway, Seawall & Municipal Facility Bridge Notes',
+      'General Non-DIF Bonds: $323.5M (Public Safety HQ, Animal Shelter, Roads, Seawalls)',
+      'MSBA & School Bonds: $82.1M (South West/Sterling MS, North Quincy HS, Special Ed Center)',
+      'Water/Sewer/MCWT/MWRA ($86.9M) & CPA Open Space Bonds ($29.9M)',
     ],
-    colorHex: '#F1562E', // Bright Orange alert
+    colorHex: '#3182ed',
   },
   {
     id: 'pension-obligation-bonds',
-    name: 'Pension Obligation Bonds (2021 POB Issuance)',
+    name: 'Pension Obligation Bonds (2021 Taxable POB Series)',
     shortName: 'Pension Bonds (POB)',
-    amountMillions: 475.0,
-    sharePercent: 29.4,
+    amountMillions: 432.9,
+    sharePercent: 28.0,
     category: 'pob',
     interestType: 'Fixed Taxable (POB)',
     avgRatePercent: 2.89,
-    maturityHorizon: 'Fixed through FY2040',
+    maturityHorizon: 'Fixed through Dec 2039 (FY2040)',
     cityRationale:
-      'Issued in December 2021 ($575M with interest) after Quincy’s unfunded pension liability grew from $165.2M (2007) to $426.7M (2021), betting long-term market returns (6.75% target, raised to 7.25% in 2026) will beat the ~2.62%–2.89% bond rate.',
+      'Issued $475.0M on December 22, 2021 ($574.8M total with interest; $432.9M principal remaining at 6/30/2026) to fund the Quincy Retirement System unfunded liability, betting PRIT/pension market returns (6.75% actuarial assumption) would beat the ~2.89% taxable bond cost.',
     taxpayerRisk:
-      'Market Arbitrage & Budget Rigidity Risk: Turns a flexible actuarial schedule into an unbreakable $37.2M/yr bond bill through 2040. After losing $90M in 2022, the system is ~95–96% funded in May 2026, and raising the return assumption from 6.75% to 7.25% cut the FY26 pension assessment from $16M to $9.6M (~$45.8M total FY26 pension cost).',
+      'Arbitrage Loss & Unbreakable $37.2M/Yr Bill: Calendar year 2022 investment losses reopened an $82.1M projected unfunded pension liability (7/1/2025, OS p. 50)—forcing Quincy to pay BOTH $37.17M/yr on the pension bonds AND ~$9.6M–$16.0M/yr in pension system assessments.',
     riskSeverity: 'High',
     examples: [
-      'Series 2021 Taxable General Obligation Pension Bonds ($475M principal / $575M with interest)',
-      '$37.2M mandatory annual POB payment + $9.6M FY26 pension assessment (~$45.8M total)',
+      'EMMA Issue P2412896: $432.9M remaining principal ($475.0M original par)',
+      '$37.17M locked-in annual POB debt service every year through FY2040',
+      'Plus $82.1M projected remaining pension UAAL & $664.8M Net OPEB liability',
     ],
-    colorHex: '#f2c150', // Warm Gold warning
-  },
-  {
-    id: 'general-capital-bonds',
-    name: 'General Obligation Capital & Utility Bonds',
-    shortName: 'Core Capital GO Bonds',
-    amountMillions: 425.0,
-    sharePercent: 26.3,
-    category: 'long-term-go',
-    interestType: 'Fixed Tax-Exempt',
-    avgRatePercent: 3.15,
-    maturityHorizon: 'Staggered through FY2052',
-    cityRationale:
-      'Traditional municipal borrowing for long-lived physical infrastructure—new schools, water/sewer mains, parks, seawalls, and municipal buildings—spreading cost across the generations of residents who use them.',
-    taxpayerRisk:
-      'Proposition 2½ Operating Squeeze: Because Quincy funds nearly all capital debt inside its general tax levy rather than asking voters for Proposition 2½ "Debt Exclusions," rising capital debt service directly crowds out funding for school operations, road maintenance, and library hours.',
-    riskSeverity: 'Moderate',
-    examples: [
-      'High School & Middle School Construction Bonds',
-      'MWRA / MCWT Clean Water & Sewer Infrastructure Loans',
-      'Coastal Seawall & Flood Mitigation Bonds',
-    ],
-    colorHex: '#3182ed', // Bright Blue
+    colorHex: '#f2c150',
   },
   {
     id: 'quincy-center-dif',
-    name: 'Quincy Center District Improvement Financing (DIF)',
+    name: 'Quincy Center District Improvement Financing (DIF Bonds + BANs)',
     shortName: 'Quincy Center DIF',
-    amountMillions: 210.0,
-    sharePercent: 12.9,
+    amountMillions: 355.5,
+    sharePercent: 23.0,
     category: 'dif',
     interestType: 'Mixed (Bonds + BANs)',
-    avgRatePercent: 3.85,
-    maturityHorizon: '2025–2050+ (Rollover + Long-Term)',
+    avgRatePercent: 4.85,
+    maturityHorizon: 'Aug/Oct 2027 Rollover + Bonds to 2046',
     cityRationale:
-      'Finances massive public parking garages, underground utilities, and streetscapes in downtown Quincy Center under the premise that new private commercial and apartment developments will generate enough incremental property tax revenue ("Tax Increment") to pay for the bonds.',
+      'Finances downtown Quincy Center garages, roadways, and redevelopment infrastructure under M.G.L. Ch. 40Q ($326.5M in rolling short-term DIF BANs + $29.0M in long-term DIF bonds, with $350.5M authorized unissued). The City plans to hold DIF notes for up to 10 years before permanent bonding so new downtown tax increments can catch up.',
     taxpayerRisk:
-      'Commercial Real Estate & Vacancy Risk: DIF bonds are still backed by the full faith and credit of the City of Quincy. If downtown commercial/residential development slows down, assessments plateau, or construction costs exceed projections, residential homeowners citywide must subsidize the shortfall from the General Fund.',
-    riskSeverity: 'High',
+      'Massive Rollover & General Fund Backstop Risk: Over 91% of Quincy’s $355.5M DIF debt ($326.5M) sits in short-term 5.00% coupon BANs maturing in Aug & Oct 2027. All DIF debt carries the City’s full faith and credit—if downtown commercial tax growth lags permanent financing costs, residential taxpayers citywide are on the hook.',
+    riskSeverity: 'Critical',
     examples: [
-      'Hancock Garage & Kilroy Square Infrastructure',
-      'Downtown Quincy Center Utility & Streetscape Overhaul',
-      'DIF Short-Term Notes Awaiting Permanent Takeout',
+      '$222.95M DIF BANs in July 2026 Series (P2446117, due Aug 13, 2027)',
+      '$103.55M DIF IV & DIF V BANs in Sept 2026 Series (P3408283, due Oct 12, 2027)',
+      '$29.04M Long-Term DIF Bonds (2017–2025 series, maturing through FY2046)',
     ],
-    colorHex: '#2ab7a6', // Teal
+    colorHex: '#2ab7a6',
+  },
+  {
+    id: 'short-term-bans-non-dif',
+    name: 'Non-DIF Short-Term Bond Anticipation Notes (Capital BANs)',
+    shortName: 'Capital BANs (Non-DIF)',
+    amountMillions: 235.5,
+    sharePercent: 15.2,
+    category: 'short-term-ban',
+    interestType: 'Variable / Short-Term Rollover',
+    avgRatePercent: 5.0,
+    maturityHorizon: 'Due Aug 13 & Oct 12, 2027',
+    cityRationale:
+      'Short-term construction bridge notes funding active school, public safety, utility, and equipment projects prior to MSBA grant reimbursements and permanent 20- to 30-year bond takeout. Combined with $326.5M of DIF BANs, Quincy’s total short-term BAN portfolio is $562.0M (36.3% of all direct debt).',
+    taxpayerRisk:
+      'The $562M 60-Day Refinancing Cliff: Total short-term BANs surged +143% from $230.9M (May 2025) to $562.0M (Sept 2026), all maturing within a 60-day window in Aug–Oct 2027 at a 5.00% coupon (~3.0%–3.2% net yield)—including short-lived vehicles like fire engines, police cruisers, and school buses.',
+    riskSeverity: 'Critical',
+    examples: [
+      'Squantum Elementary School Notes: ~$81.7M across July & Sept 2026 BANs',
+      'Public Safety Headquarters Notes: $62.13M ($30.0M July + $32.13M Sept)',
+      'Roadways ($20.9M), Sewer/Water ($23.7M), Capital Purchases ($24.0M) & Vehicles',
+    ],
+    colorHex: '#F1562E',
   },
 ];
 
-// Projected multi-year debt service schedule (FY2025 - FY2045) in $ Millions
-// Combines scheduled long-term principal/interest with the FY2025-2026 short-term BAN maturity wall
+/**
+ * Validated Official Bonded Debt Service Schedule (FY2027–FY2047) from Pages 45–46 of the
+ * September 10, 2026 Official Statement, paired with FY2026 actuals and the exact $562.0M
+ * Short-Term BAN Maturity Wall falling due Aug 13 & Oct 12, 2027 (FY2028).
+ */
 export const QUINCY_MATURITY_SCHEDULE: AnnualDebtScheduleRow[] = [
-  { fiscalYear: 2025, goBondPrincipalM: 19.4, goBondInterestM: 11.8, pobPrincipalM: 24.1, pobInterestM: 13.1, difDebtServiceM: 11.2, enterpriseDebtServiceM: 9.2, shortTermBanMaturityM: 318.0 },
-  { fiscalYear: 2026, goBondPrincipalM: 20.1, goBondInterestM: 11.2, pobPrincipalM: 24.8, pobInterestM: 12.4, difDebtServiceM: 12.0, enterpriseDebtServiceM: 9.4, shortTermBanMaturityM: 190.0 },
-  { fiscalYear: 2027, goBondPrincipalM: 19.8, goBondInterestM: 10.5, pobPrincipalM: 25.5, pobInterestM: 11.7, difDebtServiceM: 12.4, enterpriseDebtServiceM: 9.1, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2028, goBondPrincipalM: 19.2, goBondInterestM: 9.8, pobPrincipalM: 26.2, pobInterestM: 11.0, difDebtServiceM: 12.6, enterpriseDebtServiceM: 8.9, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2029, goBondPrincipalM: 18.5, goBondInterestM: 9.1, pobPrincipalM: 27.0, pobInterestM: 10.2, difDebtServiceM: 12.8, enterpriseDebtServiceM: 8.6, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2030, goBondPrincipalM: 17.9, goBondInterestM: 8.4, pobPrincipalM: 27.8, pobInterestM: 9.4, difDebtServiceM: 12.9, enterpriseDebtServiceM: 8.3, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2031, goBondPrincipalM: 17.1, goBondInterestM: 7.7, pobPrincipalM: 28.6, pobInterestM: 8.6, difDebtServiceM: 12.9, enterpriseDebtServiceM: 8.0, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2032, goBondPrincipalM: 16.4, goBondInterestM: 7.1, pobPrincipalM: 29.5, pobInterestM: 7.7, difDebtServiceM: 12.8, enterpriseDebtServiceM: 7.7, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2033, goBondPrincipalM: 15.8, goBondInterestM: 6.5, pobPrincipalM: 30.4, pobInterestM: 6.8, difDebtServiceM: 12.6, enterpriseDebtServiceM: 7.4, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2034, goBondPrincipalM: 15.1, goBondInterestM: 5.9, pobPrincipalM: 31.3, pobInterestM: 5.9, difDebtServiceM: 12.4, enterpriseDebtServiceM: 7.1, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2035, goBondPrincipalM: 14.3, goBondInterestM: 5.3, pobPrincipalM: 32.3, pobInterestM: 4.9, difDebtServiceM: 12.1, enterpriseDebtServiceM: 6.8, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2036, goBondPrincipalM: 13.5, goBondInterestM: 4.8, pobPrincipalM: 33.3, pobInterestM: 3.9, difDebtServiceM: 11.8, enterpriseDebtServiceM: 6.4, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2037, goBondPrincipalM: 12.7, goBondInterestM: 4.2, pobPrincipalM: 34.3, pobInterestM: 2.9, difDebtServiceM: 11.5, enterpriseDebtServiceM: 6.0, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2038, goBondPrincipalM: 11.9, goBondInterestM: 3.7, pobPrincipalM: 35.4, pobInterestM: 1.8, difDebtServiceM: 11.1, enterpriseDebtServiceM: 5.6, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2039, goBondPrincipalM: 11.1, goBondInterestM: 3.2, pobPrincipalM: 36.5, pobInterestM: 0.7, difDebtServiceM: 10.7, enterpriseDebtServiceM: 5.2, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2040, goBondPrincipalM: 10.4, goBondInterestM: 2.7, pobPrincipalM: 18.2, pobInterestM: 0.2, difDebtServiceM: 10.3, enterpriseDebtServiceM: 4.8, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2041, goBondPrincipalM: 9.6, goBondInterestM: 2.2, pobPrincipalM: 0, pobInterestM: 0, difDebtServiceM: 9.8, enterpriseDebtServiceM: 4.4, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2042, goBondPrincipalM: 8.8, goBondInterestM: 1.8, pobPrincipalM: 0, pobInterestM: 0, difDebtServiceM: 9.2, enterpriseDebtServiceM: 4.0, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2043, goBondPrincipalM: 8.0, goBondInterestM: 1.4, pobPrincipalM: 0, pobInterestM: 0, difDebtServiceM: 8.6, enterpriseDebtServiceM: 3.5, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2044, goBondPrincipalM: 7.2, goBondInterestM: 1.0, pobPrincipalM: 0, pobInterestM: 0, difDebtServiceM: 8.0, enterpriseDebtServiceM: 3.1, shortTermBanMaturityM: 0 },
-  { fiscalYear: 2045, goBondPrincipalM: 6.4, goBondInterestM: 0.7, pobPrincipalM: 0, pobInterestM: 0, difDebtServiceM: 7.4, enterpriseDebtServiceM: 2.7, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2026, goBondPrincipalM: 25.1, goBondInterestM: 16.9, pobPrincipalM: 26.24, pobInterestM: 10.93, difDebtServiceM: 2.49, enterpriseDebtServiceM: 8.91, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2027, goBondPrincipalM: 24.46, goBondInterestM: 17.59, pobPrincipalM: 26.63, pobInterestM: 10.54, difDebtServiceM: 2.55, enterpriseDebtServiceM: 9.99, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2028, goBondPrincipalM: 23.81, goBondInterestM: 15.92, pobPrincipalM: 27.07, pobInterestM: 10.10, difDebtServiceM: 2.66, enterpriseDebtServiceM: 9.35, shortTermBanMaturityM: 562.0 },
+  { fiscalYear: 2029, goBondPrincipalM: 24.29, goBondInterestM: 14.82, pobPrincipalM: 27.58, pobInterestM: 9.59, difDebtServiceM: 2.68, enterpriseDebtServiceM: 8.39, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2030, goBondPrincipalM: 25.40, goBondInterestM: 13.68, pobPrincipalM: 28.14, pobInterestM: 9.03, difDebtServiceM: 2.70, enterpriseDebtServiceM: 8.10, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2031, goBondPrincipalM: 26.40, goBondInterestM: 12.50, pobPrincipalM: 28.75, pobInterestM: 8.42, difDebtServiceM: 2.71, enterpriseDebtServiceM: 7.82, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2032, goBondPrincipalM: 25.43, goBondInterestM: 11.31, pobPrincipalM: 29.40, pobInterestM: 7.77, difDebtServiceM: 2.73, enterpriseDebtServiceM: 7.52, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2033, goBondPrincipalM: 25.26, goBondInterestM: 10.22, pobPrincipalM: 30.10, pobInterestM: 7.07, difDebtServiceM: 2.71, enterpriseDebtServiceM: 7.58, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2034, goBondPrincipalM: 24.19, goBondInterestM: 9.21, pobPrincipalM: 30.86, pobInterestM: 6.31, difDebtServiceM: 2.71, enterpriseDebtServiceM: 6.98, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2035, goBondPrincipalM: 22.51, goBondInterestM: 8.21, pobPrincipalM: 31.68, pobInterestM: 5.49, difDebtServiceM: 2.70, enterpriseDebtServiceM: 6.47, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2036, goBondPrincipalM: 22.54, goBondInterestM: 7.26, pobPrincipalM: 32.56, pobInterestM: 4.61, difDebtServiceM: 2.71, enterpriseDebtServiceM: 6.53, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2037, goBondPrincipalM: 23.44, goBondInterestM: 6.26, pobPrincipalM: 33.50, pobInterestM: 3.67, difDebtServiceM: 2.70, enterpriseDebtServiceM: 6.24, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2038, goBondPrincipalM: 22.84, goBondInterestM: 5.28, pobPrincipalM: 34.50, pobInterestM: 2.67, difDebtServiceM: 2.04, enterpriseDebtServiceM: 6.31, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2039, goBondPrincipalM: 20.67, goBondInterestM: 4.35, pobPrincipalM: 35.54, pobInterestM: 1.63, difDebtServiceM: 1.39, enterpriseDebtServiceM: 6.33, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2040, goBondPrincipalM: 17.20, goBondInterestM: 3.57, pobPrincipalM: 36.62, pobInterestM: 0.55, difDebtServiceM: 0.71, enterpriseDebtServiceM: 6.16, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2041, goBondPrincipalM: 14.81, goBondInterestM: 2.97, pobPrincipalM: 0, pobInterestM: 0, difDebtServiceM: 0.72, enterpriseDebtServiceM: 6.10, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2042, goBondPrincipalM: 15.01, goBondInterestM: 2.41, pobPrincipalM: 0, pobInterestM: 0, difDebtServiceM: 0.73, enterpriseDebtServiceM: 5.96, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2043, goBondPrincipalM: 15.01, goBondInterestM: 1.84, pobPrincipalM: 0, pobInterestM: 0, difDebtServiceM: 0.55, enterpriseDebtServiceM: 5.90, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2044, goBondPrincipalM: 11.06, goBondInterestM: 1.36, pobPrincipalM: 0, pobInterestM: 0, difDebtServiceM: 0.57, enterpriseDebtServiceM: 4.60, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2045, goBondPrincipalM: 9.18, goBondInterestM: 1.04, pobPrincipalM: 0, pobInterestM: 0, difDebtServiceM: 0.29, enterpriseDebtServiceM: 2.47, shortTermBanMaturityM: 0 },
+  { fiscalYear: 2046, goBondPrincipalM: 8.20, goBondInterestM: 0.79, pobPrincipalM: 0, pobInterestM: 0, difDebtServiceM: 0.30, enterpriseDebtServiceM: 2.09, shortTermBanMaturityM: 0 },
 ];
 
 export const PEER_CITIES_COMPARISON: PeerCityProfile[] = [
   {
     city: 'Quincy',
     peerGroup: 'Subject City',
-    Archetype: 'High-Leverage Growth & Pension Bonding',
+    Archetype: 'High-Leverage DIF & Pension Bonding',
     population: 101636,
-    operatingBudgetM: 478.5,
-    totalDirectAndShortTermDebtM: 1618.0,
-    shortTermBanExposureM: 508.0,
-    pobOutstandingM: 416.0,
-    annualDebtServiceM: 88.8,
-    debtServicePctOfBudget: 18.6,
-    debtPerCapita: 15919,
-    debtPctOfEQV: 6.42,
-    freeCashAndStabilizationM: 36.5,
-    bondRating: 'AA (S&P)',
+    operatingBudgetM: 492.4,
+    totalDirectAndShortTermDebtM: 1546.3,
+    shortTermBanExposureM: 562.0,
+    pobOutstandingM: 432.9,
+    annualDebtServiceM: 94.6,
+    debtServicePctOfBudget: 19.2,
+    debtPerCapita: 15214,
+    debtPctOfEQV: 6.35,
+    freeCashAndStabilizationM: 12.6,
+    bondRating: 'AA- (S&P, Negative)',
     narrativeSummary:
-      'Quincy has aggressively used municipal debt to remake Quincy Center (DIF), replace schools, and bond its entire pension liability ($475M POB), while carrying over $500M in short-term BANs.',
+      'Per its Sept 2026 Official Statement, Quincy carries $1,546.3M in direct principal ($1.87B with interest), led by $562.0M in short-term BANs ($326.5M DIF + $235.5M capital) and $432.9M in remaining POBs, while General Fund debt service hit $94.6M (19.2% of FY27 budget).',
     taxpayerTakeaway:
-      'Highest debt-service bite in the 8-city comparison (~18.6% of budget) and lowest reserve cushion relative to short-term BAN exposure.',
+      'Highest debt-service bite in the 8-city comparison (19.2% of FY27 budget) and thinnest unrestricted reserve cushion ($12.6M Free Cash + General Stabilization vs. $562.0M in short-term BANs).',
   },
   {
     city: 'Cambridge',
@@ -226,7 +258,7 @@ export const PEER_CITIES_COMPARISON: PeerCityProfile[] = [
     narrativeSummary:
       'Backed by Kendall Square’s massive commercial and lab property tax base, Cambridge funds major capital projects with a mix of pay-as-you-go cash and 10-year rapid-paydown bonds, with zero Pension Obligation Bonds.',
     taxpayerTakeaway:
-      'Spends half as much of its budget on debt service (9.1% vs. Quincy’s 18.6%) while holding ~8x more in Free Cash & Reserves.',
+      'Spends less than half as much of its budget on debt service (9.1% vs. Quincy’s 19.2%) while holding >20x more in Free Cash & Stabilization reserves.',
   },
   {
     city: 'Somerville',
@@ -284,9 +316,9 @@ export const PEER_CITIES_COMPARISON: PeerCityProfile[] = [
     freeCashAndStabilizationM: 24.5,
     bondRating: 'AA- (S&P, Stable)',
     narrativeSummary:
-      'Like Quincy, Brockton issued a major Pension Obligation Bond ($300M in 2021 plus a ~$59M follow-on authorization) and operates on a nearly identical ~$480M budget scale, though it relies far less on short-term BANs.',
+      'Like Quincy, Brockton issued a major Pension Obligation Bond ($300M in 2021 plus a ~$59M follow-on authorization) and operates on a nearly identical ~$480M–$490M budget scale, though it relies far less on short-term BANs.',
     taxpayerTakeaway:
-      'Closest structural peer to Quincy on pension bonding—yet Brockton’s debt per capita ($4,591) is under 1/3 of Quincy’s, though school deficits forced heavy reserve draws.',
+      'Closest structural peer to Quincy on pension bonding—yet Brockton’s debt per capita ($4,591) is under 1/3 of Quincy’s ($15,214).',
   },
   {
     city: 'Lynn',
@@ -304,9 +336,9 @@ export const PEER_CITIES_COMPARISON: PeerCityProfile[] = [
     freeCashAndStabilizationM: 35.0,
     bondRating: 'AA / A1 (Moody’s)',
     narrativeSummary:
-      'Nearly identical in population to Quincy (~102,300 vs. 101,636) with a slightly larger $517.3M FY25 operating budget. After exiting state fiscal oversight, Lynn paid off deficit bonds and rebuilt ~$30M+ in reserves before new school borrowing.',
+      'Nearly identical in population to Quincy (~102,300 vs. 101,636) with a $517.3M operating budget. After exiting state fiscal oversight, Lynn paid off deficit bonds and rebuilt ~$35M in reserves before new school borrowing.',
     taxpayerTakeaway:
-      'Carries ~1/15th of Quincy’s total debt footprint ($108M vs. $1,618M) and spends just 2.8% of its operating budget on debt service.',
+      'Carries ~1/14th of Quincy’s direct debt principal ($108M vs. $1,546M) and spends just 2.8% of its operating budget on debt service.',
   },
   {
     city: 'Springfield',
@@ -324,9 +356,9 @@ export const PEER_CITIES_COMPARISON: PeerCityProfile[] = [
     freeCashAndStabilizationM: 90.3,
     bondRating: 'AA- (S&P, Stable)',
     narrativeSummary:
-      'Massachusetts’ 3rd-largest city operates a $928.7M FY25 budget—nearly double Quincy’s—while keeping permanent GO principal modest (~$223M–$241M) on a declining debt curve and balancing 10 straight budgets without tapping reserves.',
+      'Massachusetts’ 3rd-largest city operates a $928.7M budget—nearly double Quincy’s—while keeping permanent GO principal modest (~$235M) on a declining debt curve and balancing 10 straight budgets without tapping reserves.',
     taxpayerTakeaway:
-      'With 52% more residents than Quincy, Springfield holds 2.5x more in stabilization & free cash ($90.3M) while spending just 2.4% of its budget on debt service.',
+      'With 52% more residents than Quincy, Springfield holds 7x more in stabilization & free cash ($90.3M vs. $12.6M) while spending just 2.4% of its budget on debt service.',
   },
   {
     city: 'New Bedford',
@@ -344,9 +376,9 @@ export const PEER_CITIES_COMPARISON: PeerCityProfile[] = [
     freeCashAndStabilizationM: 26.0,
     bondRating: 'AA- (S&P) / AA+ Enhanced',
     narrativeSummary:
-      'Almost an exact population and general-fund twin to Quincy (101,834 residents; $478.7M FY25 General Fund), New Bedford caps debt service well below its 10% ceiling (~$12.7M/yr) while carrying unfunded pension ($387M) and OPEB ($500M) liabilities rather than issuing POBs.',
+      'Almost an exact population and general-fund twin to Quincy (101,834 residents; $478.7M General Fund), New Bedford caps debt service well below its 10% ceiling (~$12.7M/yr) while carrying unfunded pension ($387M) and OPEB ($500M) liabilities rather than issuing POBs.',
     taxpayerTakeaway:
-      'Demonstrates the POB contrast: New Bedford keeps bonded debt service at 2.7% of its budget (~$12.7M vs. Quincy’s $88.8M), leaving pension/OPEB costs on an actuarial schedule instead of rigid bond payments.',
+      'Demonstrates the POB contrast: New Bedford keeps bonded debt service at 2.7% of its budget (~$12.7M vs. Quincy’s $94.6M), leaving pension/OPEB costs on an actuarial schedule instead of rigid bond payments.',
   },
 ];
 
@@ -355,7 +387,7 @@ export const US_TREASURY_BENCHMARKS = {
     {
       id: 'zero-era-2021',
       label: '2021 Zero-Rate Era',
-      sublabel: 'When Quincy issued POBs & started BANs',
+      sublabel: 'When Quincy issued POBs & early BANs',
       tBill1YrRate: 0.15,
       treasury10YrRate: 1.45,
       muniBondRefiRate: 2.15,
@@ -363,21 +395,21 @@ export const US_TREASURY_BENCHMARKS = {
     },
     {
       id: 'current-market',
-      label: 'Current T-Bill / Muni Market',
-      sublabel: 'Elevated post-tightening yield curve',
-      tBill1YrRate: 4.30,
+      label: '2026 Muni AA- Market',
+      sublabel: 'Matches Quincy’s 2025–2026 bond & BAN yields',
+      tBill1YrRate: 4.10,
       treasury10YrRate: 4.25,
-      muniBondRefiRate: 4.15,
-      shortTermBanRate: 4.25,
+      muniBondRefiRate: 4.35,
+      shortTermBanRate: 5.00,
     },
     {
       id: 'higher-for-longer',
       label: 'Higher-for-Longer Stress',
-      sublabel: 'Persistent inflation / credit spread widening',
+      sublabel: 'Persistent inflation / AA- spread widening',
       tBill1YrRate: 5.25,
       treasury10YrRate: 5.10,
       muniBondRefiRate: 5.25,
-      shortTermBanRate: 5.40,
+      shortTermBanRate: 5.50,
     },
     {
       id: 'stagflation-shock',
@@ -390,9 +422,9 @@ export const US_TREASURY_BENCHMARKS = {
     },
   ],
   opportunityCostUnitCosts: {
-    publicSchoolTeacherSalaryAndBenefits: 92000, // ~$92k avg salary + benefits
-    firefighterPoliceOfficerFullCost: 108000, // ~$108k avg salary + benefits
-    mileOfRoadRepavingCost: 360000, // ~$360k per mile mill & overlay
+    publicSchoolTeacherSalaryAndBenefits: 92000,
+    firefighterPoliceOfficerFullCost: 108000,
+    mileOfRoadRepavingCost: 360000,
     elementaryClassroomAnnualBudget: 245000,
   },
   usNationalDebtComparison: {
@@ -400,14 +432,14 @@ export const US_TREASURY_BENCHMARKS = {
     usPopulationMillions: 336.5,
     usDebtPerCapita: 107578,
     usFederalOutlaysTrillions: 6.9,
-    usFederalRevenueTrillions: 4.92, // FY2024 federal tax receipts (~$4.92T)
-    usDebtToRevenueRatio: 7.36, // $36.2T / $4.92T
-    usNetInterestBillions: 1120, // ~$1.12T net interest
-    usInterestPctOfOutlays: 16.2, // ~16.2% of federal budget
-    usShortTermTBillSharePct: 31.8, // ~31.8% of marketable debt maturing < 12 months
-    quincyInterestAndPrincipalPctOfBudget: 18.6, // $88.8M / $478.5M
-    quincyUnfundedBanPlusDebtSchedulePct: 22.8, // Once $508M BANs are permanently amortized
-    quincyShortTermBanSharePct: 31.4, // $508M / $1,618M comprehensive debt
-    quincyDebtToRevenueRatio: 3.38, // $1,618M / $478.5M annual operating budget/revenues
+    usFederalRevenueTrillions: 4.92,
+    usDebtToRevenueRatio: 7.36,
+    usNetInterestBillions: 1120,
+    usInterestPctOfOutlays: 16.2,
+    usShortTermTBillSharePct: 31.8,
+    quincyInterestAndPrincipalPctOfBudget: 19.2, // $94.6M / $492.4M approved FY2027 General Fund budget
+    quincyUnfundedBanPlusDebtSchedulePct: 24.0, // Pro-forma once $562.0M BANs are permanently amortized
+    quincyShortTermBanSharePct: 36.3, // $562.0M BANs / $1,546.3M Total Direct Principal Debt
+    quincyDebtToRevenueRatio: 3.14, // $1,546.3M / $492.4M General Fund budget
   },
 };
