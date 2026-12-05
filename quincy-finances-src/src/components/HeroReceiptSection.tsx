@@ -132,10 +132,10 @@ export const HeroReceiptSection: React.FC = () => {
         </div>
       </section>
 
-      {/* City Budget Split Bar */}
+      {/* City Budget Split Pie Chart */}
       <section
         aria-label="City budget split"
-        className="bg-white rounded-2xl border border-stone-200 p-5 sm:p-8 space-y-5"
+        className="bg-white rounded-2xl border border-stone-200 p-5 sm:p-8 space-y-6"
       >
         <div>
           <h2 className="text-lg font-serif font-bold text-slate-900">
@@ -148,57 +148,104 @@ export const HeroReceiptSection: React.FC = () => {
           </p>
         </div>
 
-        <div
-          className="h-6 w-full rounded-full overflow-hidden flex border border-stone-200"
-          role="img"
-          aria-label={`${debtSharePct.toFixed(1)}% of Quincy's budget goes to loan payments and ${servicesSharePct.toFixed(1)}% goes to city services.`}
-        >
-          <div
-            style={{ width: `${pobSharePct.toFixed(1)}%` }}
-            className="bg-amber-500 h-full"
-            title={`Pension loan: ${pobSharePct.toFixed(1)}%`}
-          />
-          <div
-            style={{ width: `${nonPobDebtSharePct.toFixed(1)}%` }}
-            className="bg-rose-600 h-full"
-            title={`Other loans: ${nonPobDebtSharePct.toFixed(1)}%`}
-          />
-          <div
-            style={{ width: `${servicesSharePct.toFixed(1)}%` }}
-            className="bg-stone-200 h-full"
-            title={`City services: ${servicesSharePct.toFixed(1)}%`}
-          />
-        </div>
+        <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+          {/* Crisp SVG Pie Chart */}
+          {(() => {
+            const r = 50;
+            const circ = 2 * Math.PI * r;
+            const pobLen = (pobSharePct / 100) * circ;
+            const nonPobLen = (nonPobDebtSharePct / 100) * circ;
+            const servicesLen = (servicesSharePct / 100) * circ;
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div className="flex items-center justify-between sm:block p-3 rounded-xl bg-paper-50 border border-stone-200">
-            <span className="inline-flex items-center gap-2 text-slate-700 font-medium">
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0" />
-              Pension Loan
-            </span>
-            <span className="font-mono font-bold text-slate-900 sm:block sm:mt-1">
-              {pobSharePct.toFixed(1)}% ($37.2M)
-            </span>
-          </div>
+            return (
+              <div className="relative shrink-0 flex flex-col items-center">
+                <svg
+                  viewBox="0 0 200 200"
+                  className="w-48 h-48 sm:w-52 sm:h-52 -rotate-90 drop-shadow-sm"
+                  role="img"
+                  aria-label={`Pie chart: ${pobSharePct.toFixed(1)}% Pension Loan, ${nonPobDebtSharePct.toFixed(1)}% Other Loans & Interest, and ${servicesSharePct.toFixed(1)}% Schools, Police, Fire & Roads.`}
+                >
+                  {/* City Services (80.8%) */}
+                  <circle
+                    cx="100"
+                    cy="100"
+                    r={r}
+                    fill="transparent"
+                    stroke="#e7e5e4"
+                    strokeWidth="100"
+                    strokeDasharray={`${servicesLen} ${circ}`}
+                    strokeDashoffset={-(pobLen + nonPobLen)}
+                  />
+                  {/* Other Loans & Interest (11.7%) */}
+                  <circle
+                    cx="100"
+                    cy="100"
+                    r={r}
+                    fill="transparent"
+                    stroke="#e11d48"
+                    strokeWidth="100"
+                    strokeDasharray={`${nonPobLen} ${circ}`}
+                    strokeDashoffset={-pobLen}
+                  />
+                  {/* Pension Loan (7.5%) */}
+                  <circle
+                    cx="100"
+                    cy="100"
+                    r={r}
+                    fill="transparent"
+                    stroke="#f59e0b"
+                    strokeWidth="100"
+                    strokeDasharray={`${pobLen} ${circ}`}
+                    strokeDashoffset={0}
+                  />
+                  {/* Clean outer ring */}
+                  <circle
+                    cx="100"
+                    cy="100"
+                    r="99"
+                    fill="none"
+                    stroke="#d6d3d1"
+                    strokeWidth="2"
+                  />
+                </svg>
+                <span className="mt-2 text-xs font-mono font-semibold text-rose-800">
+                  {debtSharePct.toFixed(1)}% combined debt slice
+                </span>
+              </div>
+            );
+          })()}
 
-          <div className="flex items-center justify-between sm:block p-3 rounded-xl bg-paper-50 border border-stone-200">
-            <span className="inline-flex items-center gap-2 text-slate-700 font-medium">
-              <span className="w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0" />
-              Other Loans &amp; Interest
-            </span>
-            <span className="font-mono font-bold text-slate-900 sm:block sm:mt-1">
-              {nonPobDebtSharePct.toFixed(1)}% ($57.4M)
-            </span>
-          </div>
+          {/* Breakdown Legend Cards */}
+          <div className="w-full flex-1 space-y-3 text-xs sm:text-sm">
+            <div className="flex items-center justify-between p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+              <span className="inline-flex items-center gap-2.5 text-slate-800 font-medium">
+                <span className="w-3 h-3 rounded-full bg-amber-500 shrink-0" />
+                Pension Loan (2021 POB)
+              </span>
+              <span className="font-mono font-bold text-slate-900">
+                {pobSharePct.toFixed(1)}% <span className="text-slate-500 font-normal">($37.2M)</span>
+              </span>
+            </div>
 
-          <div className="flex items-center justify-between sm:block p-3 rounded-xl bg-paper-50 border border-stone-200">
-            <span className="inline-flex items-center gap-2 text-slate-700 font-medium">
-              <span className="w-2.5 h-2.5 rounded-full bg-stone-400 shrink-0" />
-              Schools, Police, Fire &amp; Roads
-            </span>
-            <span className="font-mono font-bold text-slate-900 sm:block sm:mt-1">
-              {servicesSharePct.toFixed(1)}% ($397.8M)
-            </span>
+            <div className="flex items-center justify-between p-3.5 rounded-xl bg-rose-50/70 border border-rose-200">
+              <span className="inline-flex items-center gap-2.5 text-slate-800 font-medium">
+                <span className="w-3 h-3 rounded-full bg-rose-600 shrink-0" />
+                Other Loans &amp; Interest
+              </span>
+              <span className="font-mono font-bold text-slate-900">
+                {nonPobDebtSharePct.toFixed(1)}% <span className="text-slate-500 font-normal">($57.4M)</span>
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between p-3.5 rounded-xl bg-paper-50 border border-stone-200">
+              <span className="inline-flex items-center gap-2.5 text-slate-800 font-medium">
+                <span className="w-3 h-3 rounded-full bg-stone-300 shrink-0" />
+                Schools, Police, Fire &amp; Roads
+              </span>
+              <span className="font-mono font-bold text-slate-900">
+                {servicesSharePct.toFixed(1)}% <span className="text-slate-500 font-normal">($397.8M)</span>
+              </span>
+            </div>
           </div>
         </div>
       </section>
