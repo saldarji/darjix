@@ -92,16 +92,21 @@ export function App() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <span className="hidden md:inline-block text-xs font-mono text-slate-600">
-                Updated: Nov 13, 2026
-              </span>
+            <div className="flex items-center gap-2.5">
+              <a
+                href="/quincy-finances/emma"
+                className="px-3 py-1.5 rounded-lg bg-slate-900 text-paper-50 font-mono text-xs font-bold hover:bg-slate-800 transition-colors flex items-center gap-1.5"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
+                <span>EMMA Filings (36)</span>
+              </a>
               <a
                 href="#step-4"
                 className="px-3 py-1.5 rounded-lg bg-civic-crimson text-paper-50 font-mono text-xs font-bold hover:bg-rose-700 transition-colors flex items-center gap-1.5"
               >
                 <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Run Rate Simulator</span>
+                <span className="hidden sm:inline">Run Rate Simulator</span>
+                <span className="sm:hidden">Simulator</span>
               </a>
             </div>
           </div>
@@ -226,6 +231,12 @@ export function App() {
                 >
                   <cite>Quincy Office of Municipal Finance</cite>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+                <a
+                  href="/quincy-finances/emma"
+                  className="inline-flex items-center gap-1 font-semibold text-rose-800 hover:underline"
+                >
+                  <cite>Quincy Bond &amp; Note Compendium (36 MSRB EMMA Filings)</cite>
                 </a>
                 <a
                   href="https://finance.quincyma.gov"

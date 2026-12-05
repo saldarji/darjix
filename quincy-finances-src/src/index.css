@@ -161,6 +161,73 @@ details.methodology-drawer[open] > summary::after {
   contain-intrinsic-block-size: auto 48rem;
 }
 
+/* Visually hidden live region for table sort/filter announcements */
+.sr-status {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Responsive & Sortable Table styles */
+.emma-table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.emma-table {
+  min-inline-size: 52rem;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.emma-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.emma-table th:has(> button) {
+  padding: 0;
+}
+
+.emma-table th > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.emma-table th > button:hover {
+  background-color: rgba(15, 23, 42, 0.05);
+}
+
+.emma-table th .sort-glyph {
+  opacity: 0.35;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.emma-table th[aria-sort="ascending"] .sort-glyph {
+  opacity: 1;
+  transform: rotate(180deg);
+}
+
+.emma-table th[aria-sort="descending"] .sort-glyph {
+  opacity: 1;
+}
+
 /* Reduced motion handling via custom property */
 @property --animation-reduced {
   syntax: "*";
