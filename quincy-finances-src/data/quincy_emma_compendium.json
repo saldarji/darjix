@@ -4,7 +4,7 @@
     "issuer_name": "City of Quincy, Massachusetts",
     "emma_issuer_url": "https://emma.msrb.org/IssuerHomePage/Issuer?id=E5C52B375BFD42B94F4682406FBF4A9F&type=G",
     "captured_at": "2026-12-05T00:41:26.665Z",
-    "generated_at": "2026-12-05T01:20:05.345068+00:00",
+    "generated_at": "2026-12-05T20:08:29.734835+00:00",
     "total_issues": 36,
     "active_issues": 28,
     "refunded_issues": 5,
@@ -1690,19 +1690,19 @@
       "state_qualified": false,
       "is_active": true,
       "emma_issue_url": "https://emma.msrb.org/IssueView/Details/EA353194",
-      "official_statement_pdf_url": "",
+      "official_statement_pdf_url": "https://emma.msrb.org/EA642121-EA502188-EA898495.pdf",
       "par_amount": 14080000.0,
       "outstanding_amount": 14080000.0,
       "amount_basis": "Quincy Debt Book (FY26)",
       "coupon_range": "",
       "projects": [
         {
-          "purpose": "(I)",
+          "purpose": "City Hall & Coddington School Renovations (Order 2012-050)",
           "amount": 14080000.0,
-          "category": "General Debt"
+          "category": "Public Buildings"
         }
       ],
-      "notes": "Itemized across 1 capital authorization(s) in the City of Quincy Debt Overview."
+      "notes": "Issued Sept 11, 2014 ($18,000,000 original par; $14,080,000 remaining per FY26 Debt Book). Authorized 6/21/2012 under Order 2012-050 for City Hall & Coddington School Renovations (retired $18,000,000 in BANs)."
     },
     {
       "issue_id": "EA351484",
@@ -1831,19 +1831,19 @@
       "state_qualified": false,
       "is_active": true,
       "emma_issue_url": "https://emma.msrb.org/IssueView/Details/EP356609",
-      "official_statement_pdf_url": "",
+      "official_statement_pdf_url": "https://emma.msrb.org/ER620969-ER481499-ER884414.pdf",
       "par_amount": 5265000.0,
       "outstanding_amount": 5265000.0,
       "amount_basis": "Quincy Debt Book (FY26)",
       "coupon_range": "",
       "projects": [
         {
-          "purpose": "(I)",
+          "purpose": "Middle School Land Acquisition (Order 2011-004)",
           "amount": 5265000.0,
-          "category": "General Debt"
+          "category": "Schools"
         }
       ],
-      "notes": "Itemized across 1 capital authorization(s) in the City of Quincy Debt Overview."
+      "notes": "Issued Sept 13, 2012 ($7,465,000 original par; $5,265,000 remaining per FY26 Debt Book). Authorized 2/15/2011 under Order 2011-004 for Middle School Land Acquisition (retired $9,000,000 in BANs with $7,465,000 bond proceeds and $1,535,000 unspent BAN proceeds)."
     },
     {
       "issue_id": "EP355107",

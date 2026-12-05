@@ -188,6 +188,30 @@ POST_FY24_OS_ISSUES: dict[str, dict[str, Any]] = {
     },
 }
 
+# Historical Official Statement project details for series that only show "(I)" in FY26_Debt_Overview.pdf
+HISTORICAL_OS_DETAILS: dict[str, dict[str, Any]] = {
+    "EA353194": {
+        "official_statement_pdf_url": "https://emma.msrb.org/EA642121-EA502188-EA898495.pdf",
+        "purpose": "City Hall & Coddington School Renovations (Order 2012-050)",
+        "category": "Public Buildings",
+        "notes": (
+            "Issued Sept 11, 2014 ($18,000,000 original par; $14,080,000 remaining per FY26 Debt Book). "
+            "Authorized 6/21/2012 under Order 2012-050 for City Hall & Coddington School Renovations "
+            "(retired $18,000,000 in BANs)."
+        ),
+    },
+    "EP356609": {
+        "official_statement_pdf_url": "https://emma.msrb.org/ER620969-ER481499-ER884414.pdf",
+        "purpose": "Middle School Land Acquisition (Order 2011-004)",
+        "category": "Schools",
+        "notes": (
+            "Issued Sept 13, 2012 ($7,465,000 original par; $5,265,000 remaining per FY26 Debt Book). "
+            "Authorized 2/15/2011 under Order 2011-004 for Middle School Land Acquisition "
+            "(retired $9,000,000 in BANs with $7,465,000 bond proceeds and $1,535,000 unspent BAN proceeds)."
+        ),
+    },
+}
+
 
 def parse_fy26_debt_overview_projects() -> dict[str, list[dict[str, Any]]]:
     """
@@ -446,7 +470,19 @@ def main() -> int:
                 par_amount = fy26_sum
                 outstanding_amount = fy26_sum
                 amount_basis = "Quincy Debt Book (FY26)"
-                notes = f"Itemized across {len(projects)} capital authorization(s) in the City of Quincy Debt Overview."
+                if iid in HISTORICAL_OS_DETAILS:
+                    hist = HISTORICAL_OS_DETAILS[iid]
+                    pdf_url = hist["official_statement_pdf_url"]
+                    notes = hist["notes"]
+                    projects = [
+                        {
+                            "purpose": hist["purpose"],
+                            "amount": fy26_sum,
+                            "category": hist["category"],
+                        }
+                    ]
+                else:
+                    notes = f"Itemized across {len(projects)} capital authorization(s) in the City of Quincy Debt Overview."
 
         record: dict[str, Any] = {
             "issue_id": iid,
