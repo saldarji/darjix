@@ -1,74 +1,74 @@
 # EdTech News This Week
-*Updated: November 30, 2026*
+*Updated: December 07, 2026*
 
 <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb;">
   <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">Telecompaper</span>
-    <span style="font-size: 0.8125rem; color: #6b7280;">November 26, 2026</span>
+    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">EdTech Innovation Hub</span>
+    <span style="font-size: 0.8125rem; color: #6b7280;">December 04, 2026</span>
   </div>
-  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxQTnVEUTY0a1VhaFdPMmVVRnhhcE1VVGdHSjNaeFBZR3hkOE1nSVhHZk1zS0VzaldGdmcyV1VkMkxPUHEwbi1NX0xEWE1aU3VOem1FTjhLb1pNMXFoZU92bExqMlIwVWVVR3IwWjJFR3hSbTNYbXgxMzRVSnNleEppTWRyM2p3Z3Q3V3h5ZDhYQkxrVF9naTJ3WkVmMGg?oc=5" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">Nigerian government launches National EdTech Strategy</a></h3>
-  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">Nigeria has unveiled a comprehensive national EdTech strategy, signaling a major policy shift to integrate technology across its education system and boost digital literacy. This initiative aims to modernize learning, expand access, and foster innovation, positioning the country as a leader in educational technology in Africa.</p>
+  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNR2VFZTMwcWozaGtGZUFjaW1ZU2pWa192aE9sNENEY2RHNGVuZzk3S2dWS3FuNzYtN0hDQ2pwWkhLUjlNZ2p4Q2VHcXNmR19WV3BoVDY3OUFQdkl6blgxZlh3Vi13bTNjOTlfY0NsQVdob2hlS01LYUxudHY3M0tuWmtEUGVWcHJnZWEzaDJmYjZSUlI4UXFlS0xqX2N3MUdOS0toSHRWUUdNM3VlNE9mS29YQlByOFltMFBPdGg0ZnA?oc=5" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">OpenAI Foundation launches $100 million AI program with grants and paid fellowships</a></h3>
+  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">The OpenAI Foundation has committed $100 million to a major new initiative providing grants and paid fellowships. This massive infusion of capital is set to significantly accelerate artificial intelligence integration and research initiatives globally.</p>
 </div>
 
 <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb;">
   <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">| Associated Press Of Pakistan</span>
-    <span style="font-size: 0.8125rem; color: #6b7280;">November 30, 2026</span>
+    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">News Channel 3-12</span>
+    <span style="font-size: 0.8125rem; color: #6b7280;">December 04, 2026</span>
   </div>
-  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxOalYxTmZDYnpVOWxObzJqVm85eFhLaUphaGVYRWNvQThLTlRpZW1CeC1OQ2ZvZ0hjSmdKa3JnRzFVa1M0YVNGNjJJbHNtZTVDRFZVLWk5RUxISXVqU29YWjN3ZEFybUVjMnNYR1Y1MlFnOHRQQmdRRWVBVFlpX2tCbFA3UmNuelhKR0IyNl9aZnhuWUFiN0J5cVMyTUVBUmhMM0J4UHFPa2JZU3M0YkhGWkZR?oc=5" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">Russia, Pakistan Strengthen Cooperation in Higher Education, Science and Innovation</a></h3>
-  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">Russia and Pakistan are deepening their collaboration in higher education, science, and innovation, enhancing academic exchange and joint research initiatives. This partnership signifies a strategic move to boost their respective knowledge economies and global competitiveness through shared expertise and resources.</p>
-</div>
-
-<div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb;">
-  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">ET Enterprise AI</span>
-    <span style="font-size: 0.8125rem; color: #6b7280;">November 28, 2026</span>
-  </div>
-  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxNckZFaWEtY0FBZXdqUVpXUjB3TlBMRC1WaGNZZDF4SHVDYmxKYjRuT1BGM01Xc3Aya3dNanhJLXdpUVJWUmZHcnUyYnhqZlRKRVE2ZkFGREx2akViWEUxNzBCbEMwMWI0UVRCdWlMSXBhSTI5S3dTMGF1aHkxNWtGRVdSbFk2Nm83OC1Nb2NkcUYyc0VlTUxwZnVvVDhZSFlUeUFzRWF1ZTFUaUNqcWcxUE92UG5DU0MxbXFpYUNtMHFZa3RkZjVHQXlwY0RwOWJiSGpmR2RCQkJMOHVlT1dUZkJB0gHnAUFVX3lxTE9xTjhISGg2ZmF0RlJ1VWJ3OTNfZEhEQmxoWFZKZnVsZWppNjFZRFVwbF9fOElOWEFfdkV5bVVMcUhzZkh6S0N1cDVBcmxibDlvd3JYNGZIWHhubjFqaG5EVmkwMzFfSkVad1JHOVhhT0JHWDNrTVVhMnVLTXBTek1VcTJnX0hFaHlnN3NrTGdIQlFUaXVUUjZYQndXZTZkUU9leWlMczZrY0JacG4tVHJOanV1aFVydXVHQnBjeTUzc3FqYU5MTGFFYjl5azgwSkJUZ1llRmNTcFFzMlJhQ1N4TGlzMy00MA?oc=5" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">US school districts push back against Google over AI integration in search</a></h3>
-  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">US school districts are expressing concerns and pushing back against Google's proposed integration of AI into its search functionalities for educational use. This represents a significant policy debate on data privacy, ethical AI deployment, and the pedagogical implications of powerful AI tools within learning environments.</p>
-</div>
-
-<div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb;">
-  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">Shega</span>
-    <span style="font-size: 0.8125rem; color: #6b7280;">November 27, 2026</span>
-  </div>
-  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxPRXN1YzNRS2xmZjlib0JaMzZaVG1nd0EzZDYwQzJBZlBTdUVaZGpuRDBJWEM5SUQzTC1DaEtoeEdQZFVTVXpycjE4UmU0LVBoX1NsSG9LVVFPWmUyM014dmJMUHFUb3A1bGhpY0ZPZzhFU0Z3ZTJQLUpQWG0xWDRCdUxJTE84WFJJNHIxZjJ3WDdiS19mRnc?oc=5" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">The Missing Pieces Between EdTech and Ethiopia’s Out-of-School Youth</a></h3>
-  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">A report highlights critical gaps in leveraging EdTech to reach Ethiopia's vast population of out-of-school youth, underscoring challenges in infrastructure, content, and accessibility. Addressing these missing pieces is crucial for digital learning breakthroughs and ensuring equitable educational access for all young people in the region.</p>
-</div>
-
-<div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb;">
-  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">ARN News Centre</span>
-    <span style="font-size: 0.8125rem; color: #6b7280;">November 26, 2026</span>
-  </div>
-  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPazRUVGhCdkdrLURhcEx6YVZNUURDY28wRUJ6SEp3YVNsakxaZXZnclNUZ0JPeFBIT3VBclVERWprNllQMWhacTNJcTRvc0NEcFB3aXlpOUhfR1hxYi02ZE40eUM3V1JpU1FPQktiTnRWOVkwWDVhTGF0cXh4cmhkaTQ4Nk9Ddkg2X0VVcVNxN2lfTDhsV3dwZEFWMEZVbjg?oc=5" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">UAE launches guide to help parents navigate AI in education</a></h3>
-  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">The UAE has launched a comprehensive guide to empower parents in understanding and navigating the role of AI in their children's education. This policy initiative reflects a proactive approach to foster informed engagement with emerging technologies and ensure responsible AI adoption in the education sector.</p>
+  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOaGU4LWo1SWFVQjJycjRRWTFzRE9zNkU3ajBQb19hWVhBN2huelBpaHRoTXJvOVBrajIzTVVQOXN1djJOeUxKaWlTYmNtR2tiOE5GU3ZRUjN6NjVpSldTUmZfWjlmblhIT2MtNjZmcTVNQVBQdzVnWExncXJIclVCVV9CSWxqa2JsOEppU096M3g4NGJISW8xTEk5c1ZaYmVwLU5PbFNjMGsxdTRIdS1VRUtYTlQ?oc=5" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">An audit finds serious flaws in research on AI in education</a></h3>
+  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">A recent rigorous audit has uncovered profound methodological flaws in existing academic literature regarding artificial intelligence in education. The findings challenge current assumptions and call for more rigorous standards in evaluating EdTech efficacy.</p>
 </div>
 
 <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb;">
   <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
     <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">Higher Ed Dive</span>
-    <span style="font-size: 0.8125rem; color: #6b7280;">November 30, 2026</span>
+    <span style="font-size: 0.8125rem; color: #6b7280;">December 03, 2026</span>
   </div>
-  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://www.highereddive.com/news/fall-brought-unexpected-shortfalls-at-boston-u-penn-state-and-others/875771/" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">Fall brought unexpected shortfalls at Boston U, Penn State and others</a></h3>
-  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">Several prominent US universities, including Boston University and Penn State, are facing unexpected financial shortfalls this fall, leading to budget cuts and strategic reassessments. This trend signals significant institutional transformations within higher education, as institutions grapple with economic pressures and evolving enrollment landscapes.</p>
+  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://www.highereddive.com/news/nvidia-partners-with-colleges-universities-to-develop-training-courses/876356/" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">Nvidia partners with colleges, universities to develop training courses</a></h3>
+  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">Nvidia has forged strategic partnerships with higher education institutions to design specialized trade and technical training curricula. This collaboration aims to rapidly scale up a skilled workforce to support the expanding U.S. chip supply chain.</p>
 </div>
 
 <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb;">
   <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">Education Monitor News</span>
-    <span style="font-size: 0.8125rem; color: #6b7280;">November 30, 2026</span>
+    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">UNESCO</span>
+    <span style="font-size: 0.8125rem; color: #6b7280;">December 06, 2026</span>
   </div>
-  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://news.google.com/rss/articles/CBMiygFBVV95cUxPWFdVTkhfUzlJQ2tnNWVwQTVDUDIxdWVsZFZtSUZFN3VsdEMwcHVhSVBrNVVYTXplLWl5MExPTXNDSmtad2wwZS1PMzBFR3pSMjk3Sk9xdjhaWndzRHpsOG51S3ZJelZzNkpnUXlZYlVlMkpPT2JmQUJFX1ZCLXU5MmF3ckpZbWFxSUxLSW9KbExORksyUlRLQmZEdwMKYTEwUEUyOHY4N1VDWlZGeGxfZEpFLWJJT3hVNFdJTVJBQ3g5T0Y4UE5jc1Bn?oc=5" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">NUC, EyeCity Africa Inaugurate Working Group to Drive Innovation, Entrepreneurship in Universities</a></h3>
-  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">Nigeria's National Universities Commission (NUC) and EyeCity Africa have inaugurated a working group aimed at fostering innovation and entrepreneurship within the country's universities. This initiative marks a significant drive towards transforming higher education to produce a more skilled and entrepreneurial workforce in Africa.</p>
+  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxOTXk2Z0tTdmVqYkplSEN2emVsS2xiWEJheWhiWGNvV19yMHJWa0JsQ256bnpJcU84alZOdjVQWExDYjdXYXZQQWctcHpJcThkSnFKZm9RcjBlM1J6TjQ3S0hQWUN4Q2swaFZIRTFOTzJ3bVdKTHBOWncwdlptZjhBNVhFZndERThFZHhwU2J4RUJKa3lJMVJCU0RvSXRSLUVYYlFsRjNsNGtsVkxYZ2VFbUhLeTd5R2d5QThFYzh0RVZxN3hJaDFObmhoaG1qLUU?oc=5" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">Are universities ready for the age of artificial intelligence?</a></h3>
+  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">UNESCO has released a comprehensive global report examining higher education's preparedness for widespread artificial intelligence adoption. The study highlights critical institutional gaps and offers guidance on responsible AI governance in academia.</p>
 </div>
 
 <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb;">
   <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">WCAX</span>
-    <span style="font-size: 0.8125rem; color: #6b7280;">November 24, 2026</span>
+    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">Higher Ed Dive</span>
+    <span style="font-size: 0.8125rem; color: #6b7280;">December 03, 2026</span>
   </div>
-  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPN0JUZmQtcENoVXlXSkNTRU9wX1FQUlRiM1ZJMVNkXzRaWlZwLUlCSkt0enBPN0ZoVHY1VS1YRjB1M3hMVFRUdWpPUndJdDJsN0RoYW9VWnJtVlY4NWl5djRlb2ZHeGpIUVozbGFyUzNvTEk2QUUwNmFaaVEtMGdpUlBzUURfZWw0NjVFaXU0QXdycnIyZ19taEhlc25vUkdiRjBBbzBxT1hhS2hZblZyZkRB0gHGAUFVX3lxTE5VR0MwVWYta213ZDQyUGdqeV9vdnlGQ0ZqM2ZiOWQ1aTN6dGV1eUNfbWh2LVhTcnV1QmFUZUtUT3JkYmt5UlhkVVh3Nl9ER1hOcUQ0d0Q0UEduMFRmbGQ1Wnd2cEtnQkIxQlVSazEta3lsLVZaeGVPVlhieU85Ni1ha2YyQVNUTTJpTk1xc1dDZTFEbXBjVzdaMlZJUFV4eE14YVFreXpKcVBKYVIwNGx3QkxQdlc1VE8zSjE5N0ZWTHhQLXg1QQ?oc=5" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">Balint introduces bill to strengthen student data protections from education technology</a></h3>
-  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">A new bill has been introduced by Representative Balint to significantly strengthen student data protections from education technology in the US. This major policy shift addresses growing concerns about privacy and security in the EdTech landscape, aiming to establish more robust safeguards for student information.</p>
+  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://www.highereddive.com/news/fitch-moodys-issue-gloomy-forecasts-for-higher-ed-in-2027/876349/" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">Fitch, Moody’s issue gloomy forecasts for higher ed in 2027</a></h3>
+  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">Major credit rating agencies Fitch and Moody's have issued pessimistic financial outlooks for the higher education sector heading into 2027. Institutions worldwide face mounting economic headwinds, driven by persistent enrollment declines and rising operational costs.</p>
+</div>
+
+<div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb;">
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">Higher Ed Dive</span>
+    <span style="font-size: 0.8125rem; color: #6b7280;">December 07, 2026</span>
+  </div>
+  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://www.highereddive.com/news/proposed-omb-rule-would-upend-scientific-research-experts-say/876381/" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">Proposed OMB rule would upend scientific research, experts say</a></h3>
+  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">Higher education and scientific authorities are warning that a newly proposed Office of Management and Budget rule could severely disrupt university research. Experts argue the policy threatens to undermine the foundational peer-review framework essential for discovery.</p>
+</div>
+
+<div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb;">
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">Higher Ed Dive</span>
+    <span style="font-size: 0.8125rem; color: #6b7280;">December 04, 2026</span>
+  </div>
+  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://www.highereddive.com/news/education-department-rescinds-118-guidance-documents/876505/" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">Education Department rescinds 118 guidance documents</a></h3>
+  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">The U.S. Education Department has officially revoked over a hundred guidance documents, stripping away roughly 1,400 pages of previous directives. Many of the rescinded texts directly impact institutional resources and compliance frameworks tied to federal civil rights laws.</p>
+</div>
+
+<div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb;">
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
+    <span style="font-size: 0.8125rem; font-weight: 600; color: #4f46e5; background-color: #eef2ff; padding: 2px 8px; border-radius: 4px;">Dealroom</span>
+    <span style="font-size: 0.8125rem; color: #6b7280;">December 04, 2026</span>
+  </div>
+  <h3 style="margin: 0 0 8px 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4;"><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxONDg1TkVfcDI2MFV4YlJHMVo0VXlTN3FzUGhFeEVrXzYyekNCNTNla2FoZWg1MkQwdDVKc09VSE1PWnF6bmZaeTBvUV9tbHJhR3lSRVBUWVlRWFN3WUViM25lTGs3NzJYTmdIWEFNd2xpS0JnT1BJeFhZbE9YX1hXOU51aDRzYms?oc=5" target="_blank" rel="noopener noreferrer" style="color: #111827; text-decoration: none;">TeamLease sheds EdTech arm in $12.2M stake sale</a></h3>
+  <p style="margin: 0; font-size: 0.9375rem; color: #374151; line-height: 1.6;">TeamLease has divested its educational technology division through a strategic $12.2 million stake sale. The transaction reflects ongoing portfolio realignments and shifting investment trends across the global EdTech market.</p>
 </div>
