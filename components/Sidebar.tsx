@@ -7,6 +7,14 @@ export default function Sidebar() {
         <h3 className="text-lg font-bold text-black mb-4">Experiments</h3>
         <ul className="space-y-4">
           <li>
+            <a href="/quincy-finances" className="font-medium text-black hover:underline text-sm block">
+              Quincy Finances
+            </a>
+            <p className="text-xs text-gray-500 mt-1">
+              A plain-English guide to Quincy’s $1.87B debt, 2027 borrowing cliff, and what it means for residents.
+            </p>
+          </li>
+          <li>
             <Link href="/news" className="font-medium text-black hover:underline text-sm block">
               EdTech News
             </Link>
