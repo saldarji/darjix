@@ -11,7 +11,7 @@ export default function Sidebar() {
               Quincy Finances
             </a>
             <p className="text-xs text-gray-500 mt-1">
-              A plain-English guide to Quincy’s $1.87B debt, 2027 borrowing cliff, and what it means for residents.
+              A plain-English guide to Quincy’s $1.87B debt
             </p>
           </li>
           <li>
