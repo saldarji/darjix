@@ -8,7 +8,7 @@ export default function Sidebar() {
         <ul className="space-y-4">
           <li>
             <a href="/quincy-finances" className="font-medium text-black hover:underline text-sm block">
-              Quincy Finances
+              Quincy's Debt, Explained Simply
             </a>
             <p className="text-xs text-gray-500 mt-1">
               A plain-English guide to Quincy’s $1.87B debt
