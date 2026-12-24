@@ -10,6 +10,14 @@ const HEADER_HTML = `<!DOCTYPE html>
   <title>__TITLE__ - DARJIX</title>
   <link rel="stylesheet" href="/assets/css/style.css">
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XF40HXQQGY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XF40HXQQGY');
+  </script>
 </head>
 <body class="bg-white text-gray-900 min-h-screen flex flex-col">
   <header class="bg-white border-b border-gray-200">
