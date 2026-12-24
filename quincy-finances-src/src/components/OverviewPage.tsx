@@ -17,7 +17,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
   return (
     <div className="space-y-12">
       {/* Minimalist Hero */}
-      <header className="space-y-5 max-w-3xl">
+      <header className="space-y-5">
         <p className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold">
           City of Quincy, MA • Plain-English Citizen’s Guide
         </p>

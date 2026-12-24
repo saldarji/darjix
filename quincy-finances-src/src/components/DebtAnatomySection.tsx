@@ -105,7 +105,7 @@ export const DebtAnatomySection: React.FC = () => {
   return (
     <div className="space-y-10">
       {/* Header */}
-      <header className="space-y-3 max-w-3xl">
+      <header className="space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold block">
           Part 2 of 8 • Where the Money Went
         </span>
