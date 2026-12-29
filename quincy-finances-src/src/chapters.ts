@@ -4,11 +4,12 @@ export type ChapterId =
   | '2-where-money-went'
   | '3-city-loans'
   | '4-2027-cliff'
-  | '5-what-if'
-  | '6-neighbor-cities'
-  | '7-us-debt'
-  | '8-next-steps'
-  | '9-glossary';
+  | '5-tax-cap'
+  | '6-what-if'
+  | '7-neighbor-cities'
+  | '8-us-debt'
+  | '9-next-steps'
+  | '10-glossary';
 
 export interface ChapterMeta {
   id: ChapterId;
@@ -55,36 +56,43 @@ export const CHAPTERS: ChapterMeta[] = [
     subtitle: 'Why half a billion in short-term IOUs coming due in 2027 could raise yearly bills.',
   },
   {
-    id: '5-what-if',
+    id: '5-tax-cap',
     number: 5,
+    shortTitle: 'The Tax Cap',
+    fullTitle: 'Levy Limit, Ceiling & Override Risk',
+    subtitle: 'Why Quincy’s 2.5% tax cushion is projected to run out by FY28–FY29—and what comes next.',
+  },
+  {
+    id: '6-what-if',
+    number: 6,
     shortTitle: 'What If? Lab',
     fullTitle: '“What If?” Calculators',
     subtitle: 'Test how interest rates, downtown growth, and stock returns affect taxpayers.',
   },
   {
-    id: '6-neighbor-cities',
-    number: 6,
+    id: '7-neighbor-cities',
+    number: 7,
     shortTitle: 'Neighbor Cities',
     fullTitle: 'How Quincy Compares to Other Cities',
     subtitle: 'Side-by-side with Cambridge, Somerville, Medford, Brockton, Lynn, Springfield & New Bedford.',
   },
   {
-    id: '7-us-debt',
-    number: 7,
+    id: '8-us-debt',
+    number: 8,
     shortTitle: 'vs. U.S. Debt',
     fullTitle: 'Quincy vs. The U.S. National Debt',
     subtitle: 'Why Quincy spends a bigger share of its budget on debt than Washington—without a printing press.',
   },
   {
-    id: '8-next-steps',
-    number: 8,
+    id: '9-next-steps',
+    number: 9,
     shortTitle: 'Next Steps',
     fullTitle: 'What Happens Next',
     subtitle: 'Practical steps and questions for Quincy residents.',
   },
   {
-    id: '9-glossary',
-    number: 9,
+    id: '10-glossary',
+    number: 10,
     shortTitle: 'Glossary & Sources',
     fullTitle: 'Glossary & Sources',
     subtitle: 'Plain-English definitions for every term in the guide, plus public data sources.',

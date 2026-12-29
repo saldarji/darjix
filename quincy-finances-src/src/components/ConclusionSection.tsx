@@ -29,7 +29,7 @@ export const ConclusionSection: React.FC = () => {
       {/* Header */}
       <header className="space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold block">
-          Part 8 of 9 • What Happens Next
+          Part 9 of 10 • What Happens Next
         </span>
         <h1 className="fluid-section-title font-serif font-bold text-slate-900">
           The Bottom Line &amp; What Quincy Residents Can Do

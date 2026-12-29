@@ -9,7 +9,7 @@ export const NationalDebtComparisonSection: React.FC = () => {
       {/* Header */}
       <header className="space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold block">
-          Part 7 of 9 • Big Picture
+          Part 8 of 10 • Big Picture
         </span>
         <h1 className="fluid-section-title font-serif font-bold text-slate-900">
           Quincy vs. The $36 Trillion U.S. National Debt

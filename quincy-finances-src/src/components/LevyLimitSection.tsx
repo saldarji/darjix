@@ -3,13 +3,9 @@ import {
   PROP_25_LEVY_HISTORY,
   QUINCY_HEADLINE_METRICS,
 } from '../data/quincyFinancesData';
-import { AlertTriangle, ArrowLeft, Calculator } from 'lucide-react';
+import { Calculator } from 'lucide-react';
 
-interface LevyLimitSectionProps {
-  onBackToGuide?: () => void;
-}
-
-export const LevyLimitSection: React.FC<LevyLimitSectionProps> = ({ onBackToGuide }) => {
+export const LevyLimitSection: React.FC = () => {
   const [householdTaxInput, setHouseholdTaxInput] = useState<number>(
     QUINCY_HEADLINE_METRICS.averageSingleFamilyTaxBill
   );
@@ -25,34 +21,10 @@ export const LevyLimitSection: React.FC<LevyLimitSectionProps> = ({ onBackToGuid
 
   return (
     <div className="space-y-10">
-      {/* Preview Banner */}
-      <div className="p-4 rounded-xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-start gap-2.5">
-          <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
-          <p className="text-xs sm:text-sm text-amber-950">
-            <strong>Preview Draft:</strong> This page is staged at{' '}
-            <code className="font-mono text-xs bg-amber-100 px-1.5 py-0.5 rounded">
-              #/preview-tax-cap
-            </code>{' '}
-            and is not yet linked in the main guide navigation.
-          </p>
-        </div>
-        {onBackToGuide && (
-          <button
-            type="button"
-            onClick={onBackToGuide}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 hover:underline shrink-0"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Back to Guide</span>
-          </button>
-        )}
-      </div>
-
       {/* Header */}
       <header className="space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold block">
-          Preview • Taxes &amp; Prop 2½
+          Part 5 of 10 • Taxes &amp; Prop 2½
         </span>
         <h1 className="fluid-section-title font-serif font-bold text-slate-900">
           The Tax Cap, Levy Limit &amp; Why FY28–FY29 Matters

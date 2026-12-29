@@ -22,7 +22,7 @@ export const MaturityWallSection: React.FC = () => {
       {/* Header */}
       <header className="space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold block">
-          Part 4 of 9 • When the Bills Come Due
+          Part 4 of 10 • When the Bills Come Due
         </span>
         <h1 className="fluid-section-title font-serif font-bold text-slate-900">
           The $562 Million “Balloon Payment” Coming Due in 2027

@@ -196,7 +196,7 @@ export const GlossarySection: React.FC = () => {
       {/* Header */}
       <header className="space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold block">
-          Part 9 of 9 • Reference
+          Part 10 of 10 • Reference
         </span>
         <h1 className="fluid-section-title font-serif font-bold text-slate-900">
           Glossary &amp; Sources

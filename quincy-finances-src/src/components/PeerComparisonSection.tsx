@@ -61,7 +61,7 @@ export const PeerComparisonSection: React.FC = () => {
       {/* Header */}
       <header className="space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold block">
-          Part 6 of 9 • How Quincy Compares
+          Part 7 of 10 • How Quincy Compares
         </span>
         <h1 className="fluid-section-title font-serif font-bold text-slate-900">
           Do Other Massachusetts Cities Borrow Like This?
