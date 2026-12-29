@@ -92,10 +92,34 @@ const GLOSSARY_ENTRIES: GlossaryEntry[] = [
 
   // Taxes & Hidden Bills
   {
+    term: 'Levy Limit vs. Levy Ceiling',
+    category: 'Taxes & Hidden Bills',
+    plain:
+      'Two separate Proposition 2½ caps: the Levy Ceiling ($622.7M in FY26) is 2.5% of all taxable property value in Quincy—a distant guardrail. The Annual Levy Limit ($358.9M in FY26) is the yearly "speed limit" (last year’s limit + 2.5% + new building growth), which Quincy is projected to hit by FY28–FY29.',
+  },
+  {
+    term: 'New Growth',
+    category: 'Taxes & Hidden Bills',
+    plain:
+      'Extra property tax revenue added to Quincy’s Levy Limit each year from brand-new construction, condos, and major renovations—not from rising home values on existing houses.',
+  },
+  {
     term: 'Proposition 2½ (The 2.5% Tax Cap)',
     category: 'Taxes & Hidden Bills',
     plain:
       'Massachusetts law limiting how much a city can raise total property taxes each year to 2.5% plus taxes from brand-new construction—unless voters approve a higher amount at the ballot box.',
+  },
+  {
+    term: 'Tax Levy',
+    category: 'Taxes & Hidden Bills',
+    plain:
+      'The total dollar amount a city collects from all residential and commercial property taxes combined in a fiscal year ($334.8M in Quincy for FY26, up from $264.3M in FY23).',
+  },
+  {
+    term: 'Unused (Excess) Levy Capacity',
+    category: 'Taxes & Hidden Bills',
+    plain:
+      'The remaining gap between what a city actually taxes and its Annual Levy Limit. Quincy’s cushion shrank from $49.1M in FY23 to $24.05M in FY26—and the city expects to use most or all of it to balance FY27.',
   },
   {
     term: 'Override vs. Debt Exclusion',

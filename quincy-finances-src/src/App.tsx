@@ -11,47 +11,56 @@ import { PeerComparisonSection } from './components/PeerComparisonSection';
 import { NationalDebtComparisonSection } from './components/NationalDebtComparisonSection';
 import { ConclusionSection } from './components/ConclusionSection';
 import { GlossarySection } from './components/GlossarySection';
+import { LevyLimitSection } from './components/LevyLimitSection';
 
-function getChapterFromHash(): ChapterId {
+type RouteId = ChapterId | 'preview-tax-cap';
+
+function getRouteFromHash(): RouteId {
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
+  if (raw === 'preview-tax-cap') return 'preview-tax-cap';
   const match = CHAPTERS.find((c) => c.id === raw);
   return match ? match.id : 'overview';
 }
 
 export function App() {
-  const [chapterId, setChapterId] = useState<ChapterId>(() => getChapterFromHash());
+  const [routeId, setRouteId] = useState<RouteId>(() => getRouteFromHash());
 
   useEffect(() => {
     const onHashChange = () => {
-      setChapterId(getChapterFromHash());
+      setRouteId(getRouteFromHash());
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const navigate = (nextId: ChapterId) => {
+  const navigate = (nextId: RouteId) => {
     const targetHash = nextId === 'overview' ? '#/' : `#/${nextId}`;
     if (window.location.hash !== targetHash) {
       window.location.hash = targetHash;
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
-    setChapterId(nextId);
+    setRouteId(nextId);
   };
 
+  const chapterForLayout: ChapterId = routeId === 'preview-tax-cap' ? 'overview' : routeId;
+
   return (
-    <ChapterLayout currentChapterId={chapterId} onNavigate={navigate}>
-      {chapterId === 'overview' && <OverviewPage onNavigate={navigate} />}
-      {chapterId === '1-tax-bill' && <HeroReceiptSection />}
-      {chapterId === '2-where-money-went' && <DebtAnatomySection />}
-      {chapterId === '3-city-loans' && <CityLoansLedgerSection />}
-      {chapterId === '4-2027-cliff' && <MaturityWallSection />}
-      {chapterId === '5-what-if' && <RiskSimulatorsSection />}
-      {chapterId === '6-neighbor-cities' && <PeerComparisonSection />}
-      {chapterId === '7-us-debt' && <NationalDebtComparisonSection />}
-      {chapterId === '8-next-steps' && <ConclusionSection />}
-      {chapterId === '9-glossary' && <GlossarySection />}
+    <ChapterLayout currentChapterId={chapterForLayout} onNavigate={navigate}>
+      {routeId === 'overview' && <OverviewPage onNavigate={navigate} />}
+      {routeId === '1-tax-bill' && <HeroReceiptSection />}
+      {routeId === '2-where-money-went' && <DebtAnatomySection />}
+      {routeId === '3-city-loans' && <CityLoansLedgerSection />}
+      {routeId === '4-2027-cliff' && <MaturityWallSection />}
+      {routeId === '5-what-if' && <RiskSimulatorsSection />}
+      {routeId === '6-neighbor-cities' && <PeerComparisonSection />}
+      {routeId === '7-us-debt' && <NationalDebtComparisonSection />}
+      {routeId === '8-next-steps' && <ConclusionSection />}
+      {routeId === '9-glossary' && <GlossarySection />}
+      {routeId === 'preview-tax-cap' && (
+        <LevyLimitSection onBackToGuide={() => navigate('overview')} />
+      )}
     </ChapterLayout>
   );
 }

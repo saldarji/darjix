@@ -94,6 +94,88 @@ export const QUINCY_HEADLINE_METRICS = {
   averageSingleFamilyTaxBill: 6950, // Reflects FY26 $11.78/thousand residential rate
 };
 
+export interface Prop25LevyYear {
+  fiscalYear: string;
+  taxLevyM: number;
+  maxLevyLimitM: number;
+  unusedCapacityM: number;
+  primaryLevyCeilingM: number;
+  isProjected?: boolean;
+  note?: string;
+}
+
+/**
+ * Source: City of Quincy September 10, 2026 Official Statement, p. 24 ("Unused Levy Capacity").
+ * FY2027–FY2029 are illustrative projections based on Footnote (2) ("The City expects to use
+ * the majority, if not all, of this amount [$24.05M] for purposes of balancing the FY2027 budget")
+ * and ~4.3% annual Levy Limit growth (2.5% statutory increase + ~1.8% average new growth).
+ */
+export const PROP_25_LEVY_HISTORY: Prop25LevyYear[] = [
+  {
+    fiscalYear: 'FY22',
+    taxLevyM: 257.85,
+    maxLevyLimitM: 299.03,
+    unusedCapacityM: 41.18,
+    primaryLevyCeilingM: 472.81,
+  },
+  {
+    fiscalYear: 'FY23',
+    taxLevyM: 264.33,
+    maxLevyLimitM: 313.46,
+    unusedCapacityM: 49.13,
+    primaryLevyCeilingM: 521.45,
+  },
+  {
+    fiscalYear: 'FY24',
+    taxLevyM: 290.89,
+    maxLevyLimitM: 328.22,
+    unusedCapacityM: 37.32,
+    primaryLevyCeilingM: 567.0,
+  },
+  {
+    fiscalYear: 'FY25',
+    taxLevyM: 312.3,
+    maxLevyLimitM: 343.61,
+    unusedCapacityM: 31.31,
+    primaryLevyCeilingM: 593.77,
+  },
+  {
+    fiscalYear: 'FY26',
+    taxLevyM: 334.84,
+    maxLevyLimitM: 358.89,
+    unusedCapacityM: 24.05,
+    primaryLevyCeilingM: 622.7,
+    note: 'OS p. 24: City expects to use most or all of this $24.05M to balance FY27.',
+  },
+  {
+    fiscalYear: 'FY27 (Proj.)',
+    taxLevyM: 368.0,
+    maxLevyLimitM: 374.3,
+    unusedCapacityM: 6.3,
+    primaryLevyCeilingM: 647.6,
+    isProjected: true,
+    note: 'Absorbs most of the remaining cushion as budget & debt service grow.',
+  },
+  {
+    fiscalYear: 'FY28 (Proj.)',
+    taxLevyM: 390.4,
+    maxLevyLimitM: 390.4,
+    unusedCapacityM: 0.0,
+    primaryLevyCeilingM: 673.5,
+    isProjected: true,
+    note: '$562M short-term BANs come due; cushion hits $0 without cuts or an override.',
+  },
+  {
+    fiscalYear: 'FY29 (Proj.)',
+    taxLevyM: 407.2,
+    maxLevyLimitM: 407.2,
+    unusedCapacityM: 0.0,
+    primaryLevyCeilingM: 700.4,
+    isProjected: true,
+    note: 'Zero excess capacity remaining; tax growth capped at 2.5% + new growth.',
+  },
+];
+
 /**
  * Four mutually-exclusive buckets summing to the exact $1,546.3M Direct Debt Principal
  * reported on Page 44 of the September 2026 Official Statement (zero double-counting).
