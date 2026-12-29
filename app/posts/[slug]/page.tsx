@@ -120,6 +120,15 @@ export default async function PostDetailPage({ params }: PostPageProps) {
               {post.title}
             </h1>
 
+            {(post.slug || params.slug) === "quincy-s-debt-explained-simply" && (
+              <a
+                href="/quincy-finances.html"
+                className="mb-6 inline-block font-semibold text-rose-800 underline underline-offset-4 hover:text-rose-950"
+              >
+                Explore Quincy’s debt in the interactive guide →
+              </a>
+            )}
+
             {/* Photo Gallery for multiple images */}
             {post.images && post.images.length > 1 && (
               <PhotoGallery images={post.images} title={post.title} />

@@ -1,188 +1,167 @@
 import React, { useState } from 'react';
-import { PEER_CITIES_COMPARISON } from '../data/quincyFinancesData';
+import { PEER_CITIES_COMPARISON as cities } from '../data/quincyFinancesData';
+import { QUINCY_EMMA_METADATA } from '../data/quincyEmmaData';
 
-type MetricKey =
-  | 'debtServicePctOfBudget'
-  | 'debtPerCapita'
-  | 'shortTermBanExposureM'
-  | 'freeCashAndStabilizationM';
+type City = (typeof cities)[number];
+const stateReport = 'https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=Dashboard.Cat_';
+const notesReport = 'https://www.mass.gov/doc/fy2020-fy2022-debt-analysis/download';
+const millions = (amount: number) => '$' + (amount / 1_000_000).toFixed(1) + 'M';
+const dollars = (amount: number) => '$' + amount.toLocaleString('en-US');
+const percent = (amount: number) => amount.toFixed(1) + '%';
+
+const measures = {
+  paymentShare: {
+    label: 'Share of budget for debt payments',
+    scope: '2025 • General Fund payments ÷ total city budget',
+    explanation: 'For every $100 in the city budget, Quincy paid about $15 toward debt from its main account, called the General Fund. Cambridge paid about $9.',
+    format: percent,
+  },
+  perResident: {
+    label: 'Long-term debt per person',
+    scope: '2025 • Citywide long-term loans',
+    explanation: 'We divided unpaid long-term loans by the number of residents. This leaves out short-term loans and future interest. No one gets a bill for this amount.',
+    format: dollars,
+  },
+  shortTermNotes2022: {
+    label: 'Short-term loans in 2022',
+    scope: '2022 • Citywide loans ahead of long-term borrowing',
+    explanation: 'This older state report shows temporary loans cities took out while arranging long-term financing. Look for “Bond Anticipation Notes” in column K of the Debt sheet. Quincy’s $562M elsewhere in the guide comes from 2026.',
+    format: millions,
+  },
+  savings: {
+    label: 'Rainy-day savings and available cash',
+    scope: 'June 30 and July 1, 2025 • General city funds',
+    explanation: 'We added general rainy-day savings on June 30 to money left over and available to spend on July 1. The state lists that cash under fiscal year 2026, which started that day. Savings set aside for specific projects are excluded.',
+    format: millions,
+  },
+};
+
+type Measure = keyof typeof measures;
+
+function Sources({ city, measure }: { city: City; measure?: Measure }) {
+  const name = encodeURIComponent(city.city);
+  const debt = stateReport + '6_Reports.LongTermDebt351&iclMuni=' + city.code + '&iclYear=2025';
+  const savings = stateReport + '1_Reports.StablPerBudget351&iclMuni=' + name + '&iclYear=2025';
+  const cash = stateReport + '1_Reports.CertifiedFreeCashBudget351&iclMuni=' + name + '&iclYear=2026';
+  return (
+    <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-sans font-medium text-rose-800">
+      {(!measure || measure === 'paymentShare' || measure === 'perResident') && (
+        <a className="underline" href={debt}>{city.city} debt and budget</a>
+      )}
+      {(!measure || measure === 'savings') && (
+        <>
+          <a className="underline" href={savings}>{city.city} savings</a>
+          <a className="underline" href={cash}>{city.city} cash</a>
+        </>
+      )}
+      {(!measure || measure === 'shortTermNotes2022') && (
+        <a className="underline" href={notesReport}>State spreadsheet (city {city.code})</a>
+      )}
+    </div>
+  );
+}
 
 export const PeerComparisonSection: React.FC = () => {
-  const [activeMetric, setActiveMetric] = useState<MetricKey>('debtServicePctOfBudget');
-
-  const metricConfig: Record<
-    MetricKey,
-    {
-      label: string;
-      explanation: string;
-      format: (v: number) => string;
-      maxVal: number;
-      higherIsRiskier: boolean;
-    }
-  > = {
-    debtServicePctOfBudget: {
-      label: 'Share of Budget Going to Debt',
-      explanation:
-        'In this sample, Quincy spends 19.2%—more than double Cambridge and ~7x Lynn or New Bedford.',
-      format: (v) => `${v.toFixed(1)}%`,
-      maxVal: 22,
-      higherIsRiskier: true,
-    },
-    debtPerCapita: {
-      label: 'Debt Per Resident',
-      explanation:
-        'Total city debt divided by population. Even compared to similar-sized cities like Lynn and New Bedford (~102,000 residents), Quincy owes 8x to 14x more per person.',
-      format: (v) => `$${v.toLocaleString()}`,
-      maxVal: 16500,
-      higherIsRiskier: true,
-    },
-    shortTermBanExposureM: {
-      label: 'Short-Term IOUs Due Soon',
-      explanation:
-        'Temporary 1-year loans that haven’t been locked into fixed-rate mortgages yet. Quincy’s $562M in short-term IOUs dwarfs every other city in this comparison.',
-      format: (v) => `$${v.toFixed(0)}M`,
-      maxVal: 600,
-      higherIsRiskier: true,
-    },
-    freeCashAndStabilizationM: {
-      label: 'Rainy-Day Savings',
-      explanation:
-        'Unrestricted emergency savings ("Free Cash" + General Stabilization) to cushion surprises without raising taxes or cutting services.',
-      format: (v) => `$${v.toFixed(1)}M`,
-      maxVal: 320,
-      higherIsRiskier: false,
-    },
-  };
-
-  const current = metricConfig[activeMetric];
+  const [active, setActive] = useState<Measure>('paymentShare');
+  const measure = measures[active];
+  const maximum = Math.max(...cities.map((city) => city[active]));
 
   return (
     <div className="space-y-8">
-      {/* Header */}
       <header className="space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold block">
           Part 7 of 10 • How Quincy Compares
         </span>
         <h1 className="fluid-section-title font-serif font-bold text-slate-900">
-          Do Other Massachusetts Cities Borrow Like This?
+          How Much Do Other Cities Spend on Debt?
         </h1>
         <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-          To see if Quincy’s debt is normal, we compared it to 7 other Massachusetts cities—both
-          nearby Greater Boston neighbors (<strong>Cambridge, Somerville, Medford</strong>) and
-          other Massachusetts cities (<strong>Brockton, Lynn, Springfield, New Bedford</strong>).
-          Treat these figures as approximate. Fiscal years, funds and reporting dates may
-          differ. Per-resident amounts use principal and budget shares use annual payments.
+          Quincy spent the largest share of its budget on debt among these eight cities.
+          We used Massachusetts reports so each comparison covers the same year and the same
+          kinds of borrowing across all eight cities.
         </p>
+        <details className="text-sm text-slate-700">
+          <summary className="cursor-pointer font-semibold">Why does Quincy show 15% here and 19.2% elsewhere?</summary>
+          <p className="mt-2">
+            For the year ending June 2025, the state divides $65.9 million in payments from
+            Quincy’s main account by the city’s total $439.2 million budget. The
+            {' '}<a className="underline" href={QUINCY_EMMA_METADATA.official_debt_summary.source_pdf_url}>
+              city’s 2027 plan (page 28)
+            </a> uses only the main account for both numbers. It sets aside $94.6 million
+            of $492.4 million. Both the year and what counts toward the budget change.
+          </p>
+        </details>
       </header>
 
-      {/* Metric Picker */}
-      <div className="flex flex-wrap gap-2">
-        {(Object.keys(metricConfig) as MetricKey[]).map((key) => {
-          const active = activeMetric === key;
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Choose what to compare">
+        {(Object.keys(measures) as Measure[]).map((key) => (
+          <button key={key} type="button" aria-pressed={active === key} onClick={() => setActive(key)}
+            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border ${active === key
+              ? 'bg-slate-900 text-white border-slate-900'
+              : 'bg-white text-slate-700 border-stone-200 hover:border-slate-400'}`}>
+            {measures[key].label}
+          </button>
+        ))}
+      </div>
+      <section className="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 space-y-4">
+        <div aria-live="polite">
+          <h2 className="text-lg font-serif font-bold">{measure.label}</h2>
+          <p className="text-sm text-slate-700 mt-1">{measure.explanation}</p>
+        </div>
+        {cities.map((city) => {
+          const isQuincy = city.city === 'Quincy';
           return (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setActiveMetric(key)}
-              className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors ${
-                active
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-white text-slate-700 border-stone-200 hover:border-slate-400'
-              }`}
-            >
-              {metricConfig[key].label}
-            </button>
+            <div key={city.code} className={`p-3 rounded-xl space-y-2 ${isQuincy ? 'bg-rose-50' : 'bg-paper-50'}`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 font-bold">
+                <span>{city.city}</span>
+                <span className="font-mono">{measure.format(city[active])}</span>
+              </div>
+              <div className="h-3 bg-stone-200 rounded-full overflow-hidden">
+                <div style={{ width: (100 * city[active]) / maximum + '%' }}
+                  className={`h-full ${isQuincy ? 'bg-rose-700' : 'bg-slate-600'}`} />
+              </div>
+              <p className="text-xs text-slate-600">{measure.scope}</p>
+              <Sources city={city} measure={active} />
+            </div>
           );
         })}
-      </div>
-
-      {/* Comparison Bars */}
-      <section className="bg-white rounded-2xl border border-stone-200 p-5 sm:p-7 space-y-5">
-        <div>
-          <h2 className="text-lg font-serif font-bold text-slate-900">{current.label}</h2>
-          <p className="text-sm text-slate-600 mt-1">{current.explanation}</p>
-        </div>
-
-        <div className="space-y-3">
-          {PEER_CITIES_COMPARISON.map((peer) => {
-            const val = peer[activeMetric];
-            const widthPct =
-              val === 0 ? 0 : Math.min(100, Math.max(3, (val / current.maxVal) * 100));
-            const isQuincy = peer.city === 'Quincy';
-            const barColor = isQuincy
-              ? current.higherIsRiskier
-                ? 'bg-rose-600'
-                : 'bg-amber-500'
-              : current.higherIsRiskier
-              ? 'bg-slate-600'
-              : 'bg-teal-600';
-
-            return (
-              <div
-                key={peer.city}
-                className={`p-3.5 sm:p-4 rounded-xl border ${
-                  isQuincy ? 'bg-rose-50/70 border-rose-200' : 'bg-paper-50 border-stone-200'
-                }`}
-              >
-                <div className="flex items-baseline justify-between gap-2 mb-2">
-                  <div className="flex flex-wrap items-baseline gap-2">
-                    <span className="font-serif font-bold text-base text-slate-900">
-                      {peer.city}
-                    </span>
-                    <span className="text-xs text-slate-500">
-                      {(peer.population / 1000).toFixed(0)}k people • {peer.bondRating}
-                    </span>
-                  </div>
-                  <span
-                    className={`font-mono font-bold text-lg ${
-                      isQuincy ? 'text-rose-800' : 'text-slate-900'
-                    }`}
-                  >
-                    {current.format(val)}
-                  </span>
-                </div>
-
-                <div className="h-3 w-full bg-stone-200 rounded-full overflow-hidden">
-                  <div
-                    style={{ width: `${widthPct}%` }}
-                    className={`h-full ${barColor} transition-all duration-300`}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
       </section>
 
-      {/* Expandable Full Numbers Table for Researchers */}
-      <details className="methodology-drawer bg-white rounded-2xl border border-stone-200 p-4 sm:p-5">
-        <summary className="cursor-pointer text-xs sm:text-sm font-semibold text-slate-800">
-          View Full 8-City Comparison Numbers
-        </summary>
-        <p className="mt-3 text-xs text-slate-600 sm:hidden">Swipe sideways for more columns.</p>
+      <details className="methodology-drawer bg-white rounded-2xl border border-stone-200 p-4">
+        <summary className="cursor-pointer text-sm font-semibold">View all eight cities and sources</summary>
+        <p className="mt-3 text-xs text-slate-600">M means million. We calculated each result before rounding.</p>
+        <p className="mt-2 text-xs text-slate-600 sm:hidden">Swipe sideways for more columns.</p>
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-right text-xs">
             <thead>
-              <tr className="border-b border-stone-300 font-mono uppercase text-slate-500">
-                <th className="py-2 pr-3">City</th>
-                <th className="py-2 px-3 text-right">Budget</th>
-                <th className="py-2 px-3 text-right">Total Debt</th>
-                <th className="py-2 px-3 text-right">Short-Term IOUs</th>
-                <th className="py-2 px-3 text-right">Debt / Person</th>
-                <th className="py-2 px-3 text-right">Debt % Budget</th>
-                <th className="py-2 pl-3 text-right">Savings</th>
+              <tr className="border-b border-stone-300 text-slate-600">
+                <th className="sticky left-0 bg-white text-left min-w-[96px]">City</th>
+                {['Total budget 2025', 'General Fund payments 2025', 'Budget share 2025',
+                  'City long-term debt 2025', 'Residents 2025', 'Debt per person 2025',
+                  'General savings June 2025', 'Available cash July 2025', 'Combined savings 2025',
+                  'City short-term loans 2022'].map((heading) => (
+                  <th key={heading} className="p-2 min-w-[100px]">{heading}</th>
+                ))}
+                <th className="text-left min-w-[150px]">State reports</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100 font-mono">
-              {PEER_CITIES_COMPARISON.map((p) => (
-                <tr key={p.city} className={p.city === 'Quincy' ? 'bg-rose-50/70 font-bold' : ''}>
-                  <td className="py-2 pr-3 font-sans font-semibold text-slate-900">{p.city}</td>
-                  <td className="py-2 px-3 text-right">${p.operatingBudgetM.toFixed(0)}M</td>
-                  <td className="py-2 px-3 text-right">${p.totalDirectAndShortTermDebtM.toFixed(0)}M</td>
-                  <td className="py-2 px-3 text-right">${p.shortTermBanExposureM.toFixed(0)}M</td>
-                  <td className="py-2 px-3 text-right">${p.debtPerCapita.toLocaleString()}</td>
-                  <td className="py-2 px-3 text-right">{p.debtServicePctOfBudget.toFixed(1)}%</td>
-                  <td className="py-2 pl-3 text-right">${p.freeCashAndStabilizationM.toFixed(1)}M</td>
+            <tbody className="divide-y divide-stone-100">
+              {cities.map((city) => (
+                <tr key={city.code} className={city.city === 'Quincy' ? 'bg-rose-50' : ''}>
+                  <th scope="row" className={`sticky left-0 py-3 text-left ${city.city === 'Quincy' ? 'bg-rose-50' : 'bg-white'}`}>
+                    {city.city}
+                  </th>
+                  <td>{millions(city.budget2025)}</td>
+                  <td>{millions(city.payments2025)}</td>
+                  <td>{percent(city.paymentShare)}</td>
+                  <td>{millions(city.longTermDebt2025)}</td>
+                  <td>{city.population2025.toLocaleString('en-US')}</td>
+                  <td>{dollars(city.perResident)}</td>
+                  <td>{millions(city.generalSavingsJune2025)}</td>
+                  <td>{millions(city.availableCashJuly2025)}</td>
+                  <td>{millions(city.savings)}</td>
+                  <td>{millions(city.shortTermNotes2022)}</td>
+                  <td className="text-left py-2"><Sources city={city} /></td>
                 </tr>
               ))}
             </tbody>
