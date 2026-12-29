@@ -45,6 +45,12 @@ export const ChapterLayout: React.FC<ChapterLayoutProps> = ({
     <div className="min-h-screen bg-paper-50 text-slate-900 flex flex-col">
       {/* Slim Sticky Header */}
       <header
+        onMouseDown={(event) => {
+          // Safari can blur the opener before a clicked button receives focus.
+          if (event.button === 0 && event.target instanceof Element) {
+            event.target.closest('button')?.focus({ preventScroll: true });
+          }
+        }}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
         }}
