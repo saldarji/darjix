@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
-import {
-  QUINCY_HEADLINE_METRICS,
-  QUINCY_MATURITY_SCHEDULE,
-} from '../data/quincyFinancesData';
+import { QUINCY_MATURITY_SCHEDULE } from '../data/quincyFinancesData';
+import { QUINCY_EMMA_METADATA } from '../data/quincyEmmaData';
 import { calculateAnnualAmortizationM } from '../utils/financialCalculators';
 
 export const MaturityWallSection: React.FC = () => {
@@ -11,10 +9,29 @@ export const MaturityWallSection: React.FC = () => {
   );
   const [assumedRefiRate, setAssumedRefiRate] = useState<number>(4.35);
 
-  const banTotalM = QUINCY_HEADLINE_METRICS.shortTermBansOutstandingM; // $562.0M
+  const debt = QUINCY_EMMA_METADATA.official_debt_summary;
+  const banTotalM = debt.short_term_bans_principal / 1_000_000;
+  const noteInterestM = debt.short_term_bans_est_interest / 1_000_000;
   const annualBanTakeoutM = calculateAnnualAmortizationM(banTotalM, assumedRefiRate, 25);
 
-  const maxScaleM = viewMode === 'ban-cliff' ? 680 : 150;
+  const scheduledPayments = QUINCY_MATURITY_SCHEDULE.map((row) => {
+    const otherPrincipalM = (row.principal - row.pensionPrincipal) / 1_000_000;
+    const pobM = row.pensionPrincipal / 1_000_000;
+    const interestM = row.interest / 1_000_000;
+    const bondedM = otherPrincipalM + pobM + interestM;
+    let banOverlayM = 0;
+    if (row.fiscalYear === 2028 && viewMode !== 'scheduled-only') {
+      banOverlayM = noteInterestM;
+      if (viewMode === 'ban-cliff') banOverlayM += banTotalM;
+    }
+    if (viewMode === 'amortized-projection' && row.fiscalYear >= 2028) {
+      banOverlayM += annualBanTakeoutM;
+    }
+    return { ...row, otherPrincipalM, pobM, interestM, banOverlayM, totalBarM: bondedM + banOverlayM };
+  });
+  const resetYear = scheduledPayments.find((row) => row.fiscalYear === 2028)!;
+
+  const maxScaleM = viewMode === 'ban-cliff' ? 700 : 180;
   const yAxisTicks = [1, 0.75, 0.5, 0.25, 0].map((frac) => Math.round(maxScaleM * frac));
 
   return (
@@ -32,8 +49,9 @@ export const MaturityWallSection: React.FC = () => {
           slowly over time. That picture leaves out{' '}
           <strong className="text-rose-800">$562 million in short-term IOUs</strong> that all come
           due within 60 days—on <strong>August 13, 2027 ($361.8M)</strong> and{' '}
-          <strong>October 12, 2027 ($200.2M)</strong>. Like an adjustable mortgage resetting, the
-          city has to refinance them into 25-year loans at today’s interest rates.
+          <strong>October 12, 2027 ($200.2M)</strong>. Both dates fall in FY2028.
+          The city can repay, renew or refinance these notes. The first chart models a
+          25-year refinancing with payments starting in FY2028.
         </p>
       </header>
 
@@ -51,6 +69,7 @@ export const MaturityWallSection: React.FC = () => {
               <button
                 key={opt.id}
                 type="button"
+                aria-pressed={viewMode === opt.id}
                 onClick={() => setViewMode(opt.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors ${
                   viewMode === opt.id
@@ -86,22 +105,22 @@ export const MaturityWallSection: React.FC = () => {
         <div className="flex flex-wrap gap-4 text-xs text-slate-700">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-sm bg-blue-600" />
-            Schools, Roads &amp; Water
+            Other bond principal
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-sm bg-amber-500" />
-            Pension Loan ($37.2M/yr)
+            Pension bond principal
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-sm bg-teal-600" />
-            Bonded Downtown (DIF)
+            Bond interest
           </span>
           {viewMode !== 'scheduled-only' && (
             <span className="inline-flex items-center gap-1.5 font-semibold text-rose-800">
               <span className="w-2.5 h-2.5 rounded-sm bg-rose-600" />
               {viewMode === 'ban-cliff'
-                ? '2027 Balloon Payment ($562M)'
-                : `New Payment for $562M IOUs (+$${annualBanTakeoutM.toFixed(1)}M/yr)`}
+                ? '2027 notes with interest ($591.5M)'
+                : `Note interest + refinancing (+$${annualBanTakeoutM.toFixed(1)}M/yr)`}
             </span>
           )}
         </div>
@@ -109,10 +128,10 @@ export const MaturityWallSection: React.FC = () => {
         {/* Chart */}
         <div
           className="bg-paper-50 rounded-xl border border-stone-200 px-3 sm:px-4 pb-3 pt-2 overflow-x-auto"
-          role="img"
-          aria-label="Chart of Quincy's yearly loan payments from 2026 to 2046"
+          role="group"
+          aria-label="Chart of Quincy's yearly loan payments from 2027 to 2052"
         >
-          <div className="min-w-[580px] pt-7">
+          <div className="min-w-[740px] pt-7">
             <div className="flex items-stretch">
               <div
                 aria-hidden="true"
@@ -146,25 +165,14 @@ export const MaturityWallSection: React.FC = () => {
                 </div>
 
                 <div className="relative z-10 flex items-end gap-1 sm:gap-1.5 h-full px-1">
-                  {QUINCY_MATURITY_SCHEDULE.map((row, idx) => {
-                    const coreCapitalM =
-                      row.goBondPrincipalM + row.goBondInterestM + row.enterpriseDebtServiceM;
-                    const pobM = row.pobPrincipalM + row.pobInterestM;
-                    const difM = row.difDebtServiceM;
-                    const banOverlayM =
-                      viewMode === 'ban-cliff'
-                        ? row.shortTermBanMaturityM
-                        : viewMode === 'amortized-projection' && row.fiscalYear >= 2028
-                        ? annualBanTakeoutM
-                        : 0;
-
-                    const totalBarM = coreCapitalM + pobM + difM + banOverlayM;
+                  {scheduledPayments.map((row, idx) => {
+                    const { otherPrincipalM, pobM, interestM, banOverlayM, totalBarM } = row;
                     const totalHeightPct = Math.min(100, (totalBarM / maxScaleM) * 100);
 
                     const banPct = totalBarM > 0 ? (banOverlayM / totalBarM) * 100 : 0;
-                    const difPct = totalBarM > 0 ? (difM / totalBarM) * 100 : 0;
+                    const interestPct = totalBarM > 0 ? (interestM / totalBarM) * 100 : 0;
                     const pobPct = totalBarM > 0 ? (pobM / totalBarM) * 100 : 0;
-                    const corePct = totalBarM > 0 ? (coreCapitalM / totalBarM) * 100 : 0;
+                    const corePct = totalBarM > 0 ? (otherPrincipalM / totalBarM) * 100 : 0;
 
                     const tooltipAlign =
                       idx <= 1
@@ -176,10 +184,13 @@ export const MaturityWallSection: React.FC = () => {
                     return (
                       <div
                         key={row.fiscalYear}
+                        tabIndex={0}
+                        role="img"
+                        aria-label={`FY${row.fiscalYear}: $${totalBarM.toFixed(1)} million`}
                         className="flex-1 min-w-0 h-full flex flex-col justify-end items-center group relative"
                       >
                         <div
-                          className={`opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity absolute -top-7 ${tooltipAlign} z-20 bg-slate-900 text-white text-[10px] font-mono px-2 py-0.5 rounded whitespace-nowrap`}
+                          className={`opacity-0 group-hover:opacity-100 group-focus:opacity-100 pointer-events-none transition-opacity absolute -top-7 ${tooltipAlign} z-20 bg-slate-900 text-white text-[10px] font-mono px-2 py-0.5 rounded whitespace-nowrap`}
                         >
                           ’{String(row.fiscalYear).slice(2)}: ${totalBarM.toFixed(1)}M
                         </div>
@@ -190,13 +201,13 @@ export const MaturityWallSection: React.FC = () => {
                           {banOverlayM > 0 && (
                             <div style={{ height: `${banPct}%` }} className="w-full bg-rose-600" />
                           )}
-                          {difM > 0 && (
-                            <div style={{ height: `${difPct}%` }} className="w-full bg-teal-600" />
+                          {interestM > 0 && (
+                            <div style={{ height: `${interestPct}%` }} className="w-full bg-teal-600" />
                           )}
                           {pobM > 0 && (
                             <div style={{ height: `${pobPct}%` }} className="w-full bg-amber-500" />
                           )}
-                          {coreCapitalM > 0 && (
+                          {otherPrincipalM > 0 && (
                             <div style={{ height: `${corePct}%` }} className="w-full bg-blue-600" />
                           )}
                         </div>
@@ -223,17 +234,24 @@ export const MaturityWallSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 3 Plain-English Takeaways */}
+        <p className="text-sm text-slate-600">
+          Fiscal years include utility payments, so totals differ from General Fund spending.
+          The two views with notes include $29.49M of interest due in FY2028.
+          The city plans to finance downtown projects in stages after each note series’ tenth
+          anniversary and to retire or refinance the other notes at maturity (September statement, p. 47).
+          Scroll sideways and tap or focus a bar for its total.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
           <div className="p-4 rounded-xl bg-rose-50/70 border border-rose-200">
             <span className="text-xs font-mono font-bold uppercase text-rose-900 block mb-1">
               1. The 2027 Reset
             </span>
             <p className="text-rose-950">
-              Locking in the $562M short-term IOUs at <strong>{assumedRefiRate.toFixed(2)}%</strong>{' '}
-              for 25 years adds <strong>${annualBanTakeoutM.toFixed(1)}M/year</strong> in payments—
-              pushing total yearly debt bills past{' '}
-              <strong>${(88.9 + annualBanTakeoutM).toFixed(1)}M/yr</strong>.
+              The selected view shows <strong>${resetYear.totalBarM.toFixed(1)}M</strong> in FY2028.
+              {viewMode === 'amortized-projection' &&
+                ` This includes $${annualBanTakeoutM.toFixed(1)}M per year at ${assumedRefiRate.toFixed(2)}% through FY2052.`}
+              {viewMode === 'ban-cliff' && ' This includes the full $562M of maturing principal.'}
+              {viewMode === 'scheduled-only' && ' This excludes the temporary notes.'}
             </p>
           </div>
 
@@ -242,8 +260,8 @@ export const MaturityWallSection: React.FC = () => {
               2. Locked-In Until 2040
             </span>
             <p className="text-amber-950">
-              The yellow pension loan ($37.2M/yr) stays flat for 14 more years. No matter what
-              happens to the economy, that bill must be paid every year through 2040.
+              Pension principal rises from $26.6M in FY2027 to $36.6M in FY2040.
+              The teal segment includes interest on all bonds.
             </p>
           </div>
 

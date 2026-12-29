@@ -33,6 +33,9 @@ ISSUER_ID = "E5C52B375BFD42B94F4682406FBF4A9F"
 ISSUER_NAME = "City of Quincy, Massachusetts"
 EMMA_ISSUER_URL = f"https://emma.msrb.org/IssuerHomePage/Issuer?id={ISSUER_ID}&type=G"
 
+# The note covers specify 5% coupons and 30/360 terms. Round the aggregate to dollars.
+NOTE_INTEREST = round((361_780_739 * 380 + 200_222_182 * 374) * 0.05 / 360)
+
 # Official Direct Debt Summary from Sept 10, 2026 Official Statement (Page 44 & Page 46)
 OFFICIAL_DEBT_SUMMARY = {
     "source_document": "Official Statement Dated September 10, 2026 ($200,222,182 GO BANs, Issue P3408283)",
@@ -45,9 +48,8 @@ OFFICIAL_DEBT_SUMMARY = {
     "short_term_bans_principal": 562_002_921,
     "short_term_bans_dif": 326_500_000,
     "short_term_bans_non_dif": 235_502_921,
-    "short_term_bans_est_interest": 28_476_171,  # 5.00% coupon across 374/360 and 380/360 note terms
+    "short_term_bans_est_interest": NOTE_INTEREST,
     "total_direct_debt_principal": 1_546_306_094,
-    "total_direct_debt_with_interest": 1_871_227_578,
     "authorized_unissued_total": 691_500_000,
     "may_2025_reported_bans_principal": 230_896_416,  # Last City-published FY26 Debt Overview (5/12/2025)
     "long_term_breakdown": {
@@ -68,6 +70,11 @@ OFFICIAL_DEBT_SUMMARY = {
         "fy26_stabilization_fund": 10_543_751,
     },
 }
+OFFICIAL_DEBT_SUMMARY["total_direct_debt_with_interest"] = (
+    OFFICIAL_DEBT_SUMMARY["long_term_bonds_total_debt_service"]
+    + OFFICIAL_DEBT_SUMMARY["short_term_bans_principal"]
+    + OFFICIAL_DEBT_SUMMARY["short_term_bans_est_interest"]
+)
 
 # Secondary insured sub-CUSIPs mapped to their primary parent EMMA Issue ID
 SECONDARY_SUB_CUSIPS: dict[str, tuple[str, str]] = {
@@ -221,7 +228,7 @@ def parse_fy26_debt_overview_projects() -> dict[str, list[dict[str, Any]]]:
     """
     pdf_path = RAW_DIR / "FY26_Debt_Overview.pdf"
     if not pdf_path.exists():
-        return {}
+        raise SystemExit(f"Missing {pdf_path}. Stopping to preserve existing project allocations.")
 
     from pypdf import PdfReader
 

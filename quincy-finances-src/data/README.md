@@ -36,11 +36,11 @@ All raw captures, normalized datasets, and ingestion scripts for the City of Qui
 ```
 
 3. Move `quincy_emma_capture.json` into `quincy-finances-src/data/raw/quincy_emma_capture.json`.
-4. From the repo root, run:
+4. Place the City’s May 2025 debt overview in `quincy-finances-src/data/raw/FY26_Debt_Overview.pdf` and install `pypdf` in the ingestion environment. From the repo root, run:
 
 ```bash
 npm --prefix quincy-finances-src run ingest:emma
 npm --prefix quincy-finances-src run build
 ```
 
-Manual `notes`, `par_amount`, `official_statement_pdf_url`, and `tranches` added to `quincy_emma_compendium.json` are preserved across re-runs.
+The script regenerates the JSON, CSV and TypeScript data. Keep manual issue details in the ingestion script.

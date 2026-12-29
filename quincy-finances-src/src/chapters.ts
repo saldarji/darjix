@@ -13,7 +13,7 @@ export type ChapterId =
 
 export interface ChapterMeta {
   id: ChapterId;
-  number: number; // 0 for overview, 1..8 for chapters
+  number: number; // 0 for overview, 1..10 for chapters
   shortTitle: string;
   fullTitle: string;
   subtitle: string;
@@ -32,7 +32,7 @@ export const CHAPTERS: ChapterMeta[] = [
     number: 1,
     shortTitle: 'Your Tax Bill',
     fullTitle: 'Your Household Debt Receipt',
-    subtitle: 'How many cents of every tax dollar go to paying off old loans before city services.',
+    subtitle: 'Apply the General Fund debt share to a sample tax bill.',
   },
   {
     id: '2-where-money-went',
@@ -45,8 +45,8 @@ export const CHAPTERS: ChapterMeta[] = [
     id: '3-city-loans',
     number: 3,
     shortTitle: 'All City Loans',
-    fullTitle: 'Every City Bond & Loan (2008–2026)',
-    subtitle: 'Browse the full list of individual city borrowings and the projects inside them.',
+    fullTitle: 'City Bond & Note Filings (2008–2026)',
+    subtitle: 'Explore reported loans and their project allocations.',
   },
   {
     id: '4-2027-cliff',
@@ -60,7 +60,7 @@ export const CHAPTERS: ChapterMeta[] = [
     number: 5,
     shortTitle: 'The Tax Cap',
     fullTitle: 'Levy Limit, Ceiling & Override Risk',
-    subtitle: 'Why Quincy’s 2.5% tax cushion is projected to run out by FY28–FY29—and what comes next.',
+    subtitle: 'What could happen if Quincy reaches its levy limit in FY28.',
   },
   {
     id: '6-what-if',
@@ -81,7 +81,7 @@ export const CHAPTERS: ChapterMeta[] = [
     number: 8,
     shortTitle: 'vs. U.S. Debt',
     fullTitle: 'Quincy vs. The U.S. National Debt',
-    subtitle: 'Why Quincy spends a bigger share of its budget on debt than Washington—without a printing press.',
+    subtitle: 'How city debt service differs from federal interest spending.',
   },
   {
     id: '9-next-steps',
@@ -99,4 +99,4 @@ export const CHAPTERS: ChapterMeta[] = [
   },
 ];
 
-export const TOTAL_CHAPTERS = CHAPTERS.length - 1; // 8 numbered chapters
+export const TOTAL_CHAPTERS = CHAPTERS.length - 1; // 10 numbered chapters

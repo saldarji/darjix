@@ -57,9 +57,9 @@ export function simulateBanRefinancing(
   const baselineLifetimeInterestM = baselineLifetimePaymentsM - principalM;
   const extraLifetimeInterestVs2021M = totalLifetimeInterestM - baselineLifetimeInterestM;
 
-  // Approved FY2027 General Fund debt service ($94.6M) already includes ~$16.5M of short-term BAN interest/paydowns
-  // (net of note premiums), so permanent amortization replaces ~$16.5M and adds the net incremental annual payment.
-  const netAdditionalBudgetLoadM = Math.max(0, annualDebtServiceM - 16.5);
+  // Assume $16.5M of FY27 payments are replaced pro rata as notes convert.
+  const convertedShare = principalM / QUINCY_HEADLINE_METRICS.shortTermBansOutstandingM;
+  const netAdditionalBudgetLoadM = annualDebtServiceM - 16.5 * convertedShare;
   const projectedTotalDebtServiceM =
     QUINCY_HEADLINE_METRICS.fy2027TotalDebtServiceM + netAdditionalBudgetLoadM;
   const newBudgetSharePct =
@@ -89,13 +89,13 @@ export function simulateBanRefinancing(
     extraCostPerHouseholdLifetime,
     opportunityCosts: {
       teachersEquivalent: Math.round(
-        Math.max(0, extraAnnualDollars) / unitCosts.publicSchoolTeacherSalaryAndBenefits
+        Math.abs(extraAnnualDollars) / unitCosts.publicSchoolTeacherSalaryAndBenefits
       ),
       firefightersEquivalent: Math.round(
-        Math.max(0, extraAnnualDollars) / unitCosts.firefighterPoliceOfficerFullCost
+        Math.abs(extraAnnualDollars) / unitCosts.firefighterPoliceOfficerFullCost
       ),
       roadMilesEquivalent: Number(
-        (Math.max(0, extraAnnualDollars) / unitCosts.mileOfRoadRepavingCost).toFixed(1)
+        (Math.abs(extraAnnualDollars) / unitCosts.mileOfRoadRepavingCost).toFixed(1)
       ),
     },
   };

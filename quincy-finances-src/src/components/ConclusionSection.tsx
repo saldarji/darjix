@@ -38,8 +38,8 @@ export const ConclusionSection: React.FC = () => {
           Quincy’s borrowing paid for real things residents use—new schools, seawalls, a police
           headquarters, and a rebuilt downtown. At the same time, carrying{' '}
           <strong className="text-slate-900">$1.55 billion in principal</strong> (
-          <strong className="text-slate-900">$1.87 billion with interest</strong>),{' '}
-          <strong className="text-rose-800">$562M in short-term IOUs due in 2027</strong>, and
+          <strong className="text-slate-900">$1.87 billion with estimated interest</strong>),{' '}
+          <strong className="text-rose-800">including $562M in notes due in 2027</strong>, and
           just <strong className="text-slate-900">$12.6M in rainy-day savings</strong> leaves
           little room for error.
         </p>
