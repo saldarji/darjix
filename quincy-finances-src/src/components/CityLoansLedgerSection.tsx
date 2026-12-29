@@ -68,6 +68,8 @@ export const CityLoansLedgerSection: React.FC = () => {
           item.series_description,
           item.sub_category,
           item.dated_date,
+          formatDate(item.dated_date),
+          item.maturity_range_display,
           item.notes,
           projectsText,
         ]
