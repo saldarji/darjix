@@ -3,21 +3,23 @@ import {
   PROP_25_LEVY_HISTORY,
   QUINCY_HEADLINE_METRICS,
 } from '../data/quincyFinancesData';
-import { AlertTriangle, ArrowLeft } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Calculator } from 'lucide-react';
 
 interface LevyLimitSectionProps {
   onBackToGuide?: () => void;
 }
 
 export const LevyLimitSection: React.FC<LevyLimitSectionProps> = ({ onBackToGuide }) => {
+  const [householdTaxInput, setHouseholdTaxInput] = useState<number>(
+    QUINCY_HEADLINE_METRICS.averageSingleFamilyTaxBill
+  );
   const [extraLevyM, setExtraLevyM] = useState<number>(24.05);
 
   const fy26LevyM = 334.84;
   const pctIncrease = (extraLevyM / fy26LevyM) * 100;
-  const avgBill = QUINCY_HEADLINE_METRICS.averageSingleFamilyTaxBill;
-  const extraAnnualBill = Math.round(avgBill * (pctIncrease / 100));
+  const extraAnnualBill = Math.round(householdTaxInput * (pctIncrease / 100));
   const extraMonthlyBill = Math.round(extraAnnualBill / 12);
-  const newEstimatedBill = avgBill + extraAnnualBill;
+  const newEstimatedBill = householdTaxInput + extraAnnualBill;
 
   const maxChartM = 430;
 
@@ -216,50 +218,85 @@ export const LevyLimitSection: React.FC<LevyLimitSectionProps> = ({ onBackToGuid
             What Would Raising the Levy Cost Your Home?
           </h2>
           <p className="text-sm text-slate-600">
-            Test how much an average single-family tax bill (currently{' '}
-            <strong>${avgBill.toLocaleString()}/yr</strong> in FY26) rises if Quincy uses its
-            remaining $24.05M cushion—or if voters later approve a Prop 2½ override or debt
-            exclusion.
+            Set your current yearly property tax bill, then test how much it would rise if Quincy
+            uses its remaining $24.05M cushion—or if voters later approve a Prop 2½ override or
+            debt exclusion.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {[
-            { label: '$15M (Normal ~1 yr cap growth)', value: 15 },
-            { label: '$24.05M (Remaining FY26 cushion)', value: 24.05 },
-            { label: '$35M (Mid-size override)', value: 35 },
-            { label: '$50M (Large override / exclusion)', value: 50 },
-          ].map((preset) => (
-            <button
-              key={preset.label}
-              type="button"
-              onClick={() => setExtraLevyM(preset.value)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-                Math.abs(extraLevyM - preset.value) < 0.01
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-paper-50 text-slate-700 border-stone-200 hover:border-slate-400'
-              }`}
+        {/* Part 1-style Current Property Tax Bill Slider */}
+        <div className="bg-paper-50 p-4 sm:p-5 rounded-xl border border-stone-200 space-y-2.5">
+          <div className="flex flex-wrap justify-between items-baseline gap-2">
+            <label
+              htmlFor="levy-tax-bill-slider"
+              className="text-xs font-mono uppercase tracking-wider font-semibold text-slate-700 inline-flex items-center gap-1.5"
             >
-              {preset.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="space-y-2">
-          <div className="flex justify-between text-xs font-mono text-slate-600">
-            <span>Additional Tax Levy Raised</span>
-            <span className="font-bold text-slate-900">${extraLevyM.toFixed(1)}M</span>
+              <Calculator className="w-3.5 h-3.5 text-rose-700" aria-hidden="true" />
+              <span>Your Annual Property Tax Bill</span>
+            </label>
+            <span className="text-xl font-mono font-bold text-slate-900">
+              ${householdTaxInput.toLocaleString()}/yr
+            </span>
           </div>
           <input
+            id="levy-tax-bill-slider"
             type="range"
-            min={5}
-            max={60}
-            step={0.5}
-            value={extraLevyM}
-            onChange={(e) => setExtraLevyM(Number(e.target.value))}
-            aria-label="Additional tax levy raised in millions"
-            className="w-full accent-rose-700"
+            min={3000}
+            max={15000}
+            step={100}
+            value={householdTaxInput}
+            onChange={(e) => setHouseholdTaxInput(Number(e.target.value))}
+            className="w-full cursor-pointer"
           />
+          <div className="flex justify-between text-[11px] font-mono text-slate-500">
+            <span>$3,000 (Condo)</span>
+            <span>$6,950 (Avg Home)</span>
+            <span>$15,000</span>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <span className="text-xs font-mono uppercase tracking-wider font-semibold text-slate-700 block">
+            Choose a Citywide Levy Increase Scenario
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { label: '$15M (Normal ~1 yr cap growth)', value: 15 },
+              { label: '$24.05M (Remaining FY26 cushion)', value: 24.05 },
+              { label: '$35M (Mid-size override)', value: 35 },
+              { label: '$50M (Large override / exclusion)', value: 50 },
+            ].map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => setExtraLevyM(preset.value)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                  Math.abs(extraLevyM - preset.value) < 0.01
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-paper-50 text-slate-700 border-stone-200 hover:border-slate-400'
+                }`}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-2 pt-1">
+            <div className="flex justify-between text-xs font-mono text-slate-600">
+              <span>Additional Citywide Tax Levy Raised</span>
+              <span className="font-bold text-slate-900">${extraLevyM.toFixed(1)}M</span>
+            </div>
+            <input
+              type="range"
+              min={5}
+              max={60}
+              step={0.5}
+              value={extraLevyM}
+              onChange={(e) => setExtraLevyM(Number(e.target.value))}
+              aria-label="Additional tax levy raised in millions"
+              className="w-full cursor-pointer accent-rose-700"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -271,7 +308,7 @@ export const LevyLimitSection: React.FC<LevyLimitSectionProps> = ({ onBackToGuid
           </div>
           <div className="p-4 rounded-xl bg-rose-50 border border-rose-200">
             <span className="text-xs font-mono text-rose-900 block">
-              Added to Avg. Home Bill
+              Added to Your Tax Bill
             </span>
             <span className="text-2xl font-serif font-bold text-rose-900 mt-1 block">
               +${extraAnnualBill.toLocaleString()}/yr
@@ -280,7 +317,7 @@ export const LevyLimitSection: React.FC<LevyLimitSectionProps> = ({ onBackToGuid
           </div>
           <div className="p-4 rounded-xl bg-paper-50 border border-stone-200">
             <span className="text-xs font-mono text-slate-500 block">
-              Estimated New Avg. Bill
+              Your Estimated New Bill
             </span>
             <span className="text-2xl font-serif font-bold text-slate-900 mt-1 block">
               ${newEstimatedBill.toLocaleString()}/yr
@@ -288,8 +325,8 @@ export const LevyLimitSection: React.FC<LevyLimitSectionProps> = ({ onBackToGuid
           </div>
         </div>
         <p className="text-[11px] text-slate-500">
-          Illustrative estimate assuming the residential/commercial tax split stays proportional to
-          FY26 ($334.84M total levy; $6,950 average single-family tax bill).
+          Illustrative estimate assuming your property’s share of Quincy’s total tax levy stays
+          proportional to FY26 ($334.84M total levy).
         </p>
       </section>
 
