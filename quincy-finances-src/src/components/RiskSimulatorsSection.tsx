@@ -338,7 +338,7 @@ export const RiskSimulatorsSection: React.FC = () => {
               3. Will the $475M Pension Stock-Market Bet Pay Off?
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Compare $475M invested from 2022 to 2040 with the 6.75% target. Both paths assume
+              For illustration, compare the full $475M bond amount invested from 2022 to 2040 with the 6.75% target. Both paths assume
               annual withdrawals of 5.2% of opening assets. The difference measures investment
               performance only. Actual pension funding also depends on contributions and benefits.
             </p>
@@ -383,8 +383,7 @@ export const RiskSimulatorsSection: React.FC = () => {
               </span>
               <span className="text-xs block mt-1">
                 Modeled 2040 assets: <strong>${pobSim.endingFundBalanceM.toFixed(1)}M</strong> vs.
-                target <strong>${pobSim.actuarialTargetBalanceM.toFixed(1)}M</strong> (while paying
-                $37.2M/yr regardless).
+                target <strong>${pobSim.actuarialTargetBalanceM.toFixed(1)}M</strong>.
               </span>
             </div>
             <span className="text-2xl font-mono font-bold shrink-0">

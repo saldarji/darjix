@@ -145,13 +145,13 @@ export const CityLoansLedgerSection: React.FC = () => {
 
         <div className="p-4 rounded-xl bg-white border border-stone-200">
           <span className="text-xs font-mono uppercase text-slate-500 block">
-            Approved, Not Borrowed Yet
+            Authorization gap before September issue
           </span>
           <span className="text-2xl font-serif font-bold text-slate-900 mt-1 block">
             $159.5M
           </span>
           <span className="text-xs text-slate-500 mt-0.5 block">
-            ($691.5M total authorized minus $532M BANs)
+            ~$691.5M authorized less $532M in notes, before $30M of new borrowing (p. 46)
           </span>
         </div>
       </div>

@@ -159,6 +159,7 @@ export const PeerComparisonSection: React.FC = () => {
         <summary className="cursor-pointer text-xs sm:text-sm font-semibold text-slate-800">
           View Full 8-City Comparison Numbers
         </summary>
+        <p className="mt-3 text-xs text-slate-600 sm:hidden">Swipe sideways for more columns.</p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>

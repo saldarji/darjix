@@ -55,7 +55,7 @@ export const HeroReceiptSection: React.FC = () => {
               Your Household Debt Receipt
             </h2>
             <p className="text-xs text-slate-500">
-              This illustration applies the General Fund budget split to your bill. The city also receives state aid and other revenue, so actual tax allocations vary.
+              This illustration applies the General Fund budget split to your bill. It assumes $37.17M in pension loan payments. Actual tax allocations vary with other revenues.
             </p>
           </div>
           <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-stone-100 text-slate-700">
@@ -88,8 +88,8 @@ export const HeroReceiptSection: React.FC = () => {
             className="w-full cursor-pointer"
           />
           <div className="flex justify-between text-[11px] font-mono text-slate-500">
-            <span>$3,000 (Condo)</span>
-            <span>$6,950 (Avg Home)</span>
+            <span>$3,000</span>
+            <span>$6,950 example</span>
             <span>$15,000</span>
           </div>
         </div>
@@ -156,7 +156,7 @@ export const HeroReceiptSection: React.FC = () => {
                   viewBox="0 0 200 200"
                   className="w-48 h-48 sm:w-52 sm:h-52 -rotate-90 drop-shadow-sm"
                   role="img"
-                  aria-label={`Pie chart: ${pobSharePct.toFixed(1)}% Pension Loan, ${nonPobDebtSharePct.toFixed(1)}% Other Loans & Interest, and ${servicesSharePct.toFixed(1)}% Schools, Police, Fire & Roads.`}
+                  aria-label={`Pie chart: ${pobSharePct.toFixed(1)}% Pension Loan, ${nonPobDebtSharePct.toFixed(1)}% Other Loans & Interest, and ${servicesSharePct.toFixed(1)}% All other General Fund spending.`}
                 >
                   {/* City Services (80.8%) */}
                   <circle
@@ -213,7 +213,7 @@ export const HeroReceiptSection: React.FC = () => {
             <div className="flex items-center justify-between p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
               <span className="inline-flex items-center gap-2.5 text-slate-800 font-medium">
                 <span className="w-3 h-3 rounded-full bg-amber-500 shrink-0" />
-                Pension Loan (2021 POB)
+                Pension loan (estimated)
               </span>
               <span className="font-mono font-bold text-slate-900">
                 {pobSharePct.toFixed(1)}% <span className="text-slate-500 font-normal">($37.2M)</span>
@@ -233,7 +233,7 @@ export const HeroReceiptSection: React.FC = () => {
             <div className="flex items-center justify-between p-3.5 rounded-xl bg-paper-50 border border-stone-200">
               <span className="inline-flex items-center gap-2.5 text-slate-800 font-medium">
                 <span className="w-3 h-3 rounded-full bg-stone-300 shrink-0" />
-                Schools, Police, Fire &amp; Roads
+                All other General Fund spending
               </span>
               <span className="font-mono font-bold text-slate-900">
                 {servicesSharePct.toFixed(1)}% <span className="text-slate-500 font-normal">($397.8M)</span>

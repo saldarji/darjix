@@ -220,8 +220,8 @@ export const LevyLimitSection: React.FC = () => {
             className="w-full cursor-pointer"
           />
           <div className="flex justify-between text-[11px] font-mono text-slate-500">
-            <span>$3,000 (Condo)</span>
-            <span>$6,950 (Avg Home)</span>
+            <span>$3,000</span>
+            <span>$6,950 example</span>
             <span>$15,000</span>
           </div>
         </div>

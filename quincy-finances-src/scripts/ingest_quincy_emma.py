@@ -33,6 +33,9 @@ ISSUER_ID = "E5C52B375BFD42B94F4682406FBF4A9F"
 ISSUER_NAME = "City of Quincy, Massachusetts"
 EMMA_ISSUER_URL = f"https://emma.msrb.org/IssuerHomePage/Issuer?id={ISSUER_ID}&type=G"
 
+# The note covers specify 5% coupons and 30/360 terms. Round the aggregate to dollars.
+NOTE_INTEREST = round((361_780_739 * 380 + 200_222_182 * 374) * 0.05 / 360)
+
 # Official Direct Debt Summary from Sept 10, 2026 Official Statement (Page 44 & Page 46)
 OFFICIAL_DEBT_SUMMARY = {
     "source_document": "Official Statement Dated September 10, 2026 ($200,222,182 GO BANs, Issue P3408283)",
@@ -45,7 +48,7 @@ OFFICIAL_DEBT_SUMMARY = {
     "short_term_bans_principal": 562_002_921,
     "short_term_bans_dif": 326_500_000,
     "short_term_bans_non_dif": 235_502_921,
-    "short_term_bans_est_interest": 28_476_171,  # Prior estimate pending confirmation of note interest
+    "short_term_bans_est_interest": NOTE_INTEREST,
     "total_direct_debt_principal": 1_546_306_094,
     "authorized_unissued_total": 691_500_000,
     "may_2025_reported_bans_principal": 230_896_416,  # Last City-published FY26 Debt Overview (5/12/2025)

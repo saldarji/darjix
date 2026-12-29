@@ -30,7 +30,7 @@ const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: 'Principal vs. Interest',
     category: 'City Borrowing',
     plain:
-      'Principal is the actual money Quincy borrowed ($1.55B). Interest is the extra fee paid to lenders for waiting to be paid back ($325M). Together, they make up Quincy’s $1.87B total debt tab.',
+      'Principal is the actual money Quincy borrowed ($1.55B). Interest is the extra fee paid to lenders for waiting to be paid back ($326M). Together, they make up Quincy’s $1.87B total debt tab.',
   },
   {
     term: 'Debt Service',
@@ -61,7 +61,7 @@ const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: 'Authorized Unissued Debt',
     category: 'City Borrowing',
     plain:
-      'Borrowing the City Council has already approved on paper, even if the final long-term loan hasn’t been issued yet. Quincy has $691.5M authorized unissued ($532.0M in BANs plus $159.5M not yet borrowed).',
+      'Borrowing the City Council has already approved on paper, even if the final long-term loan hasn’t been issued yet. Quincy has $691.5M authorized unissued ($532.0M in notes plus $159.5M before the September issue).',
   },
 
   // Quincy Loan Buckets
@@ -69,13 +69,13 @@ const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: 'Pension Obligation Bonds (POBs)',
     category: 'Quincy Loan Buckets',
     plain:
-      'Money Quincy borrowed in 2021 ($475M original; $432.9M remaining) and invested in the stock market to fund retiree pensions. It locked in a rigid $37.2M/year payment through 2040 regardless of market ups and downs.',
+      'Money Quincy borrowed in 2021 ($475M original; $432.9M remaining) and invested in the stock market to fund retiree pensions. Principal payments run through FY2040.',
   },
   {
     term: 'Downtown Financing (DIF — District Improvement Financing)',
     category: 'Quincy Loan Buckets',
     plain:
-      'Loans ($355.5M across long-term bonds and short-term IOUs) for Quincy Center garages, streets, and land. Meant to be paid back by new tax growth from downtown buildings—but backed by all homeowners if downtown growth falls short.',
+      'Loans ($355.5M across long-term bonds and short-term IOUs) for Quincy Center garages, streets, and land. Meant to be paid back by new tax growth from downtown buildings—with the city responsible for any shortfall.',
   },
   {
     term: 'Enterprise Funds (Water & Sewer Debt)',
@@ -132,20 +132,20 @@ const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: 'Free Cash & Stabilization (Rainy-Day Savings)',
     category: 'Taxes & Hidden Bills',
     plain:
-      'The city’s unrestricted emergency savings ($12.6M total: $2.06M Free Cash + $10.54M Stabilization) to cushion budget surprises without raising taxes or cutting services.',
+      'The guide combines $2.06M in certified free cash (July 2025) and $10.54M in stabilization (June 2026). Using stabilization requires a two-thirds City Council vote.',
   },
   {
     term: 'OPEB (Retiree Health Care Liability)',
     aka: 'Other Post-Employment Benefits',
     category: 'Taxes & Hidden Bills',
     plain:
-      'The promised cost of health insurance for retired city workers. Unlike pensions, Quincy hasn’t pre-funded most of this bill—leaving a $664.8M long-term IOU on the books.',
+      'The promised cost of health insurance for retired city workers. Unlike pensions, Quincy hasn’t pre-funded most of this bill—with $649.8M in city net liability (June 2025) and $15.0M for Quincy College (June 2024).',
   },
   {
     term: 'Unfunded Pension Liability (UAAL)',
     category: 'Taxes & Hidden Bills',
     plain:
-      'The gap between what the pension system owes retirees and what’s currently in its investment account. Even after the 2021 POB, Quincy is projected to still owe $82.1M (after 2022 investment losses).',
+      'The gap between what the pension system owes retirees and what’s currently in its investment account. An earlier projection put the system gap at $82.1M in July 2025. The city reports 98% funding on July 1, 2026 (pp. 50–51).',
   },
 
   // Agencies & Filings
@@ -312,7 +312,9 @@ export const GlossarySection: React.FC = () => {
         </p>
         <p>
           Principal combines June 30 bonds and September notes. Interest includes scheduled
-          bond interest and an estimate for the current notes. Household figures assume 44,800
+          bond interest ($296.45M) and current note interest ($29.49M). The July and September
+          covers specify 5% coupons on $361,780,739 for 380/360 years and $200,222,182 for
+          374/360 years, respectively. The resulting $1,872,248,741 excludes future refinancing. Household figures assume 44,800
           households. Reserve figures combine July 2025 free cash and June 2026 stabilization.
           Calculator inputs and future levy scenarios are illustrative.
         </p>

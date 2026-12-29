@@ -57,7 +57,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
           </span>
           <span className="text-3xl font-serif font-bold text-slate-900 mt-1 block">$1.87B</span>
           <p className="text-sm text-slate-600 mt-2">
-            $1.55B in borrowed principal plus $325M in estimated interest through current maturities. Across 44,800 households that averages{' '}
+            $1,546.3M in borrowed principal plus $326M in estimated interest through current maturities. Across 44,800 households that averages{' '}
             <strong>$41,800 per household</strong>. Future refinancing costs are separate.
           </p>
         </div>
