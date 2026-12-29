@@ -29,6 +29,9 @@ export const RiskSimulatorsSection: React.FC = () => {
   const difSim = simulateQuincyCenterDif(difGrowthRate, difBondRate, difOccupancyPct);
   const pobSim = simulatePobArbitrage(pobMarketReturn);
 
+  // Display a difference that reconciles with the two displayed balances.
+  const pensionDifferenceM = pobSim.endingFundBalanceM - pobSim.actuarialTargetBalanceM;
+
   return (
     <div className="space-y-8">
       {/* Header */}
@@ -367,26 +370,26 @@ export const RiskSimulatorsSection: React.FC = () => {
 
           <div
             className={`p-5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-              pobSim.netSurplusOrUnfundedLiabilityM >= 0
+              pensionDifferenceM >= 0
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
                 : 'bg-rose-50 border-rose-200 text-rose-950'
             }`}
           >
             <div>
               <span className="text-sm font-bold block">
-                {pobSim.netSurplusOrUnfundedLiabilityM >= 0
+                {pensionDifferenceM >= 0
                   ? 'At or above target by 2040'
                   : 'Below the investment target in 2040'}
               </span>
               <span className="text-xs block mt-1">
-                Modeled 2040 assets: <strong>${pobSim.endingFundBalanceM.toFixed(0)}M</strong> vs.
-                target <strong>${pobSim.actuarialTargetBalanceM.toFixed(0)}M</strong> (while paying
+                Modeled 2040 assets: <strong>${pobSim.endingFundBalanceM.toFixed(1)}M</strong> vs.
+                target <strong>${pobSim.actuarialTargetBalanceM.toFixed(1)}M</strong> (while paying
                 $37.2M/yr regardless).
               </span>
             </div>
             <span className="text-2xl font-mono font-bold shrink-0">
-              {pobSim.netSurplusOrUnfundedLiabilityM >= 0 ? '+' : '-'}$
-              {Math.abs(pobSim.netSurplusOrUnfundedLiabilityM).toFixed(0)}M
+              {pensionDifferenceM >= 0 ? '+' : '-'}$
+              {Math.abs(pensionDifferenceM).toFixed(1)}M
             </span>
           </div>
         </section>

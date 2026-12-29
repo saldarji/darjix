@@ -45,6 +45,9 @@ export const ChapterLayout: React.FC<ChapterLayoutProps> = ({
     <div className="min-h-screen bg-paper-50 text-slate-900 flex flex-col">
       {/* Slim Sticky Header */}
       <header
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+        }}
         onKeyDown={(event) => {
           if (menuOpen && event.key === 'Escape') closeMenu();
         }}
