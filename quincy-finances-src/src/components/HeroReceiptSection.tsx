@@ -21,8 +21,7 @@ export const HeroReceiptSection: React.FC = () => {
 
   const userTaxGoingToDebt = Math.round(householdTaxInput * (debtSharePct / 100));
   const userTaxGoingToPob = Math.round(householdTaxInput * (pobSharePct / 100));
-  const userTaxGoingToCapital = Math.round((userTaxGoingToDebt - userTaxGoingToPob) * 0.65);
-  const userTaxGoingToShortTerm = userTaxGoingToDebt - userTaxGoingToPob - userTaxGoingToCapital;
+  const otherDebtShare = userTaxGoingToDebt - userTaxGoingToPob;
 
   return (
     <div className="space-y-10">
@@ -32,7 +31,7 @@ export const HeroReceiptSection: React.FC = () => {
           Part 1 of 10 • Your Tax Bill
         </span>
         <h1 className="fluid-section-title font-serif font-bold text-slate-900">
-          How Much of Your Property Tax Bill Goes to Paying Off Debt?
+          What Does Quincy’s Debt Share Look Like on Your Tax Bill?
         </h1>
         <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
           Think of the city’s budget like a family paycheck. Before Quincy can pay for teachers,
@@ -41,7 +40,7 @@ export const HeroReceiptSection: React.FC = () => {
             {debtSharePct.toFixed(1)} cents of every budget dollar
           </strong>{' '}
           goes straight to paying off past loans and interest. That payment has doubled in just
-          four years—from $47.3M in 2023 to <strong>$94.6M this year</strong>.
+          four years—from $47.3M in 2023 to <strong>$94.6M in FY2027</strong>.
         </p>
       </header>
 
@@ -56,7 +55,7 @@ export const HeroReceiptSection: React.FC = () => {
               Your Household Debt Receipt
             </h2>
             <p className="text-xs text-slate-500">
-              Slide to match your yearly property tax bill
+              This illustration applies the General Fund budget split to your bill. The city also receives state aid and other revenue, so actual tax allocations vary.
             </p>
           </div>
           <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-stone-100 text-slate-700">
@@ -83,7 +82,7 @@ export const HeroReceiptSection: React.FC = () => {
             type="range"
             min={3000}
             max={15000}
-            step={100}
+            step={50}
             value={householdTaxInput}
             onChange={(e) => setHouseholdTaxInput(Number(e.target.value))}
             className="w-full cursor-pointer"
@@ -104,25 +103,19 @@ export const HeroReceiptSection: React.FC = () => {
             </span>
           </div>
           <div className="flex justify-between items-baseline py-2 border-b border-stone-100 gap-4">
-            <span className="text-slate-700">2. Paying for schools, roads &amp; city buildings</span>
+            <span className="text-slate-700">2. All other loan payments and interest</span>
             <span className="font-mono font-semibold text-slate-900 shrink-0">
-              ${userTaxGoingToCapital.toLocaleString()}
-            </span>
-          </div>
-          <div className="flex justify-between items-baseline py-2 border-b border-stone-100 gap-4">
-            <span className="text-slate-700">3. Interest on short-term bridge loans &amp; downtown</span>
-            <span className="font-mono font-semibold text-slate-900 shrink-0">
-              ${userTaxGoingToShortTerm.toLocaleString()}
+              ${otherDebtShare.toLocaleString()}
             </span>
           </div>
 
           <div className="flex flex-wrap justify-between items-center gap-3 p-4 rounded-xl bg-rose-50 border border-rose-200">
             <div>
               <span className="text-sm font-semibold text-rose-950 block">
-                Your share going to debt &amp; interest
+                Estimated debt equivalent
               </span>
               <span className="text-xs text-rose-800">
-                {debtSharePct.toFixed(1)}¢ of every tax dollar before city services
+                {debtSharePct.toFixed(1)}¢ of every General Fund dollar
               </span>
             </div>
             <span className="text-2xl font-mono font-bold text-rose-800">
@@ -142,7 +135,7 @@ export const HeroReceiptSection: React.FC = () => {
             Where Every $1 of Quincy’s City Budget Goes
           </h2>
           <p className="text-sm text-slate-600 mt-1">
-            Out of Quincy’s <strong>$492.4M</strong> city operating budget this year,{' '}
+            Out of Quincy’s <strong>$492.4M</strong> city operating budget in FY2027,{' '}
             <strong>$94.6M ({debtSharePct.toFixed(1)}%)</strong> goes to loan payments, leaving{' '}
             <strong>{servicesSharePct.toFixed(1)}%</strong> for everything else.
           </p>

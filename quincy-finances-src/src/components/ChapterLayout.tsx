@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CHAPTERS, ChapterId, TOTAL_CHAPTERS } from '../chapters';
 import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, X } from 'lucide-react';
 
@@ -14,6 +14,19 @@ export const ChapterLayout: React.FC<ChapterLayoutProps> = ({
   children,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const main = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setMenuOpen(false);
+    main.current?.focus({ preventScroll: true });
+  }, [currentChapterId]);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    menuButton.current?.focus();
+  };
 
   const currentIdx = CHAPTERS.findIndex((c) => c.id === currentChapterId);
   const current = CHAPTERS[currentIdx] ?? CHAPTERS[0];
@@ -31,7 +44,11 @@ export const ChapterLayout: React.FC<ChapterLayoutProps> = ({
   return (
     <div className="min-h-screen bg-paper-50 text-slate-900 flex flex-col">
       {/* Slim Sticky Header */}
-      <header className="sticky top-0 z-40 bg-paper-50/95 backdrop-blur border-b border-stone-200">
+      <header
+        onKeyDown={(event) => {
+          if (menuOpen && event.key === 'Escape') closeMenu();
+        }}
+        className="sticky top-0 z-40 bg-paper-50/95 backdrop-blur border-b border-stone-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <a
@@ -62,6 +79,7 @@ export const ChapterLayout: React.FC<ChapterLayoutProps> = ({
             </span>
             <button
               type="button"
+              ref={menuButton}
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-xs font-medium text-slate-800 hover:border-slate-500 transition-colors"
@@ -90,7 +108,7 @@ export const ChapterLayout: React.FC<ChapterLayoutProps> = ({
 
         {/* Clean Slide-Down Chapter Menu */}
         {menuOpen && (
-          <div className="border-b border-stone-300 bg-white shadow-lg">
+          <div className="absolute inset-x-0 max-h-[calc(100dvh-3.625rem)] overflow-y-auto overscroll-contain border-b border-stone-300 bg-white shadow-lg">
             <nav
               aria-label="Guide chapters"
               className="max-w-4xl mx-auto px-4 sm:px-6 py-4"
@@ -101,7 +119,7 @@ export const ChapterLayout: React.FC<ChapterLayoutProps> = ({
                 </span>
                 <button
                   type="button"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={closeMenu}
                   aria-label="Close chapter menu"
                   className="p-1.5 rounded-lg text-slate-500 hover:bg-stone-100"
                 >
@@ -115,6 +133,7 @@ export const ChapterLayout: React.FC<ChapterLayoutProps> = ({
                     <li key={chap.id}>
                       <button
                         type="button"
+                        aria-current={isActive ? 'page' : undefined}
                         onClick={() => handleSelect(chap.id)}
                         className={`w-full text-left px-3.5 py-2.5 rounded-xl border transition-colors ${
                           isActive
@@ -143,7 +162,7 @@ export const ChapterLayout: React.FC<ChapterLayoutProps> = ({
       </header>
 
       {/* Main Chapter Content */}
-      <main className="flex-grow">
+      <main ref={main} tabIndex={-1} className="flex-grow outline-none">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">{children}</div>
       </main>
 

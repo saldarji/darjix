@@ -29,7 +29,7 @@ const SIMPLE_BUCKETS: SimpleBucket[] = [
     whyCityDidIt:
       'So the people using a new school or fire station over the next 25 years help pay for it over time instead of all in one year.',
     whyItMattersToYou:
-      'Under Massachusetts’ 2.5% tax-cap rule, Quincy didn’t ask voters for special "debt exclusions" for these loans. That means every loan payment squeezes the regular budget for teachers, firefighters, and road crews.',
+      'Under Massachusetts’ 2.5% tax-cap rule, Quincy didn’t ask voters for special "debt exclusions" for these loans. Tax-supported payments compete with other services. Water and sewer fees help repay utility loans.',
     examples: [
       'Public safety buildings, animal shelter, parks & seawalls ($323.5M)',
       'School construction & renovations ($82.1M)',
@@ -49,11 +49,11 @@ const SIMPLE_BUCKETS: SimpleBucket[] = [
     whyCityDidIt:
       'To wipe out a $426.7M retiree pension shortfall all at once and lock in low 2021 interest rates.',
     whyItMattersToYou:
-      'It’s like borrowing against your house to invest in the stock market. After market losses in 2022, an $82.1M pension gap reopened—so taxpayers now pay BOTH the unbreakable $37.2M/yr loan bill AND extra pension catch-up payments.',
+      'It’s like borrowing against your house to invest in the stock market. After market losses in 2022, the city projected an $82.1M pension gap for July 2025. Pension contributions and loan payments are separate costs.',
     examples: [
       '$475M borrowed in Dec 2021 ($574.8M total with interest)',
       '$37.2M locked-in yearly payment every year until 2040',
-      'Plus $82.1M remaining pension gap & $664.8M in retiree health-care IOUs',
+      'Separate $82.1M projected pension gap & $664.8M in retiree health-care IOUs',
     ],
   },
   {
@@ -73,7 +73,7 @@ const SIMPLE_BUCKETS: SimpleBucket[] = [
     examples: [
       '$326.5M in short-term downtown IOUs coming due in Aug & Oct 2027',
       '$29.0M in long-term downtown bonds',
-      'Another $350.5M already approved by the City Council but not borrowed yet',
+      'The $326.5M in downtown notes is included in the $562M citywide total',
     ],
   },
   {
@@ -93,7 +93,7 @@ const SIMPLE_BUCKETS: SimpleBucket[] = [
     examples: [
       'Squantum Elementary School construction (~$81.7M)',
       'New Public Safety Headquarters ($62.1M)',
-      'Roads, water/sewer & vehicles like fire engines and buses ($91.7M)',
+      'Other projects including roads, utilities, schools and vehicles ($91.7M)',
     ],
   },
 ];
@@ -113,11 +113,9 @@ export const DebtAnatomySection: React.FC = () => {
           What Quincy Actually Borrowed $1.55 Billion For
         </h1>
         <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-          Most cities mainly borrow with regular 20-year loans for schools and water pipes. What
-          makes Quincy unusual is that{' '}
-          <strong className="text-slate-900">two-thirds of its $1.55 billion principal</strong> is
-          tied up in three riskier buckets: a stock-market pension loan, downtown redevelopment
-          loans, and $562M in temporary 1-year IOUs.
+          About two-thirds of principal falls outside core capital bonds. The four groups
+          below count each loan once. The $562M in temporary notes spans two groups:
+          $326.5M downtown and $235.5M for other projects.
         </p>
       </header>
 
@@ -244,7 +242,7 @@ export const DebtAnatomySection: React.FC = () => {
             ))}
           </ul>
           <p className="text-xs font-mono text-slate-500 pt-2">
-            Household share of this bucket: ~$
+            Principal divided by 44,800 households: ~$
             {Math.round(
               (selected.amountM * 1_000_000) / QUINCY_HEADLINE_METRICS.households
             ).toLocaleString()}{' '}

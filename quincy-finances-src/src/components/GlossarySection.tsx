@@ -1,4 +1,5 @@
 import React, { useId, useMemo, useState } from 'react';
+import { QUINCY_EMMA_METADATA } from '../data/quincyEmmaData';
 import { Search, X } from 'lucide-react';
 
 type GlossaryCategory =
@@ -35,7 +36,7 @@ const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: 'Debt Service',
     category: 'City Borrowing',
     plain:
-      'The city’s yearly loan payment—principal plus interest combined—just like a monthly mortgage payment. Quincy’s FY26 debt service is $94.6M/year, or nearly 1 in 5 budget dollars.',
+      'The city’s yearly loan payment—principal plus interest combined—just like a monthly mortgage payment. Quincy’s FY27 General Fund debt service is $94.6M/year, or nearly 1 in 5 budget dollars.',
   },
   {
     term: 'General Obligation (GO) Bond',
@@ -95,7 +96,7 @@ const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: 'Levy Limit vs. Levy Ceiling',
     category: 'Taxes & Hidden Bills',
     plain:
-      'Two separate Proposition 2½ caps: the Levy Ceiling ($622.7M in FY26) is 2.5% of all taxable property value in Quincy—a distant guardrail. The Annual Levy Limit ($358.9M in FY26) is the yearly "speed limit" (last year’s limit + 2.5% + new building growth), which Quincy is projected to hit by FY28–FY29.',
+      'Two separate Proposition 2½ caps: the Levy Ceiling ($622.7M in FY26) is 2.5% of all taxable property value in Quincy—a distant guardrail. The Annual Levy Limit ($358.9M in FY26) is the yearly "speed limit" (last year’s limit + 2.5% + new building growth), reached in FY28 in the illustrative scenario.',
   },
   {
     term: 'New Growth',
@@ -107,7 +108,7 @@ const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: 'Proposition 2½ (The 2.5% Tax Cap)',
     category: 'Taxes & Hidden Bills',
     plain:
-      'Massachusetts law limiting how much a city can raise total property taxes each year to 2.5% plus taxes from brand-new construction—unless voters approve a higher amount at the ballot box.',
+      'The citywide levy limit normally grows by 2.5% plus new growth. Unused capacity can allow a larger increase in the actual levy. Voters can also approve overrides or exclusions.',
   },
   {
     term: 'Tax Levy',
@@ -152,7 +153,7 @@ const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: 'Official Statement (OS)',
     category: 'Agencies & Filings',
     plain:
-      'The legal disclosure booklet a city must publish every time it sells bonds or notes, detailing its debts, budget, and financial risks.',
+      'A disclosure booklet used in public bond and note offerings, detailing its debts, budget, and financial risks.',
   },
   {
     term: 'MSBA (Massachusetts School Building Authority)',
@@ -170,7 +171,7 @@ const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     term: 'Credit Rating (Moody’s / S&P)',
     category: 'Agencies & Filings',
     plain:
-      'A city’s "credit score" (Quincy is rated AA+ / Aa3). A strong rating lowers borrowing interest rates; a downgrade makes future city loans more expensive.',
+      'A city’s "credit score". A strong rating lowers borrowing interest rates; a downgrade makes future city loans more expensive.',
   },
 ];
 
@@ -295,12 +296,25 @@ export const GlossarySection: React.FC = () => {
           Data Sources &amp; Methodology
         </h2>
         <p className="leading-relaxed">
-          All Quincy figures are drawn from the City of Quincy’s Official Statements dated July 1,
+          Sources include the City of Quincy’s Official Statements dated July 1,
           2025, July 14, 2026, and September 10, 2026 (plus historical 2012 and 2014 Official
           Statements, public municipal securities filings accessed via MSRB EMMA), the City of
           Quincy’s Audited Financial Statements (FY2025), the City’s FY2026 Debt Overview (May
           2025), Massachusetts Division of Local Services (DLS) Municipal Databank reports, and
           U.S. Treasury public debt statistics.
+        </p>
+        <p>
+          <a className="underline" href={QUINCY_EMMA_METADATA.official_debt_summary.source_pdf_url}>
+            September 2026 Official Statement (PDF)
+          </a> — levy capacity (p. 24), budget (p. 28), reserves (pp. 40–41),
+          direct debt and debt service (pp. 44–46), retirement benefits (pp. 49–53).
+          See also the <a className="underline" href={QUINCY_EMMA_METADATA.emma_issuer_url}>Quincy EMMA filings</a>.
+        </p>
+        <p>
+          Principal combines June 30 bonds and September notes. Interest includes scheduled
+          bond interest and an estimate for the current notes. Household figures assume 44,800
+          households. Reserve figures combine July 2025 free cash and June 2026 stabilization.
+          Calculator inputs and future levy scenarios are illustrative.
         </p>
       </section>
     </div>

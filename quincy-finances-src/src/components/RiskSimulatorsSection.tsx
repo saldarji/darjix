@@ -47,7 +47,7 @@ export const RiskSimulatorsSection: React.FC = () => {
       </header>
 
       {/* Clean 3-Tab Switcher */}
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="What-if calculators">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="What-if calculators">
         {(
           [
             { id: 'rates', label: '1. What if interest rates stay high?' },
@@ -60,8 +60,7 @@ export const RiskSimulatorsSection: React.FC = () => {
             <button
               key={tab.id}
               type="button"
-              role="tab"
-              aria-selected={active}
+              aria-pressed={active}
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition-colors ${
                 active
@@ -83,8 +82,9 @@ export const RiskSimulatorsSection: React.FC = () => {
               1. What Happens When Quincy Locks In Its $562M of Short-Term IOUs?
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              In 2021, cities could borrow at ~2.15%. Today, Quincy’s borrowing rate is closer to
-              4.35%. Slide the rate below to see the extra interest cost for taxpayers.
+              Compare annual payments with a 2.15% baseline for the same amount and term.
+              These examples assume equal annual payments. Teacher equivalents use $92,000 per
+              year including benefits. Household equivalents split the difference across 44,800 households.
             </p>
           </div>
 
@@ -140,8 +140,8 @@ export const RiskSimulatorsSection: React.FC = () => {
                 className="w-full cursor-pointer"
               />
               <div className="flex justify-between text-[11px] font-mono text-slate-500">
-                <span>1.5% (2021)</span>
-                <span>4.35% (Now)</span>
+                <span>1.5%</span>
+                <span>4.35% example</span>
                 <span>7.5%</span>
               </div>
             </div>
@@ -157,8 +157,8 @@ export const RiskSimulatorsSection: React.FC = () => {
                 id="ban-principal-slider"
                 type="range"
                 min={200}
-                max={700}
-                step={10}
+                max={562}
+                step={1}
                 value={banPrincipalToBondM}
                 onChange={(e) => setBanPrincipalToBondM(Number(e.target.value))}
                 className="w-full cursor-pointer"
@@ -166,7 +166,6 @@ export const RiskSimulatorsSection: React.FC = () => {
               <div className="flex justify-between text-[11px] font-mono text-slate-500">
                 <span>$200M</span>
                 <span>$562M (All IOUs)</span>
-                <span>$700M</span>
               </div>
             </div>
           </div>
@@ -197,7 +196,9 @@ export const RiskSimulatorsSection: React.FC = () => {
                 ${banSim.annualDebtServiceM.toFixed(1)}M/yr
               </span>
               <span className="text-xs text-rose-800 mt-1 block">
-                +${Math.max(0, banSim.extraAnnualCostVs2021M).toFixed(1)}M/yr higher than 2021 rates
+                {banSim.extraAnnualCostVs2021M === 0
+                  ? 'Same as the 2.15% baseline'
+                  : `$${Math.abs(banSim.extraAnnualCostVs2021M).toFixed(2)}M/yr ${banSim.extraAnnualCostVs2021M > 0 ? 'above' : 'below'} baseline`}
               </span>
             </div>
 
@@ -212,12 +213,12 @@ export const RiskSimulatorsSection: React.FC = () => {
             </div>
 
             <div className="p-4 rounded-xl bg-rose-50 border border-rose-200">
-              <span className="text-xs font-mono text-rose-900 block">What That Extra Interest Equals</span>
+              <span className="text-xs font-mono text-rose-900 block">{banSim.extraAnnualCostVs2021M < 0 ? 'Annual savings' : 'Annual extra cost'}</span>
               <span className="text-2xl font-serif font-bold text-rose-900 mt-1 block">
                 {banSim.opportunityCosts.teachersEquivalent} teachers
               </span>
               <span className="text-xs text-rose-800 mt-1 block">
-                or +${Math.round(Math.max(0, banSim.extraCostPerHouseholdPerYear))}/yr per household
+                or ${Math.round(Math.abs(banSim.extraCostPerHouseholdPerYear))}/yr per household
               </span>
             </div>
           </div>
@@ -232,9 +233,9 @@ export const RiskSimulatorsSection: React.FC = () => {
               2. Will Downtown Quincy Center Pay for Its Own $355.5M Loans?
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Quincy’s downtown plan assumes new buildings and shops will generate enough extra
-              taxes to pay off $355.5M in downtown debt. If downtown growth falls short, homeowners
-              citywide cover the gap.
+              Assume $12.5M in annual incremental taxes at 92% occupancy. Adjust for occupancy
+              and compound growth for five years. Compare year five with level payments over 25
+              years on all $355.5M, including $326.5M already in the first calculator.
             </p>
           </div>
 
@@ -251,7 +252,7 @@ export const RiskSimulatorsSection: React.FC = () => {
                 type="range"
                 min={0}
                 max={8}
-                step={0.2}
+                step={0.1}
                 value={difGrowthRate}
                 onChange={(e) => setDifGrowthRate(Number(e.target.value))}
                 className="w-full cursor-pointer"
@@ -307,12 +308,12 @@ export const RiskSimulatorsSection: React.FC = () => {
             <div>
               <span className="text-sm font-bold block">
                 {difSim.isSelfFunding
-                  ? 'Downtown pays for itself in this scenario'
-                  : 'Shortfall: Citywide taxpayers must cover the gap'}
+                  ? 'Year-five taxes cover modeled debt payments'
+                  : 'Year-five gap requiring other funding'}
               </span>
               <span className="text-xs block mt-1">
                 Yearly loan bill: <strong>${difSim.requiredAnnualDifDebtServiceM.toFixed(1)}M</strong>{' '}
-                vs. projected new downtown taxes:{' '}
+                vs. year-five downtown taxes:{' '}
                 <strong>${difSim.projectedAnnualIncrementalTaxRevenueM.toFixed(1)}M</strong>
                 {!difSim.isSelfFunding &&
                   ` (~$${Math.round(difSim.annualSubsidyPerHousehold)}/yr per Quincy household)`}
@@ -334,10 +335,9 @@ export const RiskSimulatorsSection: React.FC = () => {
               3. Will the $475M Pension Stock-Market Bet Pay Off?
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              In 2021, Quincy borrowed $475M at 2.89% and invested it for retiree pensions—locking in
-              a $37.2M/yr payment until 2040. If investments earn less than the 6.75% target,
-              taxpayers still owe the loan <em>plus</em> extra cash to fill the pension gap (which
-              already reopened to $82.1M after 2022 market losses).
+              Compare $475M invested from 2022 to 2040 with the 6.75% target. Both paths assume
+              annual withdrawals of 5.2% of opening assets. The difference measures investment
+              performance only. Actual pension funding also depends on contributions and benefits.
             </p>
           </div>
 
@@ -346,14 +346,14 @@ export const RiskSimulatorsSection: React.FC = () => {
               <label htmlFor="pob-return-slider" className="font-semibold text-slate-700">
                 Average Yearly Pension Investment Return (2022–2040)
               </label>
-              <span className="font-bold text-amber-900">{pobMarketReturn.toFixed(1)}%/yr</span>
+              <span className="font-bold text-amber-900">{pobMarketReturn.toFixed(2)}%/yr</span>
             </div>
             <input
               id="pob-return-slider"
               type="range"
               min={3.0}
               max={9.0}
-              step={0.1}
+              step={0.05}
               value={pobMarketReturn}
               onChange={(e) => setPobMarketReturn(Number(e.target.value))}
               className="w-full cursor-pointer"
@@ -375,11 +375,11 @@ export const RiskSimulatorsSection: React.FC = () => {
             <div>
               <span className="text-sm font-bold block">
                 {pobSim.netSurplusOrUnfundedLiabilityM >= 0
-                  ? 'Ahead of target by 2040'
-                  : 'Shortfall risk: New pension gap on top of the $37.2M/yr loan'}
+                  ? 'At or above target by 2040'
+                  : 'Below the investment target in 2040'}
               </span>
               <span className="text-xs block mt-1">
-                2040 fund value: <strong>${pobSim.endingFundBalanceM.toFixed(0)}M</strong> vs.
+                Modeled 2040 assets: <strong>${pobSim.endingFundBalanceM.toFixed(0)}M</strong> vs.
                 target <strong>${pobSim.actuarialTargetBalanceM.toFixed(0)}M</strong> (while paying
                 $37.2M/yr regardless).
               </span>

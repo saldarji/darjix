@@ -26,7 +26,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
         </h1>
         <p className="text-lg sm:text-xl text-slate-700 leading-relaxed">
           Over the last decade, Quincy has borrowed heavily to rebuild downtown, build new schools,
-          and fund city pensions. Today, the city’s total debt bill—including interest—has reached{' '}
+          and fund city pensions. The estimated payments on those existing obligations total{' '}
           <strong className="text-slate-900">$1.87 billion</strong>, and nearly{' '}
           <strong className="text-slate-900">1 out of every 5 budget dollars</strong> goes to
           paying off past loans.
@@ -57,8 +57,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
           </span>
           <span className="text-3xl font-serif font-bold text-slate-900 mt-1 block">$1.87B</span>
           <p className="text-sm text-slate-600 mt-2">
-            $1.55B in borrowed principal plus $325M in interest—about{' '}
-            <strong>$41,800 per household</strong>.
+            $1.55B in borrowed principal plus $325M in estimated interest through current maturities. Across 44,800 households that averages{' '}
+            <strong>$41,800 per household</strong>. Future refinancing costs are separate.
           </p>
         </div>
 
@@ -70,7 +70,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
             {debtSharePct}¢ / $1
           </span>
           <p className="text-sm text-slate-600 mt-2">
-            $94.6M of this year’s $492.4M city budget goes to loan payments before funding schools
+            $94.6M of the $492.4M FY2027 General Fund budget goes to loan payments before funding schools
             or roads.
           </p>
         </div>

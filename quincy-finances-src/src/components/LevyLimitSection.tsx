@@ -33,10 +33,8 @@ export const LevyLimitSection: React.FC = () => {
           When a city faces big loan bills—like Quincy’s{' '}
           <strong className="text-slate-900">$562M short-term IOU cliff in 2027</strong>—the
           natural question is: <em>“Can’t the city just raise property taxes to pay for it?”</em>{' '}
-          In Massachusetts, Proposition 2½ puts a strict speed limit on how fast property taxes
-          can grow. Quincy has been burning through its spare taxing room fast, and by{' '}
-          <strong className="text-rose-800">FY28 or FY29</strong>, that cushion is projected to
-          hit zero.
+          Proposition 2½ limits the citywide levy. Individual bills can change by more.
+          In the scenario below, the city reaches its limit in FY28.
         </p>
       </header>
 
@@ -84,7 +82,7 @@ export const LevyLimitSection: React.FC = () => {
               1. The Levy Ceiling ($622.7M) — The Guardrail
             </h3>
             <p className="text-sm text-slate-700 leading-relaxed">
-              Total property taxes can never exceed <strong>2.5% of all taxable property value</strong>{' '}
+              The ordinary levy ceiling equals <strong>2.5% of all taxable property value</strong>{' '}
               in the city. Because Quincy’s real estate values are high, Quincy is nowhere near this
               ceiling ($287.9M below it).
             </p>
@@ -96,14 +94,14 @@ export const LevyLimitSection: React.FC = () => {
             <p className="text-sm text-slate-700 leading-relaxed">
               Each year, the city’s tax limit can only grow by <strong>2.5%</strong> over last
               year’s limit, plus taxes from <strong>new construction</strong> (~$15M/yr total).{' '}
-              <strong>This is the wall Quincy is about to hit.</strong>
+              The actual levy can also use room left below the limit.
             </p>
           </div>
         </div>
         <p className="text-xs text-slate-500">
           Important: Per the September 2026 Official Statement (p. 24),{' '}
-          <strong>100% of Quincy’s existing debt is inside Proposition 2½</strong>—meaning every
-          loan payment comes out of this same capped tax pool alongside schools, police, and fire.
+          Quincy reports no debt exclusions. Debt paid from property taxes competes with other
+          services for levy capacity. Utility fees also support some loans.
         </p>
       </section>
 
@@ -116,7 +114,8 @@ export const LevyLimitSection: React.FC = () => {
           <p className="text-sm text-slate-600">
             In FY23, Quincy taxed <strong>$49.1M</strong> below its Levy Limit. By FY26, that
             cushion fell to <strong>$24.05M</strong>—and the city’s own bond filing expects to use
-            most or all of it in FY27, leaving virtually zero room by FY28.
+            most or all of it in FY27. The illustrative FY27–29 rows assume about 4.3% annual
+            limit growth, a $368M FY27 levy and use of the full limit from FY28. Figures are rounded.
           </p>
         </div>
 
@@ -215,7 +214,7 @@ export const LevyLimitSection: React.FC = () => {
             type="range"
             min={3000}
             max={15000}
-            step={100}
+            step={50}
             value={householdTaxInput}
             onChange={(e) => setHouseholdTaxInput(Number(e.target.value))}
             className="w-full cursor-pointer"
@@ -256,13 +255,13 @@ export const LevyLimitSection: React.FC = () => {
           <div className="space-y-2 pt-1">
             <div className="flex justify-between text-xs font-mono text-slate-600">
               <span>Additional Citywide Tax Levy Raised</span>
-              <span className="font-bold text-slate-900">${extraLevyM.toFixed(1)}M</span>
+              <span className="font-bold text-slate-900">${extraLevyM.toFixed(2)}M</span>
             </div>
             <input
               type="range"
               min={5}
               max={60}
-              step={0.5}
+              step={0.05}
               value={extraLevyM}
               onChange={(e) => setExtraLevyM(Number(e.target.value))}
               aria-label="Additional tax levy raised in millions"
@@ -314,8 +313,8 @@ export const LevyLimitSection: React.FC = () => {
             </span>
             <h3 className="text-sm font-semibold text-slate-900">1. Stay Inside the Cap</h3>
             <p className="text-xs text-slate-700 leading-relaxed">
-              Taxes rise no more than 2.5% + new growth (~$15M/yr). If debt payments jump faster,
-              schools, fire, police, and city services must be cut to balance the budget.
+              Once unused capacity runs out, the limit normally rises by 2.5% plus new growth.
+              Higher debt payments could require other revenue or spending cuts.
             </p>
           </div>
 

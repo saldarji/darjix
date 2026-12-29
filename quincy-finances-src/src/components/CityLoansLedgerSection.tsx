@@ -58,11 +58,13 @@ export const CityLoansLedgerSection: React.FC = () => {
   const filteredLoans = useMemo(() => {
     const q = query.trim().toLowerCase();
     return QUINCY_EMMA_ISSUES.filter((item) => {
+      if (item.issue_status === 'sub-cusip') return false;
       if (!showRetired && item.issue_status !== 'active') return false;
       if (bucket !== 'all' && item.debt_bucket !== bucket) return false;
       if (q) {
         const projectsText = item.projects.map((p) => `${p.purpose} ${p.category}`).join(' ');
         const hay = [
+          item.issue_id,
           item.series_description,
           item.sub_category,
           item.dated_date,
@@ -71,7 +73,7 @@ export const CityLoansLedgerSection: React.FC = () => {
         ]
           .join(' ')
           .toLowerCase();
-        if (!hay.includes(q)) return false;
+        if (!q.split(/\s+/).every((term) => hay.includes(term))) return false;
       }
       return true;
     });
@@ -102,16 +104,16 @@ export const CityLoansLedgerSection: React.FC = () => {
       {/* Header */}
       <header className="space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold block">
-          Part 3 of 10 • Complete Borrowing List
+          Part 3 of 10 • Borrowing Records
         </span>
         <h1 className="fluid-section-title font-serif font-bold text-slate-900">
-          Every City Bond &amp; Loan (2008–2026)
+          City Bond &amp; Note Filings (2008–2026)
         </h1>
         <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-          The City of Quincy hasn’t updated its local public debt overview since May 2025, but
-          every time a city borrows money, it must file an official disclosure. Below is the
-          complete list of Quincy’s active bond and note issuances—tap any loan to see the exact
-          schools, roads, fire trucks, or downtown projects it paid for.
+          The citywide total combines June 2026 bond balances and September 2026 notes.
+          The filings below use different reporting dates and exclude some state loans.
+          Expand a record for its source and project details. Project amounts can reflect
+          original allocations or earlier balances.
         </p>
       </header>
 
@@ -166,7 +168,8 @@ export const CityLoansLedgerSection: React.FC = () => {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by project (e.g., Squantum School, Public Safety, Fire Engines, DIF)..."
+            aria-label="Search loans by issue ID, project or date"
+            placeholder="Project, date or issue ID"
             className="w-full pl-10 pr-9 py-2.5 text-sm bg-paper-50 border border-stone-300 rounded-xl text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:bg-white"
           />
           {query && (
@@ -226,7 +229,7 @@ export const CityLoansLedgerSection: React.FC = () => {
             Showing <strong>{filteredLoans.length}</strong> loans
           </span>
           <span>
-            Shown active total:{' '}
+            Selected active records (mixed dates):{' '}
             <strong className="text-slate-900">{formatDollars(activeTotal)}</strong>
           </span>
         </div>
@@ -267,7 +270,7 @@ export const CityLoansLedgerSection: React.FC = () => {
                   type="button"
                   onClick={() => toggleExpand(loan.issue_id)}
                   aria-expanded={isExpanded}
-                  className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4"
+                  className="w-full text-left p-4 sm:p-5 flex flex-col sm:flex-row items-start justify-between gap-4"
                 >
                   <div className="flex items-start gap-2.5 min-w-0">
                     <span className="mt-0.5 text-slate-500 shrink-0">
@@ -277,7 +280,7 @@ export const CityLoansLedgerSection: React.FC = () => {
                         <ChevronRight className="w-4 h-4" aria-hidden="true" />
                       )}
                     </span>
-                    <div className="min-w-0">
+                    <div className="min-w-0 break-words">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
                         <span
                           className={`text-[11px] font-mono px-2 py-0.5 rounded-full border ${meta.pillClass}`}
@@ -322,12 +325,19 @@ export const CityLoansLedgerSection: React.FC = () => {
 
                 {isExpanded && (
                   <div className="px-5 pb-5 pt-2 border-t border-stone-100 space-y-4 text-sm">
+                    <p className="text-xs text-slate-600">
+                      <a className="underline" href={loan.emma_issue_url}>EMMA {loan.issue_id}</a>
+                      {loan.amount_basis && ` · ${loan.amount_basis}`}
+                      {loan.official_statement_pdf_url && (
+                        <> · <a className="underline" href={loan.official_statement_pdf_url}>Official statement (PDF)</a></>
+                      )}
+                    </p>
                     {loan.notes && <p className="text-slate-700 leading-relaxed">{loan.notes}</p>}
 
                     {loan.projects.length > 0 && (
                       <div className="space-y-2">
                         <h3 className="text-xs font-mono uppercase tracking-wider font-semibold text-slate-500">
-                          Projects funded by this borrowing
+                          {loan.debt_bucket === 'pob' ? 'June 2024 balance' : 'Reported project amounts'}
                         </h3>
                         <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-paper-50 overflow-hidden">
                           {loan.projects.map((proj, idx) => (

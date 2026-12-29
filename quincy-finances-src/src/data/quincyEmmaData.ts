@@ -132,7 +132,7 @@ export const QUINCY_EMMA_METADATA: EmmaCompendiumMetadata = {
     "short_term_bans_non_dif": 235502921,
     "short_term_bans_est_interest": 28476171,
     "total_direct_debt_principal": 1546306094,
-    "total_direct_debt_with_interest": 1871227578,
+    "total_direct_debt_with_interest": 1871230499,
     "authorized_unissued_total": 691500000,
     "may_2025_reported_bans_principal": 230896416,
     "long_term_breakdown": {

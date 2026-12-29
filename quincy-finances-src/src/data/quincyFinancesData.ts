@@ -64,7 +64,7 @@ export interface PeerCityProfile {
  */
 export const QUINCY_HEADLINE_METRICS = {
   directDebtPrincipalM: 1546.3, // $1,546,306,094 exact ($984,303,173 LT Bonds + $562,002,921 ST BANs)
-  totalDebtWithInterestM: 1871.2, // $1,871,227,578 ($1,280.75M Bond P+I + $590.48M BAN P+I)
+  totalDebtWithInterestM: 1871.2, // $1,871,230,499 ($1,280.75M Bond P+I + $590.48M BAN P+I)
   authorizedUnissuedM: 691.5, // $691.5M authorized unissued ($532.0M in BANs + $159.5M unissued)
   may2025ReportedBansM: 230.9, // $230,896,416 short-term BANs in City's last May 2025 Debt Overview
   unfundedPensionLiability2007M: 165.2,
@@ -468,7 +468,7 @@ export const US_TREASURY_BENCHMARKS = {
   presets: [
     {
       id: 'zero-era-2021',
-      label: '2021 Zero-Rate Era',
+      label: 'Low-rate baseline',
       sublabel: 'When Quincy issued POBs & early BANs',
       tBill1YrRate: 0.15,
       treasury10YrRate: 1.45,
@@ -477,7 +477,7 @@ export const US_TREASURY_BENCHMARKS = {
     },
     {
       id: 'current-market',
-      label: '2026 Muni AA- Market',
+      label: '4.35% example',
       sublabel: 'Matches Quincy’s 2025–2026 bond & BAN yields',
       tBill1YrRate: 4.10,
       treasury10YrRate: 4.25,
@@ -509,19 +509,12 @@ export const US_TREASURY_BENCHMARKS = {
     mileOfRoadRepavingCost: 360000,
     elementaryClassroomAnnualBudget: 245000,
   },
+  // September 2026 Treasury MTS table 9 and MSPD table 1.
   usNationalDebtComparison: {
-    usTotalPublicDebtTrillions: 36.2,
-    usPopulationMillions: 336.5,
-    usDebtPerCapita: 107578,
-    usFederalOutlaysTrillions: 6.9,
-    usFederalRevenueTrillions: 4.92,
-    usDebtToRevenueRatio: 7.36,
-    usNetInterestBillions: 1120,
-    usInterestPctOfOutlays: 16.2,
-    usShortTermTBillSharePct: 31.8,
-    quincyInterestAndPrincipalPctOfBudget: 19.2, // $94.6M / $492.4M approved FY2027 General Fund budget
-    quincyUnfundedBanPlusDebtSchedulePct: 24.0, // Pro-forma once $562.0M BANs are permanently amortized
-    quincyShortTermBanSharePct: 36.3, // $562.0M BANs / $1,546.3M Total Direct Principal Debt
-    quincyDebtToRevenueRatio: 3.14, // $1,546.3M / $492.4M General Fund budget
+    netInterestB: 1051.753969,
+    outlaysB: 7395.799983,
+    billsB: 7118.145314,
+    marketableDebtB: 31834.878443,
+    totalPublicDebtB: 40171.825107,
   },
 };

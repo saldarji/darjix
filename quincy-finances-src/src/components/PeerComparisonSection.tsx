@@ -23,7 +23,7 @@ export const PeerComparisonSection: React.FC = () => {
     debtServicePctOfBudget: {
       label: 'Share of Budget Going to Debt',
       explanation:
-        'Budget watchdogs recommend keeping yearly debt payments under 8%–10% of a city’s budget. Quincy spends 19.2%—more than double Cambridge and ~7x Lynn or New Bedford.',
+        'In this sample, Quincy spends 19.2%—more than double Cambridge and ~7x Lynn or New Bedford.',
       format: (v) => `${v.toFixed(1)}%`,
       maxVal: 22,
       higherIsRiskier: true,
@@ -69,7 +69,9 @@ export const PeerComparisonSection: React.FC = () => {
         <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
           To see if Quincy’s debt is normal, we compared it to 7 other Massachusetts cities—both
           nearby Greater Boston neighbors (<strong>Cambridge, Somerville, Medford</strong>) and
-          similarly sized cities (<strong>Brockton, Lynn, Springfield, New Bedford</strong>).
+          other Massachusetts cities (<strong>Brockton, Lynn, Springfield, New Bedford</strong>).
+          Treat these figures as approximate. Fiscal years, funds and reporting dates may
+          differ. Per-resident amounts use principal and budget shares use annual payments.
         </p>
       </header>
 
