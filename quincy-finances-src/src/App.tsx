@@ -10,6 +10,7 @@ import { RiskSimulatorsSection } from './components/RiskSimulatorsSection';
 import { PeerComparisonSection } from './components/PeerComparisonSection';
 import { NationalDebtComparisonSection } from './components/NationalDebtComparisonSection';
 import { ConclusionSection } from './components/ConclusionSection';
+import { GlossarySection } from './components/GlossarySection';
 
 function getChapterFromHash(): ChapterId {
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
@@ -50,6 +51,7 @@ export function App() {
       {chapterId === '6-neighbor-cities' && <PeerComparisonSection />}
       {chapterId === '7-us-debt' && <NationalDebtComparisonSection />}
       {chapterId === '8-next-steps' && <ConclusionSection />}
+      {chapterId === '9-glossary' && <GlossarySection />}
     </ChapterLayout>
   );
 }

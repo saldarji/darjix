@@ -32,7 +32,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
           paying off past loans.
         </p>
         <p className="text-base text-slate-600 leading-relaxed">
-          You don’t need a finance degree to understand what’s going on. This short, 8-part guide
+          You don’t need a finance degree to understand what’s going on. This short, 9-part guide
           walks through the numbers in plain English—using official city borrowing filings through
           September 2026.
         </p>
@@ -43,7 +43,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate }) => {
             onClick={() => onNavigate('1-tax-bill')}
             className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900 text-white font-semibold text-base hover:bg-slate-800 transition-colors"
           >
-            <span>Start the Guide (Part 1 of 8)</span>
+            <span>Start the Guide (Part 1 of 9)</span>
             <ArrowRight className="w-4 h-4 text-amber-300" aria-hidden="true" />
           </button>
         </div>

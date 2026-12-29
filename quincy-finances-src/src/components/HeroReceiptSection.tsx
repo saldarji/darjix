@@ -29,7 +29,7 @@ export const HeroReceiptSection: React.FC = () => {
       {/* Chapter Header */}
       <header className="space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold block">
-          Part 1 of 8 • Your Tax Bill
+          Part 1 of 9 • Your Tax Bill
         </span>
         <h1 className="fluid-section-title font-serif font-bold text-slate-900">
           How Much of Your Property Tax Bill Goes to Paying Off Debt?

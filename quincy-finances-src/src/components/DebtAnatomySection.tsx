@@ -107,7 +107,7 @@ export const DebtAnatomySection: React.FC = () => {
       {/* Header */}
       <header className="space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold block">
-          Part 2 of 8 • Where the Money Went
+          Part 2 of 9 • Where the Money Went
         </span>
         <h1 className="fluid-section-title font-serif font-bold text-slate-900">
           What Quincy Actually Borrowed $1.55 Billion For

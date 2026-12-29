@@ -34,7 +34,7 @@ export const RiskSimulatorsSection: React.FC = () => {
       {/* Header */}
       <header className="space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold block">
-          Part 5 of 8 • Interactive “What If?” Lab
+          Part 5 of 9 • Interactive “What If?” Lab
         </span>
         <h1 className="fluid-section-title font-serif font-bold text-slate-900">
           Test Quincy’s Budget With 3 Simple Calculators

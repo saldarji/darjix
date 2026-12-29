@@ -102,7 +102,7 @@ export const CityLoansLedgerSection: React.FC = () => {
       {/* Header */}
       <header className="space-y-3">
         <span className="text-xs font-mono uppercase tracking-widest text-rose-800 font-semibold block">
-          Part 3 of 8 • Complete Borrowing List
+          Part 3 of 9 • Complete Borrowing List
         </span>
         <h1 className="fluid-section-title font-serif font-bold text-slate-900">
           Every City Bond &amp; Loan (2008–2026)

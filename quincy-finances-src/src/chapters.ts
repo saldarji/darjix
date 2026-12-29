@@ -7,7 +7,8 @@ export type ChapterId =
   | '5-what-if'
   | '6-neighbor-cities'
   | '7-us-debt'
-  | '8-next-steps';
+  | '8-next-steps'
+  | '9-glossary';
 
 export interface ChapterMeta {
   id: ChapterId;
@@ -78,8 +79,15 @@ export const CHAPTERS: ChapterMeta[] = [
     id: '8-next-steps',
     number: 8,
     shortTitle: 'Next Steps',
-    fullTitle: 'What Happens Next & Sources',
-    subtitle: 'Practical steps for residents, plain-English glossary, and public data sources.',
+    fullTitle: 'What Happens Next',
+    subtitle: 'Practical steps and questions for Quincy residents.',
+  },
+  {
+    id: '9-glossary',
+    number: 9,
+    shortTitle: 'Glossary & Sources',
+    fullTitle: 'Glossary & Sources',
+    subtitle: 'Plain-English definitions for every term in the guide, plus public data sources.',
   },
 ];
 
