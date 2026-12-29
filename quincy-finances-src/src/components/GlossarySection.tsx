@@ -164,7 +164,7 @@ export const GlossarySection: React.FC = () => {
         if (!hay.includes(q)) return false;
       }
       return true;
-    });
+    }).sort((a, b) => a.term.localeCompare(b.term));
   }, [query, category]);
 
   return (
