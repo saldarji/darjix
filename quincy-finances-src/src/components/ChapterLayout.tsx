@@ -17,8 +17,11 @@ export const ChapterLayout: React.FC<ChapterLayoutProps> = ({
 
   const menuButton = useRef<HTMLButtonElement>(null);
   const main = useRef<HTMLElement>(null);
+  const previousChapter = useRef(currentChapterId);
 
   useEffect(() => {
+    if (previousChapter.current === currentChapterId) return;
+    previousChapter.current = currentChapterId;
     setMenuOpen(false);
     main.current?.focus({ preventScroll: true });
   }, [currentChapterId]);
