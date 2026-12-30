@@ -1,3 +1,4 @@
+import { QUINCY_EMMA_METADATA } from '../data/quincyEmmaData';
 import React, { useState } from 'react';
 import { US_TREASURY_BENCHMARKS } from '../data/quincyFinancesData';
 import {
@@ -7,6 +8,40 @@ import {
 } from '../utils/financialCalculators';
 
 type SimTab = 'rates' | 'downtown' | 'pension';
+
+function Comparison({ title, rows, children, pages }: {
+  title: string;
+  rows: [string, number][];
+  children: React.ReactNode;
+  pages: string;
+}) {
+  return (
+    <div className="rounded-xl border border-stone-200 p-4 text-sm space-y-3">
+      <h3 className="font-semibold">{title}</h3>
+      <p>Each example changes one setting and keeps your other choices.</p>
+      <dl aria-live="polite" className="divide-y divide-stone-200">
+        {rows.map(([label, amount]) => (
+          <div key={label} className="flex flex-wrap justify-between gap-2 py-2">
+            <dt>{label}</dt>
+            <dd className="font-semibold tabular-nums">
+              {amount < 0 ? '−' : ''}${Math.abs(amount).toFixed(2)} million
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <details className="text-slate-700">
+        <summary className="cursor-pointer font-semibold">Where do these numbers come from?</summary>
+        <div className="mt-2 space-y-2">
+          {children}
+          <a className="inline-block text-rose-800 underline"
+            href={QUINCY_EMMA_METADATA.official_debt_summary.source_pdf_url}>
+            Quincy’s September 2026 borrowing report ({pages}, PDF)
+          </a>
+        </div>
+      </details>
+    </div>
+  );
+}
 
 export const RiskSimulatorsSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<SimTab>('rates');
@@ -29,6 +64,15 @@ export const RiskSimulatorsSection: React.FC = () => {
   const difSim = simulateQuincyCenterDif(difGrowthRate, difBondRate, difOccupancyPct);
   const pobSim = simulatePobArbitrage(pobMarketReturn);
 
+  // Keep examples within the ranges readers can try on the sliders.
+  const otherRate = banRefiRate <= 6.5 ? banRefiRate + 1 : banRefiRate - 1;
+  const otherAmount = banPrincipalToBondM >= 300 ? banPrincipalToBondM - 100 : banPrincipalToBondM + 100;
+  const otherTerm = amortizationYears === 30 ? 25 : amortizationYears + 5;
+  const otherDowntownRate = difBondRate <= 6.5 ? difBondRate + 1 : difBondRate - 1;
+  const otherGrowth = difGrowthRate >= 1 ? difGrowthRate - 1 : difGrowthRate + 1;
+  const otherOccupancy = difOccupancyPct >= 70 ? difOccupancyPct - 5 : difOccupancyPct + 5;
+  const otherReturn = pobMarketReturn >= 4 ? pobMarketReturn - 1 : pobMarketReturn + 1;
+
   // Display a difference that reconciles with the two displayed balances.
   const pensionDifferenceM = pobSim.endingFundBalanceM - pobSim.actuarialTargetBalanceM;
 
@@ -43,9 +87,9 @@ export const RiskSimulatorsSection: React.FC = () => {
           Test Quincy’s Budget With 3 Simple Calculators
         </h1>
         <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-          Because Quincy relies on renewing short-term loans, betting on downtown growth, and
-          investing borrowed pension money in the stock market, future tax bills depend on forces
-          the city doesn’t control. Pick a question below to see what happens.
+          Try a different interest rate, change how fast downtown grows, or see what a
+          lower yearly return could mean for pension savings. These are examples.
+          They don’t predict your tax bill. M means million.
         </p>
       </header>
 
@@ -82,12 +126,12 @@ export const RiskSimulatorsSection: React.FC = () => {
         <section className="bg-white rounded-2xl border border-stone-200 p-5 sm:p-8 space-y-6">
           <div>
             <h2 className="text-xl font-serif font-bold text-slate-900">
-              1. What Happens When Quincy Locks In Its $562M of Short-Term IOUs?
+              1. What Would a Longer Loan Cost Quincy?
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Compare annual payments with a 2.15% baseline for the same amount and term.
-              These examples assume equal annual payments. Teacher equivalents use $92,000 per
-              year including benefits. Household equivalents split the difference across 44,800 households.
+              Quincy has about $562 million in short-term loans. Pick how much to borrow again
+              and how long to take to repay it. Compare the yearly cost with borrowing the
+              same amount for the same time at 2.15%.
             </p>
           </div>
 
@@ -200,8 +244,8 @@ export const RiskSimulatorsSection: React.FC = () => {
               </span>
               <span className="text-xs text-rose-800 mt-1 block">
                 {banSim.extraAnnualCostVs2021M === 0
-                  ? 'Same as the 2.15% baseline'
-                  : `$${Math.abs(banSim.extraAnnualCostVs2021M).toFixed(2)}M/yr ${banSim.extraAnnualCostVs2021M > 0 ? 'above' : 'below'} baseline`}
+                  ? 'Same as at 2.15%'
+                  : `$${Math.abs(banSim.extraAnnualCostVs2021M).toFixed(2)}M/yr ${banSim.extraAnnualCostVs2021M > 0 ? 'above' : 'below'} the 2.15% payment`}
               </span>
             </div>
 
@@ -225,6 +269,23 @@ export const RiskSimulatorsSection: React.FC = () => {
               </span>
             </div>
           </div>
+          <Comparison title="How would the yearly payment change?" pages="page 44"
+            rows={[
+              ['Your settings', banSim.annualDebtServiceM],
+              [`At ${otherRate.toFixed(2)}% interest`,
+                simulateBanRefinancing(banPrincipalToBondM, otherRate, amortizationYears).annualDebtServiceM],
+              [`Borrowing $${otherAmount} million`,
+                simulateBanRefinancing(otherAmount, banRefiRate, amortizationYears).annualDebtServiceM],
+              [`Paid over ${otherTerm} years`,
+                simulateBanRefinancing(banPrincipalToBondM, banRefiRate, otherTerm).annualDebtServiceM],
+            ]}>
+            <p>Quincy reported $562 million in short-term loans. The guide uses example
+              rates, including 2.15% for comparison, and equal payments once a year.
+              A longer loan spreads payments out but adds interest.</p>
+            <p>To put the yearly difference in perspective, we assume $92,000 for a teacher’s
+              pay and benefits or divide the difference evenly among 44,800 households.
+              These are rough examples. Each household’s tax bill depends on its property.</p>
+          </Comparison>
         </section>
       )}
 
@@ -233,12 +294,12 @@ export const RiskSimulatorsSection: React.FC = () => {
         <section className="bg-white rounded-2xl border border-stone-200 p-5 sm:p-8 space-y-6">
           <div>
             <h2 className="text-xl font-serif font-bold text-slate-900">
-              2. Will Downtown Quincy Center Pay for Its Own $355.5M Loans?
+              2. Could New Downtown Taxes Cover the Loans?
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Assume $12.5M in annual incremental taxes at 92% occupancy. Adjust for occupancy
-              and compound growth for five years. Compare year five with level payments over 25
-              years on all $355.5M, including $326.5M already in the first calculator.
+              We compare extra downtown tax money in year five with one year of payments on
+              $355.5 million in loans. This includes $326.5 million already counted in the
+              first example. A minus sign shows how much the city would need from other sources.
             </p>
           </div>
 
@@ -265,7 +326,7 @@ export const RiskSimulatorsSection: React.FC = () => {
             <div className="p-4 rounded-xl bg-paper-50 border border-stone-200 space-y-2">
               <div className="flex justify-between text-xs font-mono">
                 <label htmlFor="dif-occ-slider" className="font-semibold text-slate-700">
-                  Building Occupancy
+                  Share of space rented
                 </label>
                 <span className="font-bold text-teal-800">{difOccupancyPct}%</span>
               </div>
@@ -311,7 +372,7 @@ export const RiskSimulatorsSection: React.FC = () => {
             <div>
               <span className="text-sm font-bold block">
                 {difSim.isSelfFunding
-                  ? 'Year-five taxes cover modeled debt payments'
+                  ? 'Year-five taxes cover the loan payment'
                   : 'Year-five gap requiring other funding'}
               </span>
               <span className="text-xs block mt-1">
@@ -327,6 +388,23 @@ export const RiskSimulatorsSection: React.FC = () => {
               {Math.abs(difSim.annualSurplusOrShortfallM).toFixed(1)}M/yr
             </span>
           </div>
+          <Comparison title="How much would be left or missing in year five?" pages="page 44"
+            rows={[
+              ['Your settings', difSim.annualSurplusOrShortfallM],
+              [`At ${otherDowntownRate.toFixed(2)}% interest`,
+                simulateQuincyCenterDif(difGrowthRate, otherDowntownRate, difOccupancyPct).annualSurplusOrShortfallM],
+              [`If taxes grow ${otherGrowth.toFixed(1)}% a year`,
+                simulateQuincyCenterDif(otherGrowth, difBondRate, difOccupancyPct).annualSurplusOrShortfallM],
+              [`If ${otherOccupancy}% of space is rented`,
+                simulateQuincyCenterDif(difGrowthRate, difBondRate, otherOccupancy).annualSurplusOrShortfallM],
+            ]}>
+            <p>Quincy reports $326.5 million in short-term downtown loans and about $29 million
+              in longer loans. We assume equal yearly payments over 25 years on the combined amount.</p>
+            <p>For this example we start with $12.5 million in extra annual taxes when 92% of
+              space is rented. We scale that amount with the share rented, then apply your growth
+              rate each year for five years. These starting values are estimates chosen for
+              the guide. We divide any gap by 44,800 households to show its size.</p>
+          </Comparison>
         </section>
       )}
 
@@ -335,12 +413,12 @@ export const RiskSimulatorsSection: React.FC = () => {
         <section className="bg-white rounded-2xl border border-stone-200 p-5 sm:p-8 space-y-6">
           <div>
             <h2 className="text-xl font-serif font-bold text-slate-900">
-              3. Will the $475M Pension Stock-Market Bet Pay Off?
+              3. How Much Could Quincy’s Pension Savings Grow?
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              For illustration, compare the full $475M bond amount invested from 2022 to 2040 with the 6.75% target. Both paths assume
-              annual withdrawals of 5.2% of opening assets. The difference measures investment
-              performance only. Actual pension funding also depends on contributions and benefits.
+              Compare 18 years of investment growth with the city’s 6.75% yearly target.
+              This example follows the borrowed money alone. The whole pension fund also
+              takes in contributions and pays retirees.
             </p>
           </div>
 
@@ -362,9 +440,9 @@ export const RiskSimulatorsSection: React.FC = () => {
               className="w-full cursor-pointer"
             />
             <div className="flex justify-between text-[11px] font-mono text-slate-500">
-              <span>3.0% (Slow)</span>
+              <span>3.0%</span>
               <span>6.75% (City Target)</span>
-              <span>9.0% (Boom)</span>
+              <span>9.0%</span>
             </div>
           </div>
 
@@ -382,7 +460,7 @@ export const RiskSimulatorsSection: React.FC = () => {
                   : 'Below the investment target in 2040'}
               </span>
               <span className="text-xs block mt-1">
-                Modeled 2040 assets: <strong>${pobSim.endingFundBalanceM.toFixed(1)}M</strong> vs.
+                Savings in 2040: <strong>${pobSim.endingFundBalanceM.toFixed(1)}M</strong> vs.
                 target <strong>${pobSim.actuarialTargetBalanceM.toFixed(1)}M</strong>.
               </span>
             </div>
@@ -391,6 +469,20 @@ export const RiskSimulatorsSection: React.FC = () => {
               {Math.abs(pensionDifferenceM).toFixed(1)}M
             </span>
           </div>
+          <Comparison title="How much could be in the account in 2040?" pages="pages 50–51"
+            rows={[
+              ['Your settings', pobSim.endingFundBalanceM],
+              [`At ${otherReturn.toFixed(2)}% yearly growth`, simulatePobArbitrage(otherReturn).endingFundBalanceM],
+              [`At ${pobMarketReturn === 9 ? '8.50' : '9.00'}% yearly growth`,
+                simulatePobArbitrage(pobMarketReturn === 9 ? 8.5 : 9).endingFundBalanceM],
+            ]}>
+            <p>Quincy borrowed $475 million and used about $472.6 million for pensions.
+              The city’s pension estimate assumes investments earn 6.75% a year.</p>
+            <p>For simplicity we start with the full $475 million in 2022. Each year we add
+              investment earnings and take out 5.2% of the starting balance for that year.
+              The guide uses this example withdrawal rate for every row. Actual withdrawals
+              and investment returns vary.</p>
+          </Comparison>
         </section>
       )}
     </div>

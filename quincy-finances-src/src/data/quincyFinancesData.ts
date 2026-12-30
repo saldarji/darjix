@@ -26,33 +26,6 @@ export interface AnnualDebtScheduleRow {
   interest: number;
 }
 
-export interface PeerCityProfile {
-  city:
-    | 'Quincy'
-    | 'Cambridge'
-    | 'Somerville'
-    | 'Medford'
-    | 'Brockton'
-    | 'Lynn'
-    | 'Springfield'
-    | 'New Bedford';
-  peerGroup: 'Subject City' | 'Inner-Core Metro' | 'MA Gateway Cities';
-  Archetype: string;
-  population: number;
-  operatingBudgetM: number;
-  totalDirectAndShortTermDebtM: number;
-  shortTermBanExposureM: number;
-  pobOutstandingM: number;
-  annualDebtServiceM: number;
-  debtServicePctOfBudget: number;
-  debtPerCapita: number;
-  debtPctOfEQV: number;
-  freeCashAndStabilizationM: number;
-  bondRating: string;
-  narrativeSummary: string;
-  taxpayerTakeaway: string;
-}
-
 /**
  * Validated figures from City of Quincy Official Statement Dated September 10, 2026
  * (Issue P3408283, $200,222,182 GO BANs; Direct Debt Summary pp. 44–46, Budget Trends p. 28,
@@ -302,174 +275,109 @@ export const QUINCY_MATURITY_SCHEDULE: AnnualDebtScheduleRow[] = [
   { fiscalYear: 2052, principal: 4_350_000, pensionPrincipal: 0, interest: 94_184 },
 ];
 
-export const PEER_CITIES_COMPARISON: PeerCityProfile[] = [
+// Massachusetts Division of Local Services. Dollar amounts before rounding.
+// See the city-specific state reports linked in PeerComparisonSection.
+export const PEER_CITIES_COMPARISON = [
   {
     city: 'Quincy',
-    peerGroup: 'Subject City',
-    Archetype: 'High-Leverage DIF & Pension Bonding',
-    population: 101636,
-    operatingBudgetM: 492.4,
-    totalDirectAndShortTermDebtM: 1546.3,
-    shortTermBanExposureM: 562.0,
-    pobOutstandingM: 432.9,
-    annualDebtServiceM: 94.6,
-    debtServicePctOfBudget: 19.2,
-    debtPerCapita: 15214,
-    debtPctOfEQV: 6.35,
-    freeCashAndStabilizationM: 12.6,
-    bondRating: 'SP-1+ (short-term notes)',
-    narrativeSummary:
-      'Per its Sept 2026 Official Statement, Quincy carries $1,546.3M in direct principal ($1.87B with interest), led by $562.0M in short-term BANs ($326.5M DIF + $235.5M capital) and $432.9M in remaining POBs, while General Fund debt service hit $94.6M (19.2% of FY27 budget).',
-    taxpayerTakeaway:
-      'Highest debt-service bite in the 8-city comparison (19.2% of FY27 budget) and thinnest unrestricted reserve cushion ($12.6M Free Cash + General Stabilization vs. $562.0M in short-term BANs).',
+    code: '243',
+    budget2025: 439_228_150,
+    payments2025: 65_938_451,
+    longTermDebt2025: 1_011_935_019,
+    population2025: 101_727,
+    generalSavingsJune2025: 9_163_183,
+    availableCashJuly2025: 2_055_909,
+    shortTermNotes2022: 229_881_120,
   },
   {
     city: 'Cambridge',
-    peerGroup: 'Inner-Core Metro',
-    Archetype: 'AAA Biotech Commercial Fortress',
-    population: 118488,
-    operatingBudgetM: 926.0,
-    totalDirectAndShortTermDebtM: 615.0,
-    shortTermBanExposureM: 45.0,
-    pobOutstandingM: 0.0,
-    annualDebtServiceM: 84.5,
-    debtServicePctOfBudget: 9.1,
-    debtPerCapita: 5190,
-    debtPctOfEQV: 0.89,
-    freeCashAndStabilizationM: 295.0,
-    bondRating: 'AAA (S&P / Moody’s / Fitch)',
-    narrativeSummary:
-      'Backed by Kendall Square’s massive commercial and lab property tax base, Cambridge funds major capital projects with a mix of pay-as-you-go cash and 10-year rapid-paydown bonds, with zero Pension Obligation Bonds.',
-    taxpayerTakeaway:
-      'Spends less than half as much of its budget on debt service (9.1% vs. Quincy’s 19.2%) while holding >20x more in Free Cash & Stabilization reserves.',
+    code: '049',
+    budget2025: 1_075_179_382,
+    payments2025: 101_389_077,
+    longTermDebt2025: 694_347_485,
+    population2025: 118_488,
+    generalSavingsJune2025: 55_943_345,
+    availableCashJuly2025: 184_251_490,
+    shortTermNotes2022: 0,
   },
   {
     city: 'Somerville',
-    peerGroup: 'Inner-Core Metro',
-    Archetype: 'Managed Transit & School Expansion',
-    population: 81045,
-    operatingBudgetM: 362.0,
-    totalDirectAndShortTermDebtM: 438.0,
-    shortTermBanExposureM: 68.0,
-    pobOutstandingM: 0.0,
-    annualDebtServiceM: 36.8,
-    debtServicePctOfBudget: 10.2,
-    debtPerCapita: 5404,
-    debtPctOfEQV: 1.92,
-    freeCashAndStabilizationM: 74.0,
-    bondRating: 'AA+ (S&P)',
-    narrativeSummary:
-      'Absorbed major capital investments (Somerville High School, Green Line Extension contribution, Union Square infrastructure) by pairing targeted stabilization funds with voter-approved debt exclusions.',
-    taxpayerTakeaway:
-      'Despite rapid urban transformation similar to Quincy, Somerville kept per-capita debt at ~1/3 of Quincy’s level and avoided pension bonds.',
+    code: '274',
+    budget2025: 391_265_310,
+    payments2025: 21_706_114,
+    longTermDebt2025: 354_632_375,
+    population2025: 79_762,
+    generalSavingsJune2025: 15_076_122,
+    availableCashJuly2025: 23_864_951,
+    shortTermNotes2022: 98_162_307,
   },
   {
     city: 'Medford',
-    peerGroup: 'Inner-Core Metro',
-    Archetype: 'Historically Debt-Averse / Infrastructure Catch-Up',
-    population: 59659,
-    operatingBudgetM: 212.0,
-    totalDirectAndShortTermDebtM: 84.0,
-    shortTermBanExposureM: 14.0,
-    pobOutstandingM: 0.0,
-    annualDebtServiceM: 9.1,
-    debtServicePctOfBudget: 4.3,
-    debtPerCapita: 1408,
-    debtPctOfEQV: 0.68,
-    freeCashAndStabilizationM: 31.0,
-    bondRating: 'AA+ (S&P)',
-    narrativeSummary:
-      'Represents the opposite end of the municipal spectrum: decades of minimal borrowing kept debt service under 5% of the budget, but left deferred maintenance in schools, fire stations, and roads.',
-    taxpayerTakeaway:
-      'Illustrates the trade-off of under-borrowing: low financial debt on paper, but high physical "infrastructure debt" now requiring Prop 2½ overrides.',
+    code: '176',
+    budget2025: 223_167_117,
+    payments2025: 5_396_419,
+    longTermDebt2025: 75_777_900,
+    population2025: 65_399,
+    generalSavingsJune2025: 6_184_679,
+    availableCashJuly2025: 21_012_459,
+    shortTermNotes2022: 0,
   },
   {
     city: 'Brockton',
-    peerGroup: 'MA Gateway Cities',
-    Archetype: 'Fellow POB Issuer Under Budget Strain',
-    population: 105643,
-    operatingBudgetM: 480.5,
-    totalDirectAndShortTermDebtM: 485.0,
-    shortTermBanExposureM: 28.0,
-    pobOutstandingM: 300.0,
-    annualDebtServiceM: 33.6,
-    debtServicePctOfBudget: 7.0,
-    debtPerCapita: 4591,
-    debtPctOfEQV: 3.85,
-    freeCashAndStabilizationM: 24.5,
-    bondRating: 'AA- (S&P, Stable)',
-    narrativeSummary:
-      'Like Quincy, Brockton issued a major Pension Obligation Bond ($300M in 2021 plus a ~$59M follow-on authorization) and operates on a nearly identical ~$480M–$490M budget scale, though it relies far less on short-term BANs.',
-    taxpayerTakeaway:
-      'Closest structural peer to Quincy on pension bonding—yet Brockton’s debt per capita ($4,591) is under 1/3 of Quincy’s ($15,214).',
+    code: '044',
+    budget2025: 535_390_167,
+    payments2025: 37_771_883,
+    longTermDebt2025: 477_717_366,
+    population2025: 104_826,
+    generalSavingsJune2025: 2_388_136,
+    availableCashJuly2025: 18_767_747,
+    shortTermNotes2022: 20_298_321,
   },
   {
     city: 'Lynn',
-    peerGroup: 'MA Gateway Cities',
-    Archetype: 'Post-Oversight Fiscal Turnaround (~102k Twin)',
-    population: 102300,
-    operatingBudgetM: 517.3,
-    totalDirectAndShortTermDebtM: 108.0,
-    shortTermBanExposureM: 15.0,
-    pobOutstandingM: 0.0,
-    annualDebtServiceM: 14.5,
-    debtServicePctOfBudget: 2.8,
-    debtPerCapita: 1056,
-    debtPctOfEQV: 0.95,
-    freeCashAndStabilizationM: 35.0,
-    bondRating: 'AA / A1 (Moody’s)',
-    narrativeSummary:
-      'Nearly identical in population to Quincy (~102,300 vs. 101,636) with a $517.3M operating budget. After exiting state fiscal oversight, Lynn paid off deficit bonds and rebuilt ~$35M in reserves before new school borrowing.',
-    taxpayerTakeaway:
-      'Carries ~1/14th of Quincy’s direct debt principal ($108M vs. $1,546M) and spends just 2.8% of its operating budget on debt service.',
+    code: '163',
+    budget2025: 537_437_082,
+    payments2025: 5_935_572,
+    longTermDebt2025: 95_440_000,
+    population2025: 100_891,
+    generalSavingsJune2025: 5_157_241,
+    availableCashJuly2025: 23_715_962,
+    shortTermNotes2022: 0,
   },
   {
     city: 'Springfield',
-    peerGroup: 'MA Gateway Cities',
-    Archetype: 'Large-Scale Discipline & Reserve Builder',
-    population: 154702,
-    operatingBudgetM: 928.7,
-    totalDirectAndShortTermDebtM: 235.0,
-    shortTermBanExposureM: 12.0,
-    pobOutstandingM: 0.0,
-    annualDebtServiceM: 22.3,
-    debtServicePctOfBudget: 2.4,
-    debtPerCapita: 1519,
-    debtPctOfEQV: 1.70,
-    freeCashAndStabilizationM: 90.3,
-    bondRating: 'AA- (S&P, Stable)',
-    narrativeSummary:
-      'Massachusetts’ 3rd-largest city operates a $928.7M budget—nearly double Quincy’s—while keeping permanent GO principal modest (~$235M) on a declining debt curve and balancing 10 straight budgets without tapping reserves.',
-    taxpayerTakeaway:
-      'With 52% more residents than Quincy, Springfield holds 7x more in stabilization & free cash ($90.3M vs. $12.6M) while spending just 2.4% of its budget on debt service.',
+    code: '281',
+    budget2025: 957_886_734,
+    payments2025: 26_178_264,
+    longTermDebt2025: 228_789_000,
+    population2025: 154_064,
+    generalSavingsJune2025: 74_778_529,
+    availableCashJuly2025: 18_614_299,
+    shortTermNotes2022: 0,
   },
   {
     city: 'New Bedford',
-    peerGroup: 'MA Gateway Cities',
-    Archetype: 'Low-Bonding Budget Twin (Unfunded OPEB Trade-Off)',
-    population: 101834,
-    operatingBudgetM: 478.7,
-    totalDirectAndShortTermDebtM: 185.0,
-    shortTermBanExposureM: 40.8,
-    pobOutstandingM: 0.0,
-    annualDebtServiceM: 12.7,
-    debtServicePctOfBudget: 2.7,
-    debtPerCapita: 1817,
-    debtPctOfEQV: 1.65,
-    freeCashAndStabilizationM: 26.0,
-    bondRating: 'AA- (S&P) / AA+ Enhanced',
-    narrativeSummary:
-      'Almost an exact population and general-fund twin to Quincy (101,834 residents; $478.7M General Fund), New Bedford caps debt service well below its 10% ceiling (~$12.7M/yr) while carrying unfunded pension ($387M) and OPEB ($500M) liabilities rather than issuing POBs.',
-    taxpayerTakeaway:
-      'Demonstrates the POB contrast: New Bedford keeps bonded debt service at 2.7% of its budget (~$12.7M vs. Quincy’s $94.6M), leaving pension/OPEB costs on an actuarial schedule instead of rigid bond payments.',
+    code: '201',
+    budget2025: 474_201_517,
+    payments2025: 9_283_574,
+    longTermDebt2025: 290_971_488,
+    population2025: 100_682,
+    generalSavingsJune2025: 19_594_941,
+    availableCashJuly2025: 9_145_448,
+    shortTermNotes2022: 37_822_432,
   },
-];
+].map((row) => ({
+  ...row,
+  paymentShare: (row.payments2025 / row.budget2025) * 100,
+  perResident: Math.round(row.longTermDebt2025 / row.population2025),
+  savings: row.generalSavingsJune2025 + row.availableCashJuly2025,
+}));
 
 export const US_TREASURY_BENCHMARKS = {
   presets: [
     {
       id: 'zero-era-2021',
-      label: 'Low-rate baseline',
+      label: 'Lower rate',
       sublabel: 'When Quincy issued POBs & early BANs',
       tBill1YrRate: 0.15,
       treasury10YrRate: 1.45,
@@ -479,7 +387,7 @@ export const US_TREASURY_BENCHMARKS = {
     {
       id: 'current-market',
       label: '4.35% example',
-      sublabel: 'Matches Quincy’s 2025–2026 bond & BAN yields',
+      sublabel: 'Example borrowing rate',
       tBill1YrRate: 4.10,
       treasury10YrRate: 4.25,
       muniBondRefiRate: 4.35,
@@ -487,7 +395,7 @@ export const US_TREASURY_BENCHMARKS = {
     },
     {
       id: 'higher-for-longer',
-      label: 'Higher-for-Longer Stress',
+      label: 'Higher rate',
       sublabel: 'Persistent inflation / AA- spread widening',
       tBill1YrRate: 5.25,
       treasury10YrRate: 5.10,
@@ -496,7 +404,7 @@ export const US_TREASURY_BENCHMARKS = {
     },
     {
       id: 'stagflation-shock',
-      label: '1980s / Stagflation Shock',
+      label: 'Highest example',
       sublabel: 'Severe municipal refinancing squeeze',
       tBill1YrRate: 6.50,
       treasury10YrRate: 6.25,

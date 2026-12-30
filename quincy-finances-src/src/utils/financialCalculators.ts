@@ -131,7 +131,7 @@ export function simulateQuincyCenterDif(
     25
   );
 
-  // Baseline incremental downtown tax revenue (~$12.5M current run-rate toward DIF debt & operations)
+  // Illustrative extra tax revenue at 92% occupancy
   const baseIncrementalTaxM = 12.5;
   const growthMultiplier = Math.pow(1 + commercialGrowthRatePct / 100, 5);
   const occupancyMultiplier = occupancyFactorPct / 92;
