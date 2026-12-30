@@ -21,7 +21,7 @@ export const NationalDebtComparisonSection: React.FC = () => {
         </h1>
         <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
           Quincy budgets for both principal and interest. Federal spending counts net interest,
-          while the Treasury generally refinances maturing principal. These percentages answer
+          while the City's Treasury generally refinances maturing principal. These percentages answer
           different questions and cannot rank the two governments’ debt burdens.
         </p>
       </header>
