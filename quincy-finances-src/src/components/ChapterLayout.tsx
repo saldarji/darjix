@@ -15,6 +15,7 @@ export const ChapterLayout: React.FC<ChapterLayoutProps> = ({
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const headerRef = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const main = useRef<HTMLElement>(null);
   const previousChapter = useRef(currentChapterId);
@@ -25,6 +26,17 @@ export const ChapterLayout: React.FC<ChapterLayoutProps> = ({
     setMenuOpen(false);
     main.current?.focus({ preventScroll: true });
   }, [currentChapterId]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [menuOpen]);
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -48,19 +60,12 @@ export const ChapterLayout: React.FC<ChapterLayoutProps> = ({
     <div className="min-h-screen bg-paper-50 text-slate-900 flex flex-col">
       {/* Slim Sticky Header */}
       <header
-        onMouseDown={(event) => {
-          // Safari can blur the opener before a clicked button receives focus.
-          if (event.button === 0 && event.target instanceof Element) {
-            event.target.closest('button')?.focus({ preventScroll: true });
-          }
-        }}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
-        }}
+        ref={headerRef}
         onKeyDown={(event) => {
           if (menuOpen && event.key === 'Escape') closeMenu();
         }}
-        className="sticky top-0 z-40 bg-paper-50/95 backdrop-blur border-b border-stone-200">
+        className="sticky top-0 z-40 bg-paper-50/95 backdrop-blur border-b border-stone-200"
+      >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <a
